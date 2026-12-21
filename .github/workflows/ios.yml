@@ -38,7 +38,7 @@ jobs:
       - name: Install trunk and tauri-cli
         run: cargo binstall --no-confirm --locked trunk tauri-cli@^2
       - name: Install xcodegen (native arm64)
-        run: brew install xcodegen
+        run: brew install xcodegen libimobiledevice
 
       - uses: actions/cache@v4
         with:
