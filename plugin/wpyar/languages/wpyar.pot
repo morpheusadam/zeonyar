@@ -1,0 +1,1395 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ZeonYar Connect 0.2.1\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Not allowed."
+msgstr ""
+
+msgid "Looking it up..."
+msgstr ""
+
+msgid "The lookup failed. Enter the date by hand."
+msgstr ""
+
+msgid "You have unsaved changes. Leave this page?"
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "Unsaved changes"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Your site is connected"
+msgstr ""
+
+msgid "Ready to pair"
+msgstr ""
+
+msgid "The app can reach this site and receive alerts."
+msgstr ""
+
+msgid "Create a pairing code and scan it with the ZeonYar app."
+msgstr ""
+
+msgid "Devices"
+msgstr ""
+
+msgid "Plugin version"
+msgstr ""
+
+msgid "Last sync"
+msgstr ""
+
+msgid "Never"
+msgstr ""
+
+msgid "Create a new pairing code"
+msgstr ""
+
+msgid "Security events (24 hours)"
+msgstr ""
+
+#, php-format
+msgid "%d in the last 7 days"
+msgstr ""
+
+msgid "Failed sign-ins now"
+msgstr ""
+
+#, php-format
+msgid "within %d minutes"
+msgstr ""
+
+msgid "Notifications (7 days)"
+msgstr ""
+
+msgid "sent to the app"
+msgstr ""
+
+msgid "Connected devices"
+msgstr ""
+
+msgid "paired phones"
+msgstr ""
+
+msgid "Domain"
+msgstr ""
+
+msgid "Hosting"
+msgstr ""
+
+msgid "SSL certificate"
+msgstr ""
+
+msgid "Upcoming expiries"
+msgstr ""
+
+msgid "Domain, hosting and SSL"
+msgstr ""
+
+msgid "Not set"
+msgstr ""
+
+msgid "Notifications"
+msgstr ""
+
+msgid "Security"
+msgstr ""
+
+msgid "Features"
+msgstr ""
+
+msgid "App display"
+msgstr ""
+
+msgid "Quick actions"
+msgstr ""
+
+msgid "Jump to a setting"
+msgstr ""
+
+msgid "Connect the app"
+msgstr ""
+
+msgid "Scan the code or type it in the app"
+msgstr ""
+
+msgid "Create a pairing code to show the QR here."
+msgstr ""
+
+msgid "Open the ZeonYar app"
+msgstr ""
+
+msgid "Choose Add site."
+msgstr ""
+
+msgid "Scan this code"
+msgstr ""
+
+msgid "The code works once and expires in 10 minutes."
+msgstr ""
+
+msgid "You are connected"
+msgstr ""
+
+msgid "Your site appears in the app and in the list below."
+msgstr ""
+
+msgid "Or type this code in the app:"
+msgstr ""
+
+msgid "Copy code"
+msgstr ""
+
+msgid "Last seen"
+msgstr ""
+
+msgid "Remove this device from the app?"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "No devices yet."
+msgstr ""
+
+msgid "Recent activity"
+msgstr ""
+
+msgid "No activity yet."
+msgstr ""
+
+msgid "Posts, categories and tags"
+msgstr ""
+
+msgid "Pages"
+msgstr ""
+
+msgid "Media library"
+msgstr ""
+
+msgid "Comments"
+msgstr ""
+
+msgid "Form messages"
+msgstr ""
+
+msgid "Shop (products and orders)"
+msgstr ""
+
+msgid "Push notifications"
+msgstr ""
+
+msgid "What the app can use"
+msgstr ""
+
+msgid "Switch whole areas on or off for the app."
+msgstr ""
+
+#, php-format
+msgid "Show in app: %s"
+msgstr ""
+
+msgid "Show in app"
+msgstr ""
+
+#, php-format
+msgid "Access: %s"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Read"
+msgstr ""
+
+msgid "Read and write"
+msgstr ""
+
+msgid "Menus and plugins"
+msgstr ""
+
+msgid ""
+"Every wp-admin menu and each plugin menu with its submenus. Choose what "
+"shows in the app and whether the app may only read or also change."
+msgstr ""
+
+msgid ""
+"The menu list is filled the next time an administrator opens any wp-admin "
+"page."
+msgstr ""
+
+msgid "Home screen and order"
+msgstr ""
+
+msgid "Show the quick-access grid on Home"
+msgstr ""
+
+msgid "Menu order (ids, comma separated)"
+msgstr ""
+
+msgid ""
+"Ids come from the Menus and plugins tab. Entries not listed follow in the "
+"default order."
+msgstr ""
+
+msgid "Branding (white label)"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Accent colour (6 hex digits)"
+msgstr ""
+
+msgid "Logo address (https)"
+msgstr ""
+
+msgid "Save branding"
+msgstr ""
+
+msgid "Live preview"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Critical"
+msgstr ""
+
+msgid "Warning"
+msgstr ""
+
+msgid "Info"
+msgstr ""
+
+msgid "Security events"
+msgstr ""
+
+msgid "The latest 50 security events from the last 14 days."
+msgstr ""
+
+msgid "No security events. All quiet."
+msgstr ""
+
+msgid "Filter by severity"
+msgstr ""
+
+msgid "No events match this filter."
+msgstr ""
+
+msgid "Alert rules"
+msgstr ""
+
+msgid "Choose which events raise a security alert."
+msgstr ""
+
+msgid ""
+"Security alerts are switched off on the Alerts tab, so none of these rules "
+"will notify."
+msgstr ""
+
+msgid "Alert after this many failed sign-ins"
+msgstr ""
+
+msgid "within this many minutes"
+msgstr ""
+
+msgid "Who can use the app"
+msgstr ""
+
+msgid ""
+"Tick the roles that may sign in to the app. Leave all unticked to allow "
+"every role that can edit. Administrators are always allowed."
+msgstr ""
+
+msgid "Session"
+msgstr ""
+
+msgid "Sign a device out after this many idle days (0 = default, 180 at most)"
+msgstr ""
+
+msgid "Overview"
+msgstr ""
+
+msgid "Connection status, activity and upcoming expiries."
+msgstr ""
+
+msgid "Choose what the app can use."
+msgstr ""
+
+msgid "Choose which menus show in the app."
+msgstr ""
+
+msgid "Home screen, order and branding."
+msgstr ""
+
+msgid "Events, alert rules and who can sign in."
+msgstr ""
+
+msgid "Alerts"
+msgstr ""
+
+msgid "Daily summary, security alerts and chat copy."
+msgstr ""
+
+msgid "Expiry, orders, forms, comments and reminders."
+msgstr ""
+
+#, php-format
+msgid "%d device connected"
+msgid_plural "%d devices connected"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Manage your site from your phone"
+msgstr ""
+
+msgid "Device removed."
+msgstr ""
+
+msgid "Branding saved."
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+#, php-format
+msgid "%1$d new order (%2$s)"
+msgid_plural "%1$d new orders (%2$s)"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d comment waiting"
+msgid_plural "%d comments waiting"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d product low on stock"
+msgid_plural "%d products low on stock"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "A quiet night: nothing needs you."
+msgstr ""
+
+msgid "Good morning: your site summary"
+msgstr ""
+
+msgid "ZeonYar test message"
+msgstr ""
+
+msgid "Test message sent."
+msgstr ""
+
+msgid "The test message could not be sent. Check the token and chat id."
+msgstr ""
+
+msgid "The new bot token is not valid, so the previous token was kept."
+msgstr ""
+
+#, php-format
+msgid "The last chat message failed (%1$s): %2$s"
+msgstr ""
+
+msgid "Smart alerts"
+msgstr ""
+
+msgid "Morning summary"
+msgstr ""
+
+msgid "Send it at (hour, site time)"
+msgstr ""
+
+msgid "Security alerts (the rules are on the Notifications tab)"
+msgstr ""
+
+msgid "Telegram or Bale copy"
+msgstr ""
+
+msgid ""
+"Optional. Every alert is also sent to your chat. The token stays on this "
+"site and is never sent to the app."
+msgstr ""
+
+msgid "Service"
+msgstr ""
+
+msgid "A token is saved. Leave empty to keep it."
+msgstr ""
+
+msgid "Bot token"
+msgstr ""
+
+msgid "Remove the saved token"
+msgstr ""
+
+msgid "Chat id"
+msgstr ""
+
+msgid "Orders"
+msgstr ""
+
+msgid "Low stock"
+msgstr ""
+
+msgid "Security alerts"
+msgstr ""
+
+msgid "Expiry reminders"
+msgstr ""
+
+msgid "Your own reminders"
+msgstr ""
+
+msgid "Send a test message"
+msgstr ""
+
+msgid "The pairing code is wrong or expired."
+msgstr ""
+
+msgid "This user cannot be paired."
+msgstr ""
+
+msgid "Missing device token."
+msgstr ""
+
+msgid "Too many requests."
+msgstr ""
+
+msgid "Device token is invalid or revoked."
+msgstr ""
+
+msgid "The paired user is no longer allowed."
+msgstr ""
+
+msgid "This device login expired. Pair the device again."
+msgstr ""
+
+msgid "Your account may not do this."
+msgstr ""
+
+#, php-format
+msgid "Low stock: %s"
+msgstr ""
+
+msgid "The app is not enabled for your role."
+msgstr ""
+
+msgid "This part is switched off for the app."
+msgstr ""
+
+msgid "This part is read-only in the app."
+msgstr ""
+
+msgid "The settings must be a JSON object."
+msgstr ""
+
+msgid "This section must be an object."
+msgstr ""
+
+msgid "Use a valid date in the form YYYY-MM-DD."
+msgstr ""
+
+msgid "This is not a valid domain name."
+msgstr ""
+
+msgid "Use at most 8 whole numbers of days between 0 and 365."
+msgstr ""
+
+msgid "Use a list of order status slugs."
+msgstr ""
+
+msgid "Unknown form source."
+msgstr ""
+
+msgid "Use a number of attempts between 3 and 100."
+msgstr ""
+
+msgid "Use a number of minutes between 1 and 1440."
+msgstr ""
+
+msgid "Use a list of at most 50 reminders."
+msgstr ""
+
+msgid ""
+"Each reminder needs a title, a valid date and a repeat of none, monthly or "
+"yearly."
+msgstr ""
+
+msgid "Use a list of user ids for a known notification type."
+msgstr ""
+
+msgid "The expiry date could not be found automatically. Enter it by hand."
+msgstr ""
+
+msgid "Expiry date found."
+msgstr ""
+
+msgid "Some settings are not valid."
+msgstr ""
+
+msgid "The certificate could not be read. Enter the date by hand."
+msgstr ""
+
+msgid "A new administrator is created"
+msgstr ""
+
+msgid "Someone with full control was added. Check it was you."
+msgstr ""
+
+msgid "A user is made an administrator"
+msgstr ""
+
+msgid "An existing account gained full control."
+msgstr ""
+
+msgid "An administrator signs in from a new network"
+msgstr ""
+
+msgid "Catches a stolen password used from somewhere unusual."
+msgstr ""
+
+msgid "A plugin or theme is installed, activated or deleted"
+msgstr ""
+
+msgid "Unexpected code is the usual sign of a hack."
+msgstr ""
+
+msgid "WordPress, plugin or theme files change (checked daily)"
+msgstr ""
+
+msgid "A daily check compares files with their original versions."
+msgstr ""
+
+msgid "The site address is changed"
+msgstr ""
+
+msgid "A changed address can send visitors somewhere else."
+msgstr ""
+
+msgid "Many failed sign-ins"
+msgstr ""
+
+msgid "Looks like someone guessing passwords. Set the limits below."
+msgstr ""
+
+msgid "Auto-detect"
+msgstr ""
+
+msgid "Expiry dates"
+msgstr ""
+
+msgid ""
+"The app is told before your domain, hosting or SSL certificate runs out."
+msgstr ""
+
+msgid "Send expiry reminders"
+msgstr ""
+
+msgid "Domain name"
+msgstr ""
+
+msgid "Leave empty to use this site."
+msgstr ""
+
+msgid "Domain expires on"
+msgstr ""
+
+msgid ""
+"Auto-detect asks the public RDAP service. If it fails, enter the date by "
+"hand."
+msgstr ""
+
+msgid "Hosting expires on"
+msgstr ""
+
+msgid "Read the SSL certificate automatically"
+msgstr ""
+
+msgid "No certificate date found yet."
+msgstr ""
+
+#, php-format
+msgid "Current date: %s"
+msgstr ""
+
+msgid "SSL expires on (used when automatic reading fails)"
+msgstr ""
+
+msgid "Remind me this many days before"
+msgstr ""
+
+msgid "Comma separated, for example 30, 7, 1, 0. Use 0 for the day itself."
+msgstr ""
+
+msgid "New WooCommerce order"
+msgstr ""
+
+msgid "Tell me when an order has one of these statuses:"
+msgstr ""
+
+msgid "WooCommerce is not active."
+msgstr ""
+
+msgid "Forms"
+msgstr ""
+
+msgid "New form entry"
+msgstr ""
+
+msgid "Other forms (wpyar_form_submitted hook)"
+msgstr ""
+
+msgid "New comment"
+msgstr ""
+
+msgid "Only comments waiting for moderation"
+msgstr ""
+
+msgid "Security rules"
+msgstr ""
+
+msgid "The master switch for security alerts is on the Alerts tab."
+msgstr ""
+
+msgid ""
+"Anything with a date: a renewal, a licence, a tax deadline. It uses the same "
+"reminder days as above."
+msgstr ""
+
+msgid "Does not repeat"
+msgstr ""
+
+msgid "Every month"
+msgstr ""
+
+msgid "Every year"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Repeat"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Save to add more empty rows."
+msgstr ""
+
+msgid "Who receives what"
+msgstr ""
+
+msgid "No one has paired the app yet."
+msgstr ""
+
+msgid "Leave a row empty to notify everyone who is allowed to see it."
+msgstr ""
+
+msgid "Form entries"
+msgstr ""
+
+msgid "This menu entry does not exist."
+msgstr ""
+
+msgid "This page is switched off for the app."
+msgstr ""
+
+msgid "The app has its own screen for this part."
+msgstr ""
+
+msgid "Your account may not open this page."
+msgstr ""
+
+msgid "This page cannot be opened in the app."
+msgstr ""
+
+msgid "This link is wrong, used or expired."
+msgstr ""
+
+msgid "Post not found."
+msgstr ""
+
+msgid "You cannot edit this post."
+msgstr ""
+
+msgid "Restore the post first."
+msgstr ""
+
+msgid "Unknown status."
+msgstr ""
+
+msgid "Bad date."
+msgstr ""
+
+msgid "You cannot delete this post."
+msgstr ""
+
+msgid "Already in the trash. Permanent delete is not available in the app."
+msgstr ""
+
+msgid "The post is not in the trash."
+msgstr ""
+
+msgid "Page not found."
+msgstr ""
+
+msgid "Name is required."
+msgstr ""
+
+msgid "Send a multipart field named \"file\"."
+msgstr ""
+
+msgid "The file is too large."
+msgstr ""
+
+msgid "Comment not found."
+msgstr ""
+
+msgid "Use approve, unapprove, spam, trash or restore."
+msgstr ""
+
+msgid "Write a reply first."
+msgstr ""
+
+msgid "Could not save the reply."
+msgstr ""
+
+msgid "Message not found."
+msgstr ""
+
+msgid "Too many pairing attempts. Wait a few minutes."
+msgstr ""
+
+msgid "Device not found."
+msgstr ""
+
+msgid "Product not found."
+msgstr ""
+
+msgid "You cannot edit this product."
+msgstr ""
+
+msgid "Variation not found."
+msgstr ""
+
+msgid "A price cannot be negative."
+msgstr ""
+
+msgid "The sale price cannot be above the regular price."
+msgstr ""
+
+msgid "Customer not found."
+msgstr ""
+
+msgid "Write a coupon code."
+msgstr ""
+
+msgid "This code already exists."
+msgstr ""
+
+msgid "Unknown coupon type."
+msgstr ""
+
+msgid "The amount is not valid."
+msgstr ""
+
+msgid "Unknown period."
+msgstr ""
+
+msgid "Unknown order status."
+msgstr ""
+
+msgid "Order not found."
+msgstr ""
+
+msgid "Changed from the ZeonYar app."
+msgstr ""
+
+msgid "Write a note first."
+msgstr ""
+
+msgid "Expired"
+msgstr ""
+
+msgid "Expires today"
+msgstr ""
+
+#, php-format
+msgid "%d day left"
+msgid_plural "%d days left"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+msgid "A user became administrator"
+msgstr ""
+
+msgid "Admin page blocked"
+msgstr ""
+
+msgid "Admin page link failed"
+msgstr ""
+
+msgid "Admin page open denied"
+msgstr ""
+
+msgid "Admin page opened in the app"
+msgstr ""
+
+msgid "Admin page session started"
+msgstr ""
+
+msgid "An update needs a title."
+msgstr ""
+
+msgid "Attach a file"
+msgstr ""
+
+msgid "Back to conversations"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Chat"
+msgstr ""
+
+msgid "Chat message"
+msgstr ""
+
+msgid "Choose a device to start chatting."
+msgstr ""
+
+msgid "Comment approved"
+msgstr ""
+
+msgid "Comment deleted"
+msgstr ""
+
+msgid "Comment marked as spam"
+msgstr ""
+
+msgid "Comment moved to trash"
+msgstr ""
+
+msgid "Comment reply sent"
+msgstr ""
+
+msgid "Comment restored"
+msgstr ""
+
+msgid "Comment set to pending"
+msgstr ""
+
+msgid "Conversation"
+msgstr ""
+
+msgid "Could not load the conversation. Retrying..."
+msgstr ""
+
+msgid "Coupon created"
+msgstr ""
+
+msgid "Daily summary"
+msgstr ""
+
+msgid "Delete this message?"
+msgstr ""
+
+msgid "Device paired"
+msgstr ""
+
+msgid "Device removed"
+msgstr ""
+
+msgid "Enter sends, Shift+Enter adds a new line."
+msgstr ""
+
+msgid "Expiry reminder"
+msgstr ""
+
+msgid "Failed sign-in attempts"
+msgstr ""
+
+msgid "File not found."
+msgstr ""
+
+msgid "Form message"
+msgstr ""
+
+msgid "Give the update card a title."
+msgstr ""
+
+msgid "Load earlier messages"
+msgstr ""
+
+msgid "Media uploaded"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "New administrator account"
+msgstr ""
+
+msgid "New chat message from the dashboard"
+msgstr ""
+
+msgid "New order"
+msgstr ""
+
+msgid "No file was sent."
+msgstr ""
+
+msgid "No messages yet"
+msgstr ""
+
+msgid "No messages yet. Say hello to start the conversation."
+msgstr ""
+
+msgid "No paired devices yet. Pair the app from the Overview tab, then you can chat with its owner here."
+msgstr ""
+
+msgid "Open file"
+msgstr ""
+
+msgid "Order status changed"
+msgstr ""
+
+msgid "Pairing code created"
+msgstr ""
+
+msgid "Pairing failed"
+msgstr ""
+
+msgid "Photo"
+msgstr ""
+
+msgid "Plugin activated"
+msgstr ""
+
+msgid "Plugin deleted"
+msgstr ""
+
+msgid "Post created"
+msgstr ""
+
+msgid "Post deleted"
+msgstr ""
+
+msgid "Post moved to trash"
+msgstr ""
+
+msgid "Post updated"
+msgstr ""
+
+msgid "Product created"
+msgstr ""
+
+msgid "Product deleted"
+msgstr ""
+
+msgid "Product moved to trash"
+msgstr ""
+
+msgid "Product updated"
+msgstr ""
+
+msgid "Product variation updated"
+msgstr ""
+
+msgid "Reminder"
+msgstr ""
+
+msgid "Remove the attached file"
+msgstr ""
+
+msgid "Send"
+msgstr ""
+
+msgid "Send as a highlighted update card"
+msgstr ""
+
+msgid "Sending..."
+msgstr ""
+
+msgid "Sends a notification to the app when you write to a device from the Chat tab."
+msgstr ""
+
+msgid "Sent"
+msgstr ""
+
+msgid "Talk to the people who use the app: messages, files and update cards."
+msgstr ""
+
+msgid "That file is too large."
+msgstr ""
+
+msgid "The app can only send text messages."
+msgstr ""
+
+msgid "The file could not be stored."
+msgstr ""
+
+msgid "The file is empty."
+msgstr ""
+
+msgid "The message could not be deleted."
+msgstr ""
+
+msgid "The message could not be saved."
+msgstr ""
+
+msgid "The message could not be sent. Try again."
+msgstr ""
+
+msgid "The message is empty."
+msgstr ""
+
+msgid "The upload folder is not writable."
+msgstr ""
+
+msgid "Theme switched"
+msgstr ""
+
+msgid "This file type is not allowed."
+msgstr ""
+
+msgid "This message was deleted."
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Too many messages. Try again in a minute."
+msgstr ""
+
+msgid "Update"
+msgstr ""
+
+msgid "Update card"
+msgstr ""
+
+msgid "Update title"
+msgstr ""
+
+msgid "Write a message..."
+msgstr ""
+
+msgid "Yes, delete"
+msgstr ""
+
+msgid "Yesterday"
+msgstr ""
+
+msgid "You"
+msgstr ""
+
+msgid "You can only delete messages sent from the dashboard."
+msgstr ""
+
+msgid "You can only delete your own messages."
+msgstr ""
+
+msgid "unread"
+msgstr ""
+
+
+msgid "Attachment"
+msgstr ""
+
+msgid "Bad or expired code"
+msgstr ""
+
+msgid "Chat messages"
+msgstr ""
+
+msgid "Code already used"
+msgstr ""
+
+msgid "Comment"
+msgstr ""
+
+msgid "Coupon"
+msgstr ""
+
+msgid "Order"
+msgstr ""
+
+msgid "Post"
+msgstr ""
+
+msgid "Product"
+msgstr ""
+
+msgid "Variation"
+msgstr ""
+
+msgid "less than a minute"
+msgstr ""
+
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The request must be a JSON object."
+msgstr ""
+
+msgid "Write a title."
+msgstr ""
+
+msgid "Pick a valid date and time."
+msgstr ""
+
+msgid "Choose none, daily, weekly or monthly."
+msgstr ""
+
+msgid "This device is not paired."
+msgstr ""
+
+msgid "Some fields are not valid."
+msgstr ""
+
+msgid "Sent."
+msgstr ""
+
+msgid "Could not send. Check that the device is still paired."
+msgstr ""
+
+msgid "Write a title and pick a valid date and time."
+msgstr ""
+
+msgid "Scheduled notifications"
+msgstr ""
+
+msgid "Write a message and the app shows it at the time you pick."
+msgstr ""
+
+msgid "Scheduled"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Every day"
+msgstr ""
+
+msgid "Every week"
+msgstr ""
+
+msgid "When"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "All paired devices"
+msgstr ""
+
+msgid "Send now"
+msgstr ""
+
+msgid "Nothing scheduled yet."
+msgstr ""
+
+msgid "New scheduled notification"
+msgstr ""
+
+msgid "Times use the site timezone (%s). WordPress sends the message when someone visits the site or when a real cron job calls wp-cron.php, so for exact timing set up a server cron job."
+msgstr ""
+
+msgid "Date and time"
+msgstr ""
+
+msgid "Send to"
+msgstr ""
+
+msgid "Schedule"
+msgstr ""
+
+msgid "Edit dates"
+msgstr ""
+
+msgid "Domain registrar"
+msgstr ""
+
+msgid "Hosting provider"
+msgstr ""
+
+msgid "SSL expires on (manual override)"
+msgstr ""
+
+msgid "Used when automatic reading is off or fails."
+msgstr ""
+
+msgid "App notifications"
+msgstr ""
+
+msgid "Notify the app when a checklist is created"
+msgstr ""
+
+msgid "Notify the app when a checklist item is ticked"
+msgstr ""
+
+msgid "Write the update text first."
+msgstr ""
+
+msgid "Expiry dates saved."
+msgstr ""
+
+msgid "Web app (iPhone):"
+msgstr ""
+
+msgid "iPhone / iPad"
+msgstr ""
+
+msgid "Scan with the Camera app, then add it to the Home Screen"
+msgstr ""
+
+msgid "Scan with the iPhone Camera"
+msgstr ""
+
+msgid "It opens the web app in Safari."
+msgstr ""
+
+msgid "Add to Home Screen"
+msgstr ""
+
+msgid "Tap Share, then Add to Home Screen."
+msgstr ""
+
+msgid "Open ZeonYar from the Home Screen"
+msgstr ""
+
+msgid "Scan the other QR above or type the code. The code expires in 10 minutes."
+msgstr ""
+
+msgid "%d new message from the app"
+msgstr ""
+
+msgid "%d new messages from the app"
+msgstr ""
+
+msgid "Open Chat"
+msgstr ""
+
+msgid "New message from the app"
+msgstr ""
+
+msgid "+%d more"
+msgstr ""
+
+msgid "Chat found"
+msgstr ""
+
+msgid "Checklist"
+msgstr ""
+
+msgid "Connected as @%s"
+msgstr ""
+
+msgid "Could not reach the service."
+msgstr ""
+
+msgid "Detect chat id"
+msgstr ""
+
+msgid "Hide token"
+msgstr ""
+
+msgid "How to connect (2 minutes)"
+msgstr ""
+
+msgid "In Telegram (or Bale) open @BotFather (or @botfather) and create a bot. Copy the token it gives you."
+msgstr ""
+
+msgid "More events"
+msgstr ""
+
+msgid "No bot token is saved."
+msgstr ""
+
+msgid "No messages yet. Open the bot (@%s), send it /start, then press Detect again."
+msgstr ""
+
+msgid "Not connected: %s"
+msgstr ""
+
+msgid "Open ZeonYar"
+msgstr ""
+
+msgid "Open comment"
+msgstr ""
+
+msgid "Open order"
+msgstr ""
+
+msgid "Open product"
+msgstr ""
+
+msgid "Open your bot and send it /start (or add it to a group and write there)."
+msgstr ""
+
+msgid "Paste the bot token first."
+msgstr ""
+
+msgid "Paste the token below and save. You will see \"Connected as\" with your bot name."
+msgstr ""
+
+msgid "Press \"Detect chat id\". Then save and press \"Send a test message\"."
+msgstr ""
+
+msgid "Save the token and chat id, then you can send a test message."
+msgstr ""
+
+msgid "Show token"
+msgstr ""
+
+msgid "Switch the service on and save the token and chat id first."
+msgstr ""
+
+msgid "The test message could not be sent: %s"
+msgstr ""
+
+msgid "Update cards"
+msgstr ""
+
+msgid "What to send"
+msgstr ""
+
+msgid "Working…"
+msgstr ""
+
+msgid "Your alerts will arrive here."
+msgstr ""

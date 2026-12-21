@@ -1,0 +1,14 @@
+name: ios-compile
+# Proves the iOS side compiles (no Apple account, no signing). Private repo minutes may run out; then log it.
+on: [workflow_dispatch]
+jobs:
+  ios:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,wasm32-unknown-unknown
+      - run: cargo install trunk --locked
+      - run: cd app/ui && trunk build --release
+      - run: cd app && cargo check -p wpyar-core && cargo check --target aarch64-apple-ios -p wpyar

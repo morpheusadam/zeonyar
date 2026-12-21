@@ -1,0 +1,592 @@
+openapi: 3.0.3
+info:
+  title: WPyar API
+  version: 1.0.0
+  description: REST namespace wpyar/v1. Auth = Bearer wpy_<48 hex> device token from /pair (except /health, /pair). Woo routes exist only when WooCommerce is active.
+servers:
+  - url: /wp-json/wpyar/v1
+security:
+  - bearer: []
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer}
+paths:
+  "/health":
+    get:
+      summary: "Health and plugin version (public)"
+      security: []
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/pair":
+    post:
+      summary: "Exchange one-time pairing code for a device token (public, rate limited)"
+      security: []
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/site":
+    get:
+      summary: "Site info, capabilities, active integrations"
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/site/logo":
+    get:
+      summary: "Site logo as a small data URI plus change hash (app cache)"
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+  "/devices":
+    get:
+      summary: "List paired devices (admin)"
+      x-capability: manage_options
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/devices/{id}":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    delete:
+      summary: "Revoke a device"
+      x-capability: manage_options
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/devices/current/prefs":
+    put:
+      summary: "Per-device notification preferences"
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/devices/current/push-token":
+    put:
+      summary: "Register push token / channel"
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/brand":
+    get:
+      summary: "White-label brand (name, accent, logo) set on the plugin page"
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/app-config":
+    get:
+      summary: "What the app may show and do on this site: feature switches, per-area access (off/read/write), menu and plugin tree, display order, session days"
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing or area switched off}
+  "/plugin-pages/open":
+    post:
+      summary: "One-time link (60 s) to open an enabled plugin admin page in a scoped wp-admin session (read = GET only, write = may submit)"
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, required: [id], properties: {id: {type: string}}}
+      responses:
+        "200": {description: "url, expires_in, access, title"}
+        "401": {description: Missing or revoked token}
+        "403": {description: Entry off, not allowed, or capability missing}
+        "404": {description: Unknown menu id}
+        "429": {description: Too many requests}
+  "/events":
+    get:
+      summary: "Polling feed of new orders, comments, form messages, low stock (since cursor)"
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/chat/messages":
+    get:
+      summary: "Chat: messages of this device conversation (after_id, before_id, limit)"
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+    post:
+      summary: "Chat: send a text message to the site owner"
+      responses:
+        "201": {description: OK}
+        "401": {description: Missing or revoked token}
+  "/chat/upload":
+    post:
+      summary: "Chat: upload a file or image (multipart field file, optional body)"
+      responses:
+        "201": {description: OK}
+        "401": {description: Missing or revoked token}
+  "/chat/messages/{id}":
+    delete:
+      summary: "Chat: delete one of your own messages (tombstone)"
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+  "/chat/read":
+    post:
+      summary: "Chat: mark site messages as read up to last_id"
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+  "/chat/file/{id}":
+    get:
+      summary: "Chat: download an attached file (authenticated)"
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+  "/notifications/settings":
+    get:
+      summary: "Notification settings (expiry, orders, forms, comments, security, custom rules, recipients) + status + options (admin)"
+      x-capability: manage_options
+      responses:
+        "200": {description: "settings, status, options"}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+    put:
+      summary: "Partially update notification settings; strict validation, field errors in data.errors (admin)"
+      x-capability: manage_options
+      responses:
+        "200": {description: "Saved; same shape as GET"}
+        "400": {description: "wpyar_invalid with data.errors per field"}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/notifications/detect":
+    post:
+      summary: "Auto-detect a domain expiry date (RDAP) or read the SSL certificate expiry (admin)"
+      x-capability: manage_options
+      responses:
+        "200": {description: "ok, date, message"}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/scheduled":
+    get:
+      summary: "List scheduled notifications (timed reminders) and paired devices (admin)"
+      x-capability: manage_options
+      responses:
+        "200": {description: "items, devices, now"}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+    post:
+      summary: "Create a scheduled notification: title, message, when (site time), repeat, device (admin)"
+      x-capability: manage_options
+      responses:
+        "200": {description: "Created item"}
+        "400": {description: "wpyar_invalid"}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/scheduled/{id}":
+    put:
+      summary: "Edit a scheduled notification (admin)"
+      x-capability: manage_options
+      responses:
+        "200": {description: "Updated item"}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+        "404": {description: Not found}
+    delete:
+      summary: "Cancel a scheduled notification (admin)"
+      x-capability: manage_options
+      responses:
+        "200": {description: "Cancelled"}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+        "404": {description: Not found}
+  "/scheduled/{id}/send":
+    post:
+      summary: "Send a scheduled notification now (admin)"
+      x-capability: manage_options
+      responses:
+        "200": {description: "Sent"}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+        "404": {description: Not found}
+  "/audit":
+    get:
+      summary: "Audit log (admin)"
+      x-capability: manage_options
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/dashboard":
+    get:
+      summary: "Summary: post counts, pending comments, new form messages, Woo sales today/week/month (+prev), order counts per status, low-stock count"
+      x-capability: edit_posts
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/posts":
+    get:
+      summary: "List/search/filter posts (status, search, category, page, per_page)"
+      x-capability: edit_posts
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+    post:
+      summary: "Create post from simple blocks (paragraph, heading, list, image, gallery)"
+      x-capability: edit_posts
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/posts/{id}":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    get:
+      summary: "Get post"
+      x-capability: edit_posts
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+    put:
+      summary: "Update post (PUT/PATCH): title, blocks, status, schedule, categories, tags, featured image"
+      x-capability: edit_posts
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+    delete:
+      summary: "Move to trash (never permanent delete)"
+      x-capability: edit_posts
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/posts/{id}/restore":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    post:
+      summary: "Restore from trash"
+      x-capability: edit_posts
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/pages":
+    get:
+      summary: "Pages, read-only"
+      x-capability: edit_pages
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/pages/{id}":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    get:
+      summary: "Page, read-only"
+      x-capability: edit_pages
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/categories":
+    get:
+      summary: "List categories"
+      x-capability: edit_posts
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+    post:
+      summary: "Create category"
+      x-capability: manage_categories
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/tags":
+    get:
+      summary: "List tags"
+      x-capability: edit_posts
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+    post:
+      summary: "Create tag"
+      x-capability: edit_posts
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/media":
+    get:
+      summary: "Media library"
+      x-capability: upload_files
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+    post:
+      summary: "Upload (multipart field file), server-side resize"
+      x-capability: upload_files
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/comments":
+    get:
+      summary: "List comments by status"
+      x-capability: moderate_comments
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/comments/{id}/status":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    post:
+      summary: "approve | hold | spam | trash"
+      x-capability: moderate_comments
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/comments/{id}/reply":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    post:
+      summary: "Reply as the site user"
+      x-capability: moderate_comments
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/forms/messages":
+    get:
+      summary: "Form messages (Flamingo/CF7, Fluent Forms, WPForms)"
+      x-capability: edit_others_posts
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/forms/messages/{id}":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    get:
+      summary: "One message, id = provider:number"
+      x-capability: edit_others_posts
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/forms/messages/{id}/read":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    post:
+      summary: "Mark read"
+      x-capability: edit_others_posts
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/products":
+    get:
+      summary: "WooCommerce only: list/search products"
+      x-capability: edit_products
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+    post:
+      summary: "Create product"
+      x-capability: publish_products
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/products/{id}":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    get:
+      summary: "Product"
+      x-capability: edit_products
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+    put:
+      summary: "Quick update: name, price, sale price, stock, in-stock, status, images, categories"
+      x-capability: edit_products
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+    delete:
+      summary: "Trash only"
+      x-capability: delete_products
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/products/categories":
+    get:
+      summary: "Product categories"
+      x-capability: edit_products
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/products/{id}/variations":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    get:
+      summary: "Variations of a variable product with price and stock"
+      x-capability: edit_products
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/variations/{id}":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    put:
+      summary: "Change a variation's price and stock"
+      x-capability: edit_products
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/customers":
+    get:
+      summary: "Customers with orders count and total spent"
+      x-capability: edit_shop_orders
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/customers/{id}":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    get:
+      summary: "Customer detail, addresses and recent orders"
+      x-capability: edit_shop_orders
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/coupons":
+    get:
+      summary: "List coupons"
+      x-capability: edit_shop_coupons
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+    post:
+      summary: "Create a coupon (percent, fixed cart, fixed product)"
+      x-capability: publish_shop_coupons
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/reports/sales":
+    get:
+      summary: "Sales by day, week or month (period=day|week|month)"
+      x-capability: edit_shop_orders
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/reports/top-products":
+    get:
+      summary: "Best sellers of the last N days"
+      x-capability: edit_shop_orders
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/orders":
+    get:
+      summary: "List/filter orders"
+      x-capability: edit_shop_orders
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/orders/{id}":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    get:
+      summary: "Order detail incl. billing contact (phone, email)"
+      x-capability: edit_shop_orders
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/orders/{id}/status":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    post:
+      summary: "Change status"
+      x-capability: edit_shop_orders
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/orders/{id}/notes":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    get:
+      summary: "Order notes"
+      x-capability: edit_shop_orders
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+    post:
+      summary: "Add order note"
+      x-capability: edit_shop_orders
+      responses:
+        "200": {description: OK}
+        "401": {description: Missing or revoked token}
+        "403": {description: Capability missing}
+  "/work/summary":
+    get:
+      summary: "Project summary: checklist progress and unpaid invoices, with rev for cheap polling (ETag / If-None-Match)"
+      responses:
+        "200": {description: OK}
+        "304": {description: Not modified (If-None-Match matched)}
+        "401": {description: Missing or revoked token}
+  "/work/checklists":
+    get:
+      summary: "Checklists with items and progress (ETag / If-None-Match)"
+      responses:
+        "200": {description: OK}
+        "304": {description: Not modified (If-None-Match matched)}
+        "401": {description: Missing or revoked token}
+  "/work/timeline":
+    get:
+      summary: "Done-work timeline, newest first (limit 1-200)"
+      responses:
+        "200": {description: OK}
+        "304": {description: Not modified (If-None-Match matched)}
+        "401": {description: Missing or revoked token}
+  "/work/invoices":
+    get:
+      summary: "Sent, paid and cancelled invoices; drafts are never listed"
+      responses:
+        "200": {description: OK}
+        "304": {description: Not modified (If-None-Match matched)}
+        "401": {description: Missing or revoked token}
+  "/work/invoices/{id}":
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    get:
+      summary: "One invoice with line items and site name/logo; 404 for drafts"
+      responses:
+        "200": {description: OK}
+        "304": {description: Not modified (If-None-Match matched)}
+        "401": {description: Missing or revoked token}
+        "404": {description: Not found or still a draft}

@@ -1,0 +1,16 @@
+{
+ "orange": "#F87B16",
+ "orange_text": "#BA5C10",
+ "orange_hover": "#A5520F",
+ "orange_tint": "#FEF2E8",
+ "ink": "#363636",
+ "bg": "#FFFFFF",
+ "bg_warm": "#FBF8F5",
+ "border": "#E7E0D9",
+ "muted": "#625C56",
+ "dark_bg": "#1B1A19",
+ "dark_surface": "#262422",
+ "dark_border": "#3B3834",
+ "dark_text": "#F3EFEB",
+ "dark_muted": "#A8A29B"
+}

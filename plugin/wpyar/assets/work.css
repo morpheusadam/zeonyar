@@ -1,0 +1,87 @@
+/* ZeonYar "Project" tab. Scoped under .wpyar-app; no pulsing or glow. */
+.wpyar-app .wpyar-work { display: block; }
+.wpyar-app .wpw-stack { display: grid; gap: 14px; margin-top: 14px; }
+.wpyar-app .wpw-segs { display: inline-flex; gap: 4px; padding: 4px; background: var(--surface2); border: 1px solid var(--line); border-radius: var(--r); }
+.wpyar-app .wpw-seg { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 0; border-radius: calc(var(--r) - 2px); background: transparent; color: var(--ink2); font: inherit; font-weight: 600; cursor: pointer; }
+.wpyar-app .wpw-seg:hover { color: var(--ink); }
+.wpyar-app .wpw-seg.is-on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.wpyar-app .wpw-seg:focus-visible { outline: 2px solid var(--o); outline-offset: 2px; }
+.wpyar-app .wpw-count { font-size: 12px; font-weight: 600; color: var(--mut); background: var(--surface2); padding: 1px 8px; border-radius: 999px; }
+.wpyar-app .wpw-seg.is-on .wpw-count { background: var(--accent-soft); color: var(--od); }
+
+.wpyar-app .wpw-new h3,
+.wpyar-app .wpw-form h3 { margin: 0 0 10px; font-size: 14px; color: var(--ink); }
+.wpyar-app .wpw-add { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.wpyar-app .wpw-add input[type=text] { flex: 1 1 220px; }
+
+.wpyar-app .wpw-list { padding: 0; overflow: hidden; }
+.wpyar-app .wpw-lhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 14px 0; }
+.wpyar-app .wpw-toggle { flex: 1; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 700; text-align: start; cursor: pointer; }
+.wpyar-app .wpw-toggle:focus-visible { outline: 2px solid var(--o); outline-offset: 2px; }
+.wpyar-app .wpw-chev { display: inline-block; width: 18px; font-size: 20px; line-height: 1; color: var(--mut); transition: transform .15s ease; }
+.wpyar-app .wpw-chev.is-open { transform: rotate(90deg); }
+.wpyar-app .wpw-prog-txt { color: var(--ink2); font-size: 13px; white-space: nowrap; }
+.wpyar-app .wpw-bar { height: 6px; margin: 0 14px 12px; background: var(--surface2); border-radius: 999px; overflow: hidden; }
+.wpyar-app .wpw-bar span { display: block; height: 100%; background: var(--ok); border-radius: 999px; transition: width .25s ease; }
+.wpyar-app .wpw-tools { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.wpyar-app .wpw-list > .wpw-tools { display: flex; padding: 0 14px 10px; }
+.wpyar-app .wpw-list > .wpw-tools input[type=text] { flex: 1 1 200px; }
+.wpyar-app .wpw-sure { color: var(--crit); font-weight: 600; font-size: 13px; }
+.wpyar-app .wpw-tools .wpyar-btn { min-height: 36px; padding: 0 12px; }
+
+.wpyar-app .wpw-ico { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink2); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+.wpyar-app .wpw-ico:hover:not(:disabled) { border-color: var(--line2); color: var(--ink); }
+.wpyar-app .wpw-ico:disabled { opacity: .35; cursor: default; }
+.wpyar-app .wpw-ico:focus-visible { outline: 2px solid var(--o); outline-offset: 2px; }
+
+.wpyar-app .wpw-items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.wpyar-app .wpw-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.wpyar-app .wpw-item:last-child { border-bottom: 0; }
+.wpyar-app .wpw-none { padding: 14px; color: var(--mut); }
+.wpyar-app .wpw-check { margin-top: 3px; width: 20px; height: 20px; flex: none; }
+.wpyar-app .wpw-itxt { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.wpyar-app .wpw-ititle { overflow-wrap: anywhere; }
+.wpyar-app .wpw-item.is-done .wpw-ititle { color: var(--mut); text-decoration: line-through; }
+.wpyar-app .wpw-note { color: var(--mut); font-size: 12px; overflow-wrap: anywhere; }
+.wpyar-app .wpw-edit { display: grid; gap: 8px; width: 100%; }
+.wpyar-app .wpw-list > .wpw-add { padding: 10px 14px 14px; border-top: 1px solid var(--line); }
+
+.wpyar-app .wpw-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.wpyar-app .wpw-hint { margin: 0; color: var(--mut); font-size: 13px; }
+.wpyar-app .wpw-inv-list { padding: 0; }
+.wpyar-app .wpw-inv-row { border-bottom: 1px solid var(--line); }
+.wpyar-app .wpw-inv-row:last-child { border-bottom: 0; }
+.wpyar-app .wpw-inv-main { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 14px; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
+.wpyar-app .wpw-inv-main:hover { background: var(--surface2); }
+.wpyar-app .wpw-inv-main:focus-visible { outline: 2px solid var(--o); outline-offset: -2px; }
+.wpyar-app .wpw-inv-no { font-weight: 700; white-space: nowrap; }
+.wpyar-app .wpw-inv-title { flex: 1; min-width: 0; color: var(--ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wpyar-app .wpw-inv-total { font-weight: 700; white-space: nowrap; }
+
+.wpyar-app .wpw-form { display: grid; gap: 16px; }
+.wpyar-app .wpw-lbl { display: block; margin-bottom: 4px; color: var(--ink2); font-size: 12px; font-weight: 600; }
+.wpyar-app .wpw-form textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line2); border-radius: var(--r); background: var(--surface); color: var(--ink); font: inherit; }
+.wpyar-app .wpw-wide { display: block; }
+.wpyar-app .wpw-lines { display: grid; gap: 8px; overflow-x: auto; }
+.wpyar-app .wpw-line { display: grid; grid-template-columns: minmax(160px, 3fr) minmax(70px, 1fr) minmax(100px, 1.4fr) minmax(90px, 1.2fr) 36px; gap: 8px; align-items: center; min-width: 560px; }
+.wpyar-app .wpw-line-head { color: var(--mut); font-size: 12px; font-weight: 600; }
+.wpyar-app .wpw-amt { font-weight: 600; text-align: end; }
+.wpyar-app .wpw-cur { text-transform: uppercase; }
+.wpyar-app .wpw-totals { display: grid; gap: 4px; margin-inline-start: auto; min-width: 240px; max-width: 100%; }
+.wpyar-app .wpw-trow { display: flex; justify-content: space-between; gap: 24px; color: var(--ink2); }
+.wpyar-app .wpw-trow.is-strong { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line2); color: var(--ink); font-weight: 700; font-size: 16px; }
+.wpyar-app .wpw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wpyar-app .wpw-actions a.wpyar-btn { display: inline-flex; align-items: center; text-decoration: none; }
+
+@media (max-width: 600px) {
+	.wpyar-app .wpw-inv-main { flex-wrap: wrap; }
+	.wpyar-app .wpw-inv-title { flex-basis: 100%; order: 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.wpyar-app .wpw-bar span,
+	.wpyar-app .wpw-chev { transition: none; }
+}
+.wpyar-app .wpw-lbl { display: block; font-weight: 700; font-size: 14px; margin-bottom: 8px; color: var(--ink); }
+.wpyar-app .wpw-new { padding: 14px 16px; }
+.wpyar-app .wpw-add input[type=text][aria-invalid=true] { border-color: var(--crit); }
+.wpyar-app .wpw-err { margin: 8px 0 0; color: var(--crit); font-size: 13px; font-weight: 600; }

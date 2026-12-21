@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZeonYar design gallery</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* gallery-only layout, not part of the design system */
+  html { background: #1b1d2e; }
+  body { margin: 0; }
+  .g-controls { position: sticky; top: 0; z-index: 99; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; background: #11121c; justify-content: center; }
+  .g-controls button { color: #eee; background: #2a2d45; border-radius: 8px; padding: 8px 12px; font: 600 13px system-ui; min-block-size: 36px; }
+  .g-controls button[aria-pressed="true"] { background: #5b6bf0; }
+  body.shot .g-controls { display: none; }
+  .g-col { inline-size: 390px; margin-inline: auto; }
+  .phone { --wy-safe-top: 47px; --wy-safe-bottom: 34px; inline-size: 390px; block-size: 844px; min-block-size: 0; }
+  .sb { position: absolute; z-index: 60; inset-block-start: 14px; inset-inline: 30px; display: flex; justify-content: space-between; align-items: center; font: 600 15px/1 -apple-system, "Inter", sans-serif; pointer-events: none; direction: ltr; }
+  .sb i { display: inline-block; inline-size: 25px; block-size: 12px; border-radius: 4px; border: 1.5px solid currentColor; position: relative; opacity: .85; }
+  .sb i::after { content: ""; position: absolute; inset: 1.5px; inset-inline-end: 6px; background: currentColor; border-radius: 2px; }
+  .flow { --wy-safe-top: 8px; --wy-safe-bottom: 20px; block-size: auto; min-block-size: 0; overflow: hidden; padding-block: 16px 40px; padding-inline: 20px; }
+  .flow > * + * { margin-block-start: 12px; }
+  .demo-frame { position: relative; block-size: 380px; border-radius: var(--wy-r-card); overflow: hidden; isolation: isolate; border: 1px solid var(--wy-glass-border); }
+  .demo-frame--short { block-size: 112px; }
+  .demo-frame--bleed { margin-inline: -20px; border-radius: 0; border-inline: 0; }
+  .demo-frame .wy-sheet { inset-inline: 6px; inset-block-end: 6px; }
+  .demo-frame .wy-tabbar-wrap { padding-block-end: 10px; }
+  .demo-bg { position: absolute; inset: 0; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .sw { aspect-ratio: 1; border-radius: 14px; border: 1px solid var(--wy-glass-border); }
+  .scale > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-block: 3px; }
+  .scale small { color: var(--wy-text-2); font: 500 12px/1 var(--wy-font); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="g-controls" id="ctl">
+  <button data-k="theme" data-v="light">Light</button><button data-k="theme" data-v="dark">Dark</button>
+  <button data-k="lang" data-v="fa">fa (RTL)</button><button data-k="lang" data-v="en">en (LTR)</button>
+  <button data-k="tr" data-v="reduce">Reduce transparency</button><button data-k="mo" data-v="reduce">Reduce motion</button>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1V10"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5z"/><path d="M9 8a3 3 0 0 1 6 0"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-chevl" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-updown" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 5.5L20 8"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13 6 5.5h12l2.5 7.5"/><path d="M3.5 13v5a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5v-5h-5.5a3 3 0 0 1-6 0z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4M4 5v3.5h3.5"/><path d="M4 13a8 8 0 0 0 14 4M20 19v-3.5h-3.5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5a3.75 3.75 0 0 1-.5 7.5z"/></symbol>
+  </defs>
+</svg>
+
+<div class="g-col" id="root"></div>
+
+<script>
+const q = new URLSearchParams(location.search);
+const state = { theme: q.get('theme') || 'light', lang: q.get('lang') || 'en', tr: q.get('tr') || '', mo: q.get('mo') || '' };
+if (q.get('shot')) document.body.classList.add('shot');
+
+function render() {
+  const L = state.lang === 'fa';
+  const t = (fa, en) => (L ? fa : en);
+  const n = s => (L ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]).replace(/,/g, '٬').replace(/\./g, '٫').replace(/%/g, '٪') : String(s));
+  const money = v => `${n(v)} ${t('تومان', 'Toman')}`;
+  const ic = (id, cls = '') => `<svg class="wy-ic ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  const html = document.documentElement;
+  html.lang = state.lang; html.dir = L ? 'rtl' : 'ltr';
+  html.setAttribute('data-theme', state.theme);
+  state.tr ? html.setAttribute('data-transparency', 'reduce') : html.removeAttribute('data-transparency');
+  state.mo ? html.setAttribute('data-motion', 'reduce') : html.removeAttribute('data-motion');
+  document.querySelectorAll('#ctl button').forEach(b => b.setAttribute('aria-pressed', String(state[b.dataset.k] === b.dataset.v || (b.dataset.v === 'reduce' && state[b.dataset.k] === 'reduce'))));
+
+  const days = L ? ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'] : ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  const hs = [0.42, 0.58, 0.36, 0.74, 0.9, 0.62, 0.5];
+  const bars = (active = 4) => `<div class="wy-chart__plot" role="img" aria-label="${t('نمودار فروش هفتگی', 'Weekly sales chart')}">${hs.map((h, i) => `<div class="wy-bar${i === active ? ' is-active' : ''}" style="--h:${h}">${i === active ? `<span class="wy-tip">${t('۱۸ میلیون', '18.2M')}</span>` : ''}</div>`).join('')}</div>
+    <div class="wy-chart__axis">${days.map(d => `<span>${d}</span>`).join('')}</div>`;
+  const seg = (name, items, sel) => `<div class="wy-seg" role="radiogroup">${items.map((s, i) => `<label class="wy-seg__item"><input type="radio" name="${name}" ${i === sel ? 'checked' : ''}><span>${s}</span></label>`).join('')}</div>`;
+  const tabbar = `<div class="wy-tabbar-wrap">
+    <nav class="wy-tabbar wy-glass-chrome" aria-label="${t('ناوبری اصلی', 'Main navigation')}">
+      <button class="wy-tab" aria-current="page">${ic('home')}<span>${t('داشبورد', 'Dashboard')}</span></button>
+      <button class="wy-tab">${ic('file')}<span>${t('نوشته‌ها', 'Posts')}</span></button>
+      <button class="wy-tab">${ic('box')}<span>${t('محصولات', 'Products')}</span></button>
+      <button class="wy-tab">${ic('bag')}<span>${t('سفارش‌ها', 'Orders')}</span></button>
+      <button class="wy-tab">${ic('more')}<span>${t('بیشتر', 'More')}</span></button>
+    </nav>
+    <button class="wy-fab" aria-label="${t('افزودن', 'Add new')}">${ic('plus', 'wy-ic--lg')}</button>
+  </div>`;
+  const spark = '<svg class="wy-spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C12 20 16 10 28 13 S44 22 56 14 S72 4 84 8 S96 5 100 3"/></svg>';
+  const sparkDown = '<svg class="wy-spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 C14 8 18 4 30 12 S46 8 58 16 S76 14 86 20 S96 22 100 24"/></svg>';
+  const statCard = (icon, label, value, unit, cls, arrow, d, sp) => `<article class="wy-stat"><div class="wy-stat__top"><span class="wy-stat__label">${label}</span><span class="wy-stat__tile">${ic(icon, 'wy-ic--sm')}</span></div>
+    <div><span class="wy-stat__value">${value}</span>${unit ? `<span class="wy-stat__unit">${unit}</span>` : ''}</div>
+    <span class="wy-delta wy-delta--${cls}"><span aria-hidden="true">${arrow}</span>${d}</span>${sp || ''}</article>`;
+  const row = (icon, c, title, sub, trail) => `<div class="wy-row"><span class="wy-row__icon" style="--c:var(--wy-${c})">${ic(icon, 'wy-ic--sm')}</span><span class="wy-row__body"><span class="wy-row__title">${title}</span>${sub ? `<span class="wy-row__sub">${sub}</span>` : ''}</span><span class="wy-row__trail">${trail || ''}</span></div>`;
+  const navRow = (icon, c, title, sub, val) => `<button class="wy-row">${'<span class="wy-row__icon" style="--c:var(--wy-' + c + ')">' + ic(icon, 'wy-ic--sm') + '</span>'}<span class="wy-row__body"><span class="wy-row__title">${title}</span>${sub ? `<span class="wy-row__sub">${sub}</span>` : ''}</span><span class="wy-row__trail">${val || ''}${ic('chev', 'wy-ic--sm wy-ic--flip')}</span></button>`;
+  const site = `<button class="wy-site wy-glass-chrome" aria-label="${t('تغییر سایت', 'Switch site')}"><span class="wy-site__fav">${t('گ', 'G')}</span><span class="wy-site__name">${t('فروشگاه گل‌سرا', 'Golsara Shop')}</span><span class="wy-site__dot" title="${t('آنلاین', 'Online')}"></span>${ic('updown', 'wy-ic--sm')}</button>`;
+  const bell = c => `<button class="wy-iconbtn" aria-label="${t('اعلان‌ها', 'Notifications')}">${ic('bell')}${c ? `<span class="wy-badge">${n(c)}</span>` : ''}</button>`;
+  const menuBtn = `<button class="wy-iconbtn" aria-label="${t('منو', 'Menu')}">${ic('menu')}</button>`;
+  const back = `<button class="wy-iconbtn" aria-label="${t('بازگشت', 'Back')}">${ic('chevl', 'wy-ic--flip')}</button>`;
+
+  /* ============ Home screen demo (390x844) ============ */
+  const home = `<div class="wy-app phone" id="home">
+    <div class="sb"><span>9:41</span><i></i></div>
+    <div class="wy-screen">
+      <header class="wy-navbar">
+        <div class="wy-navbar__bar" style="justify-content:space-between">${menuBtn}${site}${bell(3)}</div>
+        <h1 class="wy-navbar__large wy-t-large" style="margin:0">${t('داشبورد', 'Dashboard')}</h1>
+      </header>
+      <div class="wy-stack">
+        <div class="wy-grid-2">
+          ${statCard('wallet', t('فروش امروز', 'Sales today'), n('12,450,000'), t('تومان', 'Toman'), 'up', '▲', n('18%') + ' ' + t('بیشتر', 'up'), spark)}
+          ${statCard('bag', t('سفارش‌ها', 'Orders'), n(37), '', 'down', '▼', n('3%') + ' ' + t('کمتر', 'down'), sparkDown)}
+        </div>
+        <section class="wy-card" style="display:flex;align-items:center;gap:16px">
+          <div class="wy-ring" style="--p:75"><div class="wy-ring__arc"></div><div class="wy-ring__center"><span class="wy-ring__value">${n('75%')}</span><span class="wy-ring__label">${t('پردازش‌شده', 'Handled')}</span></div></div>
+          <div style="flex:1;min-width:0"><div class="wy-t-headline">${t('سفارش‌های امروز', 'Today\'s orders')}</div><p class="wy-t-subhead wy-muted" style="margin:2px 0 10px">${t(n('3') + ' سفارش منتظر ارسال است', n('3') + ' orders are waiting to ship')}</p><button class="wy-btn wy-btn--tinted wy-btn--sm">${t('مشاهده سفارش‌ها', 'View orders')}</button></div>
+        </section>
+        <section class="wy-chart">
+          <div class="wy-chart__head"><div><div class="wy-stat__label">${t('فروش هفته', 'Sales this week')}</div><div class="wy-t-title2 wy-num">${money('84,200,000')}</div></div></div>
+          ${bars(4)}
+        </section>
+        <div class="wy-qa">
+          ${[['file', 'slate', t('نوشته جدید', 'New post')], ['box', 'teal', t('محصول جدید', 'New product')], ['bag', 'amber', t('سفارش‌ها', 'Orders')], ['msg', 'coral', t('پیام‌ها', 'Messages')]].map(([i, c, l]) => `<button class="wy-qa__item"><span class="wy-tile" style="--c:var(--wy-${c})">${ic(i, 'wy-ic--lg')}</span>${l}</button>`).join('')}
+        </div>
+        <div><div class="wy-section-title">${t('آخرین فعالیت', 'Latest activity')} · ${t('۲۴ آذر ۱۴۰۵', 'Dec 15, 2026')}</div>
+        <div class="wy-list">
+          ${row('bag', 'mint', t('سفارش #۱۲۴۸ ثبت شد', 'Order #1248 placed'), t('مریم احمدی · ۲ دقیقه پیش', 'Maryam Ahmadi · 2 min ago'), money('2,390,000'))}
+          ${row('box', 'amber', t('موجودی «گلدان سرامیکی» کم است', 'Low stock: Ceramic vase'), t('فقط ۳ عدد باقی مانده', 'Only 3 left'), '')}
+          ${row('msg', 'coral', t('پیام جدید از فرم تماس', 'New contact form message'), t('علی رضایی · ۱ ساعت پیش', 'Ali Rezaei · 1 hour ago'), '<span class="wy-unread"></span>')}
+        </div></div>
+      </div>
+    </div>
+    ${tabbar}
+  </div>`;
+
+  /* ============ Component gallery ============ */
+  const fav = '';
+  const gal = `<div class="wy-app flow" id="gallery">
+    <div class="wy-section-title" style="margin-top:0">0 · ${t('توکن‌ها: رنگ و تایپوگرافی', 'Tokens: colour and type')}</div>
+    <div class="wy-card"><div class="swatches">${['teal', 'mint', 'coral', 'amber', 'blue', 'slate'].map(c => `<div class="sw" style="background:var(--wy-${c})" title="${c}"></div>`).join('')}${['success', 'warning', 'danger'].map(c => `<div class="sw" style="background:var(--wy-${c})" title="${c}"></div>`).join('')}<div class="sw" style="background:linear-gradient(135deg,var(--wy-brand),var(--wy-brand-2))"></div><div class="sw" style="background:var(--wy-solid)"></div><div class="sw" style="background:var(--wy-text)"></div></div>
+      <div class="scale" style="margin-top:14px">
+        <div class="wy-t-large">${t('عنوان بزرگ', 'Large Title')}<small>34/41</small></div>
+        <div class="wy-t-title1">${t('عنوان ۱', 'Title 1')}<small>28</small></div>
+        <div class="wy-t-title2">${t('عنوان ۲', 'Title 2')}<small>22</small></div>
+        <div class="wy-t-headline">${t('سرتیتر', 'Headline')}<small>17 semi</small></div>
+        <div class="wy-t-body">${t('متن اصلی برنامه', 'Body text 17')}<small>17</small></div>
+        <div class="wy-t-subhead wy-muted">${t('زیرعنوان ثانویه', 'Subhead secondary')}<small>15</small></div>
+        <div class="wy-t-footnote wy-muted">${t('پانویس', 'Footnote')}<small>13</small></div>
+        <div class="wy-t-caption wy-muted">${t('کپشن حداقل', 'Caption minimum')}<small>12</small></div>
+      </div></div>
+
+    <div class="wy-section-title">1 · GlassCard / StatCard</div>
+    <div class="wy-card"><div class="wy-t-headline">${t('کارت شیشه‌ای', 'Glass card')}</div><p class="wy-t-subhead wy-muted" style="margin:4px 0 0">${t('متن روی شیشه همیشه خوانا می‌ماند: سطح روشن‌تر با لبه ظریف و سایه نرم.', 'Text on glass stays readable: lighter surface, hairline edge, soft shadow.')}</p></div>
+    <div class="wy-grid-2">
+      ${statCard('eye', t('بازدیدکننده', 'Visitors'), n('1,284'), '', 'down', '▼', n('3%') + ' ' + t('کمتر', 'down'), '')}
+      ${statCard('msg', t('پیام‌های جدید', 'New messages'), n(9), '', 'flat', '■', t('بدون تغییر', 'No change'), '')}
+    </div>
+
+    <div class="wy-section-title">2 · GaugeRing / Chart</div>
+    <div class="wy-grid-2">
+      <div class="wy-card wy-card--tile" style="display:grid;place-items:center"><div class="wy-ring" style="--p:92"><div class="wy-ring__arc"></div><div class="wy-ring__center"><span class="wy-ring__value">${n('92%')}</span><span class="wy-ring__label">${t('رضایت', 'Satisfied')}</span></div></div></div>
+      <div class="wy-card wy-card--tile" style="display:grid;place-items:center"><div class="wy-ring" style="--p:38;--size:112px"><div class="wy-ring__arc"></div><div class="wy-ring__center"><span class="wy-ring__value">${n('38%')}</span><span class="wy-ring__label">${t('پر شدن انبار', 'Stock used')}</span></div></div></div>
+    </div>
+    <section class="wy-chart"><div class="wy-chart__head"><div><div class="wy-stat__label">${t('فروش', 'Sales')}</div><div class="wy-t-title2 wy-num">${money('84,200,000')}</div></div>${seg('range', [t('روز', 'Day'), t('هفته', 'Week'), t('ماه', 'Month')], 1)}</div>${bars(2)}</section>
+    <section class="wy-chart"><div class="wy-chart__head"><div><div class="wy-stat__label">${t('بازدید ماه', 'Visits this month')}</div><div class="wy-t-title2 wy-num">${n('18,430')}</div></div><span class="wy-delta wy-delta--up"><span aria-hidden="true">▲</span>${n('12%')}</span></div>
+      <svg class="wy-line" viewBox="0 0 300 132" preserveAspectRatio="none" style="color:var(--wy-brand)" role="img" aria-label="${t('نمودار بازدید', 'Visits line chart')}">
+        <defs><linearGradient id="wy-line-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".30"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+        <line class="grid" x1="0" x2="300" y1="20" y2="20"/><line class="grid" x1="0" x2="300" y1="70" y2="70"/><line class="grid" x1="0" x2="300" y1="120" y2="120"/>
+        <path class="area" d="M0 96 C30 90 42 60 74 66 S124 104 156 72 S214 24 246 40 S284 30 300 18 V120 H0Z"/>
+        <path class="stroke" d="M0 96 C30 90 42 60 74 66 S124 104 156 72 S214 24 246 40 S284 30 300 18" vector-effect="non-scaling-stroke"/>
+        <circle class="dot" cx="246" cy="40" r="5"/>
+      </svg></section>
+
+    <div class="wy-section-title">3 · LargeTitleNavBar</div>
+    <div class="demo-frame demo-frame--short" style="block-size:196px"><div class="demo-bg" style="padding-block-start:0">
+      <div class="wy-navbar" style="margin:0 -14px;padding-block-start:6px"><div class="wy-navbar__bar">${back}<span class="wy-navbar__compact" style="opacity:0">${t('سفارش #۱۲۴۸', 'Order #1248')}</span><div class="wy-navbar__actions">${bell(0)}</div></div><h2 class="wy-navbar__large wy-t-large" style="margin:0">${t('سفارش #۱۲۴۸', 'Order #1248')}</h2></div>
+      <div class="wy-navbar is-collapsed" style="margin:0 -14px;padding-block-start:0"><div class="wy-navbar__bar">${back}<span class="wy-navbar__compact">${t('نوشته‌ها', 'Posts')}</span><div class="wy-navbar__actions">${bell(0)}</div></div></div>
+    </div></div>
+
+    <div class="wy-section-title">4 · FloatingGlassTabBar + ${t('دکمه افزودن', 'compose')}</div>
+    <div class="demo-frame demo-frame--short demo-frame--bleed"><div class="demo-bg"><span class="wy-skel wy-skel--line" style="inline-size:60%"></span><span class="wy-skel wy-skel--line" style="inline-size:80%"></span></div>${tabbar}</div>
+
+    <div class="wy-section-title">5 · ${t('دکمه‌ها', 'Buttons')}</div>
+    <div class="wy-stack wy-stack--tight">
+      <button class="wy-btn wy-btn--primary wy-btn--block">${t('انتشار نوشته', 'Publish post')}</button>
+      <button class="wy-btn wy-btn--glass wy-btn--block">${t('ذخیره پیش‌نویس', 'Save draft')}</button>
+      <div class="wy-btn-row"><button class="wy-btn wy-btn--call wy-btn--sm">${ic('phone', 'wy-ic--sm')}${t('تماس', 'Call')}</button><button class="wy-btn wy-btn--tinted wy-btn--sm">${ic('msg', 'wy-ic--sm')}${t('واتساپ', 'WhatsApp')}</button><button class="wy-btn wy-btn--tinted wy-btn--sm">${ic('mail', 'wy-ic--sm')}${t('ایمیل', 'Email')}</button></div>
+      <div class="wy-btn-row"><button class="wy-btn wy-btn--danger wy-btn--sm">${t('حذف', 'Delete')}</button><button class="wy-btn wy-btn--plain wy-btn--sm">${t('انصراف', 'Cancel')}</button><button class="wy-btn wy-btn--glass wy-btn--sm" disabled>${t('غیرفعال', 'Disabled')}</button></div>
+    </div>
+
+    <div class="wy-section-title">6 · StatusPill / ${t('وضعیت ذخیره', 'sync state')}</div>
+    <div class="wy-card wy-card--tile wy-stack wy-stack--tight">
+      <div class="wy-pill-row"><span class="wy-pill wy-pill--success">${ic('check', 'wy-ic--sm')}${t('ذخیره شد', 'Saved')}</span><span class="wy-pill wy-pill--info"><span class="wy-spinner"></span>${t('در حال ارسال…', 'Sending…')}</span><span class="wy-pill wy-pill--danger">${ic('alert', 'wy-ic--sm')}${t('ارسال نشد', 'Failed')}</span></div>
+      <div class="wy-pill-row"><span class="wy-pill wy-pill--warning">${t('در انتظار پرداخت', 'Pending payment')}</span><span class="wy-pill wy-pill--info">${t('در حال پردازش', 'Processing')}</span><span class="wy-pill wy-pill--success">${t('تکمیل‌شده', 'Completed')}</span><span class="wy-pill wy-pill--neutral">${t('لغو شد', 'Cancelled')}</span></div>
+      <div class="wy-t-footnote wy-muted">${t('تغییر وضعیت سفارش', 'Change order status')}</div>
+      <div class="wy-pill-row"><button class="wy-pill wy-pill--lg wy-pill--warning">${t('در انتظار', 'Pending')}</button><button class="wy-pill wy-pill--lg wy-pill--info is-selected">${t('در حال پردازش', 'Processing')}</button><button class="wy-pill wy-pill--lg wy-pill--success">${t('تکمیل', 'Complete')}</button></div>
+    </div>
+
+    <div class="wy-section-title">7 · GroupedInsetList</div>
+    <div class="wy-list">
+      <button class="wy-row"><span class="wy-thumb"></span><span class="wy-row__body"><span class="wy-row__title">${t('گلدان سرامیکی کوچک', 'Small ceramic vase')}</span><span class="wy-row__sub">${money('890,000')} · ${t('موجودی: ۳', 'Stock: 3')}</span></span><span class="wy-row__trail">${ic('chev', 'wy-ic--sm wy-ic--flip')}</span></button>
+      <button class="wy-row"><span class="wy-thumb" style="--c1:var(--wy-coral);--c2:var(--wy-amber)"></span><span class="wy-row__body"><span class="wy-row__title">${t('دسته گل رز قرمز', 'Red rose bouquet')}</span><span class="wy-row__sub">${money('1,450,000')} · ${t('موجودی: ۱۲', 'Stock: 12')}</span></span><span class="wy-row__trail">${ic('chev', 'wy-ic--sm wy-ic--flip')}</span></button>
+    </div>
+    <div class="wy-list">
+      ${navRow('globe', 'blue', t('زبان', 'Language'), '', t('فارسی', 'English'))}
+      <label class="wy-row"><span class="wy-row__icon" style="--c:var(--wy-mint)">${ic('check', 'wy-ic--sm')}</span><span class="wy-row__body"><span class="wy-row__title">${t('اعلان سفارش جدید', 'New order alerts')}</span><span class="wy-row__sub">${t('فوری روی گوشی', 'Instantly on your phone')}</span></span><input class="wy-switch" type="checkbox" role="switch" checked></label>
+      <label class="wy-row"><span class="wy-row__icon" style="--c:var(--wy-amber)">${ic('bell', 'wy-ic--sm')}</span><span class="wy-row__body"><span class="wy-row__title">${t('هشدار موجودی کم', 'Low stock alerts')}</span></span><input class="wy-switch" type="checkbox" role="switch"></label>
+    </div>
+
+    <div class="wy-section-title">8 · Switch · Stepper · Segmented · Search · ${t('قیمت', 'Price')}</div>
+    <div class="wy-card wy-stack">
+      <div class="wy-row-flex" style="justify-content:space-between"><span class="wy-t-headline">${t('موجودی انبار', 'Stock')}</span>
+        <div class="wy-stepper"><button class="wy-stepper__btn" aria-label="${t('کم کردن', 'Decrease')}">${ic('minus')}</button><span class="wy-stepper__value" aria-live="polite">${n(12)}</span><button class="wy-stepper__btn" aria-label="${t('زیاد کردن', 'Increase')}">${ic('plus')}</button></div></div>
+      ${seg('st', [t('همه', 'All'), t('منتشرشده', 'Published'), t('پیش‌نویس', 'Drafts')], 0)}
+      <label class="wy-search wy-glass-chrome">${ic('search')}<input type="search" placeholder="${t('جستجوی محصول…', 'Search products…')}" aria-label="${t('جستجو', 'Search')}"><button class="wy-search__clear" aria-label="${t('پاک کردن', 'Clear')}">${ic('x', 'wy-ic--sm')}</button></label>
+      <div class="wy-field"><label class="wy-field__label" for="price">${t('قیمت', 'Price')}</label><div class="wy-field__box"><input id="price" inputmode="numeric" value="${n('1,450,000')}"><span class="wy-field__unit">${t('تومان', 'Toman')}</span></div></div>
+      <div class="wy-field wy-field--error"><label class="wy-field__label" for="price2">${t('قیمت حراج', 'Sale price')}</label><div class="wy-field__box"><input id="price2" inputmode="numeric" value="${n('2,000,000')}"><span class="wy-field__unit">${t('تومان', 'Toman')}</span></div><span class="wy-field__hint">${t('قیمت حراج باید کمتر از قیمت اصلی باشد', 'Sale price must be lower than the regular price')}</span></div>
+    </div>
+
+    <div class="wy-section-title">9 · ${t('برگه پایین و برگه عملیات', 'Bottom sheet and action sheet')}</div>
+    <div class="demo-frame" style="block-size:430px"><div class="demo-bg"><div class="wy-list">${row('box', 'teal', t('گلدان سرامیکی کوچک', 'Small ceramic vase'), '', '')}${row('box', 'coral', t('دسته گل رز قرمز', 'Red rose bouquet'), '', '')}</div></div>
+      <div class="wy-scrim is-open"></div>
+      <div class="wy-sheet wy-sheet--medium is-open" role="dialog" aria-label="${t('ویرایش سریع', 'Quick edit')}" style="block-size:auto">
+        <span class="wy-sheet__grab"></span><div class="wy-sheet__title wy-t-headline">${t('ویرایش سریع محصول', 'Quick edit product')}</div>
+        <div class="wy-stack">
+          <div class="wy-field"><label class="wy-field__label" for="p3">${t('قیمت', 'Price')}</label><div class="wy-field__box"><input id="p3" value="${n('890,000')}"><span class="wy-field__unit">${t('تومان', 'Toman')}</span></div></div>
+          <div class="wy-row-flex" style="justify-content:space-between"><span class="wy-t-body">${t('منتشر شود', 'Published')}</span><input class="wy-switch" type="checkbox" role="switch" checked></div>
+          <button class="wy-btn wy-btn--primary wy-btn--block">${t('ذخیره', 'Save')}</button>
+        </div></div></div>
+    <div class="demo-frame" style="block-size:300px"><div class="demo-bg"><div class="wy-card wy-card--tile"><div class="wy-t-headline">${t('نوشته: ۵ نکته برای مراقبت از گل', 'Post: 5 flower care tips')}</div></div></div>
+      <div class="wy-scrim is-open"></div>
+      <div class="wy-sheet is-open" role="alertdialog" aria-label="${t('حذف', 'Delete')}" style="block-size:auto">
+        <span class="wy-sheet__grab"></span><div class="wy-sheet__title wy-t-headline">${t('این نوشته حذف شود؟', 'Delete this post?')}<div class="wy-t-footnote wy-muted" style="font-weight:400">${t('این کار قابل بازگشت نیست.', 'This cannot be undone.')}</div></div>
+        <div class="wy-sheet__actions"><button class="wy-btn wy-btn--danger">${t('حذف نوشته', 'Delete post')}</button><button class="wy-btn wy-btn--glass">${t('انصراف', 'Cancel')}</button></div></div></div>
+
+    <div class="wy-section-title">10 · Toast / Banner</div>
+    <div class="wy-stack wy-stack--tight">
+      <div class="wy-toast wy-glass-chrome wy-toast--success" role="status"><span class="wy-toast__icon">${ic('check', 'wy-ic--sm')}</span><span class="wy-toast__msg">${t('نوشته منتشر شد', 'Post published')}</span><button class="wy-toast__act">${t('مشاهده', 'View')}</button></div>
+      <div class="wy-toast wy-glass-chrome wy-toast--danger" role="alert"><span class="wy-toast__icon">${ic('alert', 'wy-ic--sm')}</span><span class="wy-toast__msg">${t('ارسال نشد. بعداً دوباره تلاش می‌کنیم', 'Could not send. We will retry')}</span><button class="wy-toast__act">${t('تلاش مجدد', 'Retry')}</button></div>
+      <div class="wy-banner wy-banner--warning" role="status">${ic('cloud', 'wy-ic--sm')}<div><b>${t('آفلاین هستید', 'You are offline')}</b>${t('تغییرات روی گوشی ذخیره می‌شود و بعداً ارسال می‌شود.', 'Changes are saved on your phone and sent later.')}</div></div>
+    </div>
+
+    <div class="wy-section-title">11 · Empty / Error / Skeleton</div>
+    <div class="wy-empty"><div class="wy-empty__icon">${ic('inbox', 'wy-ic--lg')}</div><div class="wy-t-title3">${t('هنوز سفارشی نیست', 'No orders yet')}</div><p>${t('وقتی مشتری‌ها سفارش بدهند، اینجا می‌بینید.', 'When customers order, you will see them here.')}</p><button class="wy-btn wy-btn--primary wy-btn--sm">${t('افزودن محصول', 'Add a product')}</button></div>
+    <div class="wy-error" role="alert"><div class="wy-empty__icon">${ic('alert', 'wy-ic--lg')}</div><div class="wy-t-title3">${t('اتصال برقرار نشد', 'Could not connect')}</div><p>${t('اینترنت یا سایت را بررسی کنید و دوباره امتحان کنید.', 'Check your internet or your website and try again.')}</p><button class="wy-btn wy-btn--glass wy-btn--sm">${ic('refresh', 'wy-ic--sm')}${t('تلاش مجدد', 'Try again')}</button></div>
+    <div class="wy-list" aria-busy="true">${[0, 1].map(() => `<div class="wy-row"><span class="wy-skel wy-skel--thumb"></span><span class="wy-row__body" style="gap:8px"><span class="wy-skel wy-skel--title"></span><span class="wy-skel wy-skel--line" style="inline-size:80%"></span></span></div>`).join('')}</div>
+
+    <div class="wy-section-title">12 · SiteSwitcher · Bell · Avatar · IconTile · ImagePickerGrid</div>
+    <div class="wy-card wy-stack">
+      <div class="wy-row-flex" style="justify-content:space-between">${site}${bell(12)}</div>
+      <div class="wy-row-flex"><span class="wy-avatar">${t('م‌ا', 'MA')}</span><span class="wy-avatar wy-avatar--teal">${t('ع‌ر', 'AR')}</span><div><div class="wy-t-headline">${t('مریم احمدی', 'Maryam Ahmadi')}</div><div class="wy-t-footnote wy-muted">${t('مشتری از ۱۴۰۴', 'Customer since 2025')}</div></div></div>
+      <div class="wy-row-flex">${['coral', 'teal', 'amber', 'slate'].map((c, i) => `<span class="wy-tile" style="--c:var(--wy-${c});inline-size:56px;block-size:56px">${ic(['bag', 'box', 'file', 'mic'][i], 'wy-ic--lg')}</span>`).join('')}</div>
+      <div class="wy-imggrid"><div class="wy-img"><span class="wy-img__main">${t('اصلی', 'Main')}</span><span class="wy-img__x">${ic('x', 'wy-ic--sm')}</span></div><div class="wy-img" style="--c1:var(--wy-coral);--c2:var(--wy-amber)"><span class="wy-img__x">${ic('x', 'wy-ic--sm')}</span></div><button class="wy-img wy-img--add">${ic('image')}<span>${t('افزودن عکس', 'Add photo')}</span></button></div>
+    </div>
+  </div>`;
+  document.getElementById('root').innerHTML = home + gal;
+  document.querySelectorAll('.wy-seg input').forEach(i => i.addEventListener('change', () => {}));
+}
+document.querySelectorAll('#ctl button').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.k;
+  state[k] = (b.dataset.v === 'reduce') ? (state[k] ? '' : 'reduce') : b.dataset.v;
+  render();
+}));
+render();
+document.documentElement.dataset.ready = '1';
+if (q.get('audit')) {
+  const bad = [...document.querySelectorAll('button,a,input:not([type=radio]),label.wy-seg__item,.wy-row')].map(e => { const r = e.getBoundingClientRect(); return [e, r]; }).filter(([e, r]) => r.width && (r.height < 43.5 || r.width < 43.5) && !e.disabled && !e.closest('.wy-pill-row') ).map(([e, r]) => e.tagName + (e.type||'') + e.className + ' ' + Math.round(r.width) + 'x' + Math.round(r.height));
+  const over = [...document.querySelectorAll('#gallery *,#home *')].filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow === 'visible' && e.clientWidth > 0 && e.children.length === 0).map(e => e.className).slice(0, 10);
+  document.body.insertAdjacentHTML('beforeend', '<pre id="audit">' + JSON.stringify({ small: [...new Set(bad)], over }) + '</pre>');
+}
+</script>
+</body>
+</html>

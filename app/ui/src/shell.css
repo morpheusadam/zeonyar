@@ -1,0 +1,37 @@
+/* Shell layout (item 2): the app is exactly one viewport tall. In the main shell ONE element
+   (.wy-scroll) scrolls and the tab bar sits below it in normal flow: no fixed layers, no
+   overflow:hidden clip, no transparent overlay that can swallow taps in Android WebView. */
+.wy-app{box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:12px;block-size:100vh;block-size:100dvh;min-block-size:0;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);overflow-x:clip;overflow-y:auto;overscroll-behavior:contain}
+.wy-app:has(>.wy-tabbar){gap:0;padding:0;overflow:clip}
+.wy-scroll{flex:1 1 auto;min-block-size:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:flex;flex-direction:column;gap:12px;padding:0 16px 16px;scrollbar-width:none}
+.wy-scroll::-webkit-scrollbar{display:none}
+.wy-topbar{position:sticky;top:0;z-index:5;flex:none;display:flex;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 0 8px;background:var(--wy-solid)}
+.wy-app>.wy-tabbar{position:static;flex:none;display:flex;block-size:auto;min-block-size:var(--wy-tabbar-h,64px);padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px);margin:0;inset:auto;background:var(--wy-solid);border:0;border-block-start:1px solid var(--wy-sep);border-radius:0;box-shadow:none;z-index:6}
+.wy-app>.wy-card{margin-block:auto;display:flex;flex-direction:column;gap:12px}
+button,.wy-tab,.wy-row{touch-action:manipulation}
+.wy-btn { white-space: normal; text-align: center; max-inline-size: 100%; padding-block: var(--wy-s-2); overflow-wrap: anywhere; }
+.wy-seg { flex-wrap: wrap; }
+.wy-seg__item { flex: 1 1 auto; min-inline-size: 0; }
+.wy-seg__item span { overflow-wrap: anywhere; text-align: center; }
+.wy-lock { max-inline-size: 100%; min-inline-size: 0; box-sizing: border-box; }
+.wy-lock > *, .wy-lock .wy-field__box { max-inline-size: 100%; min-inline-size: 0; box-sizing: border-box; }
+.wy-list.wy-card { min-inline-size: 0; overflow-wrap: anywhere; }
+
+/* Hamburger menu sheet */
+.wy-menu{position:fixed;inset:0;z-index:60;pointer-events:none;visibility:hidden;transition:visibility 0s linear .3s}
+.wy-menu.is-open{pointer-events:auto;visibility:visible;transition:none}
+.wy-menu__back{position:absolute;inset:0;background:rgba(10,12,16,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .24s ease-out}
+.wy-menu.is-open .wy-menu__back{opacity:1}
+.wy-menu__sheet{position:absolute;inset-inline:0;bottom:0;max-block-size:84dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--wy-bg);color:var(--wy-text);border-radius:26px 26px 0 0;padding:0 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(0,0,0,.28);transform:translateY(105%);transition:transform .2s ease-in;will-change:transform}
+.wy-menu.is-open .wy-menu__sheet{transform:translateY(0);transition:transform .42s cubic-bezier(.2,.9,.25,1.04)}
+.wy-menu__grab{display:flex;justify-content:center;padding:10px 0 6px;touch-action:none}
+.wy-menu__bar{inline-size:42px;block-size:5px;border-radius:3px;background:var(--wy-fill-inset)}
+.wy-menu__title{margin:2px 0 6px}
+.wy-menu__h{margin:14px 4px 8px;font-size:13px;font-weight:600;color:var(--wy-text-2)}
+.wy-menu__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wy-menu__item{display:flex;flex-direction:column;align-items:center;gap:8px;min-block-size:84px;padding:12px 6px;border:0;border-radius:18px;background:var(--wy-fill-inset);color:var(--wy-text);font:inherit;transition:transform .12s ease-out}
+.wy-menu__item:active{transform:scale(.96)}
+.wy-menu__tile{display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:13px;color:var(--wy-accent-text)}
+.wy-menu__lbl{font-size:13px;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.wy-tab--menu span{display:none}
+@media (prefers-reduced-motion:reduce){.wy-menu__sheet,.wy-menu__back{transition-duration:.01s!important}}

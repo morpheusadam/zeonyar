@@ -1,0 +1,29 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>ZeonYar font comparison</title>
+<style>
+@font-face{font-family:"Vazirmatn";font-weight:100 900;src:url("../fonts/Vazirmatn-Variable-arabic.woff2")}
+@font-face{font-family:"Shabnam";font-weight:400;src:url("cmp/Shabnam.woff2")}
+@font-face{font-family:"Shabnam";font-weight:700;src:url("cmp/Shabnam-Bold.woff2")}
+@font-face{font-family:"Sahel";font-weight:400;src:url("cmp/Sahel.woff2")}
+@font-face{font-family:"Sahel";font-weight:700;src:url("cmp/Sahel-Bold.woff2")}
+body{margin:0;background:#f2f2f7;color:#1c1c1e;padding:28px;inline-size:1180px;box-sizing:border-box}
+h1{font:700 26px Vazirmatn;margin:0 0 4px}.sub{color:#555;font:14px Vazirmatn;margin:0 0 18px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.c{background:#fff;border-radius:22px;padding:18px;box-shadow:0 1px 3px #0002}
+.c.win{outline:3px solid #0a7e8c}
+.n{font:600 13px system-ui;direction:ltr;color:#0a7e8c;margin-bottom:8px}
+.t{font-size:26px;font-weight:700;line-height:1.5;margin:0}.b{font-size:16px;line-height:1.8;margin:6px 0}
+.s{font-size:13px;color:#444;line-height:1.7}.num{font-size:22px;margin:6px 0}
+.btn{display:inline-block;min-block-size:44px;line-height:44px;padding:0 22px;border-radius:14px;background:#0a7e8c;color:#fff;font-size:16px;font-weight:600}
+.row{display:flex;gap:10px;align-items:center;margin-top:10px}
+.tag{font-size:12px;color:#0a7e8c;direction:ltr}
+</style></head><body>
+<h1>مقایسه فونت فارسی / Persian font comparison</h1>
+<p class="sub">همه OFL و رایگان · Peyda حذف شد (مجوز تأییدنشده)</p>
+<div class="g" id="g"></div>
+<script>
+const F=[["Vazirmatn","Vazirmatn","neutral, very legible (CHOSEN)"],["Shabnam","Shabnam","friendly, older look"],["Sahel","Sahel","soft, heavy rounded"]];
+document.getElementById("g").innerHTML=F.map(([n,f,d])=>`<div class="c ${n=="Vazirmatn"?"win":""}" style="font-family:${f}"><div class="n">${n}</div>
+<p class="t">داشبورد سایت شما</p><p class="b">نوشته‌ها، محصولات و سفارش‌ها را با یک لمس مدیریت کنید.</p>
+<p class="num">۱٬۲۴۸ سفارش · ۲٬۳۹۰٬۰۰۰ تومان</p><p class="s">ورود انجام نشد؛ آدرس سایت یا رمز عبور را بررسی کنید.</p>
+<div class="row"><span class="btn">اتصال به سایت</span></div><p class="tag">${d}</p></div>`).join("");
+</script></body></html>

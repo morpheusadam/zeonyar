@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["core", "ui", "native", "plugins/keystore", "plugins/biometric", "plugins/notify", "src-tauri"]
+
+[workspace.package]
+edition = "2021"
+version = "1.0.0"
+license = "GPL-2.0-or-later"
+publish = false
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

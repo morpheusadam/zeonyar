@@ -1,0 +1,10 @@
+# ZeonYar push relay: only index.php answers (/health and /v1/push). Everything else is denied.
+Options -Indexes
+<FilesMatch "^(lib\.php|README\.md|DEPLOY\.md|test\.sh|\.htaccess)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^health/?$ index.php [L]
+RewriteRule ^v1/push/?$ index.php [L]
+</IfModule>

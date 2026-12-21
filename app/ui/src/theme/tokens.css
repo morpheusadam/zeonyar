@@ -1,0 +1,339 @@
+/* ZeonYar design tokens v2 . Dark is the default; light is [data-theme="light"].
+   Source of truth: docs/wave2 Design-Direction v2 (tokens, type scale, radii, motion).
+   Fonts: Vazirmatn (Persian) + Inter (Latin), both OFL, bundled as variable woff2 (no CDN). */
+
+/* ---------- fonts (subset: Arabic-script block + Latin; font-display swap) ---------- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/Inter-Variable-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/Inter-Variable-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/Vazirmatn-Variable-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/Vazirmatn-Variable-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- shared (theme independent) ---------- */
+:root {
+  --wy-font: "Inter", "Vazirmatn", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --wy-font-display: var(--wy-font);
+  --wy-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+
+  /* type scale 11 / 13.5 / 15 / 18 / 24 / 32 */
+  --wy-fs-caption: 0.6875rem;   --wy-lh-caption: 1.45;
+  --wy-fs-footnote: 0.84375rem; --wy-lh-footnote: 1.55;
+  --wy-fs-subhead: 0.84375rem;  --wy-lh-subhead: 1.55;
+  --wy-fs-body: 0.9375rem;      --wy-lh-body: 1.7;
+  --wy-fs-callout: 0.9375rem;   --wy-lh-callout: 1.6;
+  --wy-fs-headline: 0.9375rem;
+  --wy-fs-title3: 1.125rem;     --wy-lh-title3: 1.45;
+  --wy-fs-title2: 1.125rem;     --wy-lh-title2: 1.45;
+  --wy-fs-title1: 1.5rem;       --wy-lh-title1: 1.35;
+  --wy-fs-large-title: 1.5rem;  --wy-lh-large-title: 1.35;
+  --wy-fs-hero: 2rem;           --wy-lh-hero: 1.2;
+  --wy-fw-regular: 400;
+  --wy-fw-medium: 500;
+  --wy-fw-semibold: 600;
+  --wy-fw-bold: 700;
+  --wy-fw-black: 800;
+
+  /* radii: card 26, sheet 28, chip 20, icon tile 18, input 16, button pill */
+  --wy-r-card: 26px;
+  --wy-r-sheet: 28px;
+  --wy-r-chip: 20px;
+  --wy-r-tile: 18px;
+  --wy-r-control: 16px;
+  --wy-r-pill: 999px;
+  --wy-tile-size: 58px;
+
+  /* spacing */
+  --wy-s-1: 4px;
+  --wy-s-2: 8px;
+  --wy-s-3: 12px;
+  --wy-s-4: 16px;
+  --wy-s-5: 20px;
+  --wy-s-6: 24px;
+  --wy-s-7: 32px;
+  --wy-touch: 44px;
+  --wy-gap: 8px;
+  --wy-safe-top: env(safe-area-inset-top, 0px);
+  --wy-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --wy-safe-start: env(safe-area-inset-left, 0px);
+  --wy-safe-end: env(safe-area-inset-right, 0px);
+  --wy-page-pad: 16px;
+  --wy-tabbar-h: 64px;
+
+  /* motion: 0.4s cubic-bezier(.2,.8,.2,1), press scale .97 */
+  --wy-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --wy-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --wy-dur: 0.4s;
+  --wy-dur-press: 0.4s;
+  --wy-dur-enter: 0.4s;
+  --wy-dur-exit: 0.4s;
+  --wy-press-scale: 0.97;
+  --wy-skeleton-anim: wy-shimmer 1.6s linear infinite;
+
+  /* blur: only where content scrolls under (sheets, drawer, toast); static cards never blur */
+  --wy-blur: 24px;
+  --wy-saturate: 1.6;
+
+  /* fixed (non-theme) neutrals, used as tokens so components never hard-code a colour */
+  --wy-white: #ffffff;
+  --wy-white-rgb: 255 255 255;
+  --wy-ink: #363636;
+  --wy-amber: #fbbf24;
+  --wy-peach: #fed7aa;
+  --wy-brown: #b45309;
+  --wy-red: #dc2626;
+  --wy-orange: #f87b16;
+}
+
+/* accent hook: settings sets --wy-teal on <html> to recolour the whole app; default = brand orange */
+:root {
+  --wy-teal: #f87b16;
+  --wy-primary: var(--wy-teal);
+  --wy-primary-rgb: 248 123 22;
+  --wy-grad-primary: linear-gradient(135deg, var(--wy-primary), var(--wy-amber));
+  --wy-grad-soft: linear-gradient(135deg, var(--wy-peach), var(--wy-primary));
+}
+
+/* ---------- dark (default) ---------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --wy-bg: #000000;
+  --wy-bg-alt: #0c0d0e;
+  --wy-bg-from: var(--wy-bg);
+  --wy-bg-mid: var(--wy-bg);
+  --wy-bg-to: var(--wy-bg);
+  --wy-atmos: radial-gradient(ellipse 120% 380px at 50% 0, rgb(var(--wy-primary-rgb) / 0.22), transparent 70%);
+  --wy-solid: #0c0d0e;
+  --wy-solid-2: #17110b;
+  --wy-fill-inset: rgb(255 255 255 / 0.05);
+  --wy-scrim: rgb(0 0 0 / 0.62);
+  --wy-sep: rgb(var(--wy-primary-rgb) / 0.16);
+  --wy-shadow-rgb: 0 0 0;
+
+  --wy-text: #ffffff;
+  --wy-text-2: rgb(255 244 232 / 0.78);
+  --wy-text-3: rgb(255 244 232 / 0.6);
+  --wy-text-muted: rgb(255 244 232 / 0.6);
+  --wy-text-on-dark: #ffffff;
+
+  --wy-on-primary: #363636;
+  --wy-on-brand: #363636;
+  --wy-brand: var(--wy-primary);
+  --wy-brand-2: var(--wy-amber);
+  --wy-brand-tint: rgb(var(--wy-primary-rgb) / 0.14);
+
+  --wy-success: #22c55e;
+  --wy-warning: #fbbf24;
+  --wy-danger: #dc2626;
+  --wy-success-text: #4ade80;
+  --wy-warning-text: #fbbf24;
+  --wy-danger-text: #f87171;
+  --wy-info-text: #fdba74;
+  --wy-success-bg: rgb(34 197 94 / 0.14);
+  --wy-warning-bg: rgb(251 191 36 / 0.14);
+  --wy-danger-bg: rgb(220 38 38 / 0.18);
+  --wy-info-bg: rgb(var(--wy-primary-rgb) / 0.14);
+  --wy-neutral-bg: rgb(255 255 255 / 0.08);
+  --wy-badge-bg: #dc2626;
+  --wy-badge-fg: #ffffff;
+  --wy-focus: #fbbf24;
+
+  /* glass card: orange-tinted gradient + hairline; chrome = header / tab bar / sheet fill */
+  --wy-card-bg: linear-gradient(145deg, rgb(var(--wy-primary-rgb) / 0.1), rgb(255 255 255 / 0.02));
+  --wy-card-border: rgb(var(--wy-primary-rgb) / 0.22);
+  --wy-card-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.8);
+  --wy-edge: rgb(255 255 255 / 0.16);
+  --wy-chrome-bg: rgb(12 13 14 / 0.92);
+  --wy-sheet-bg: linear-gradient(145deg, rgb(var(--wy-primary-rgb) / 0.1), rgb(12 13 14 / 0.96) 40%), #0c0d0e;
+  --wy-field-bg: rgb(255 255 255 / 0.05);
+  --wy-btn-glow: 0 0 30px -4px rgb(var(--wy-primary-rgb) / 0.85);
+  --wy-btn-edge: inset 0 1px 0 rgb(255 255 255 / 0.35);
+
+  --wy-chart-bar: rgb(var(--wy-primary-rgb) / 0.3);
+  --wy-chart-bar-active: var(--wy-primary);
+  --wy-chart-grid: rgb(255 255 255 / 0.08);
+  --wy-ring-track: rgb(255 255 255 / 0.1);
+}
+
+/* ---------- light (derived variant) ---------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --wy-bg: #fffaf5;
+  --wy-bg-alt: #fff3e8;
+  --wy-atmos: radial-gradient(ellipse 120% 380px at 50% 0, rgb(var(--wy-primary-rgb) / 0.1), transparent 70%);
+  --wy-solid: #ffffff;
+  --wy-solid-2: #fff3e8;
+  --wy-fill-inset: #fff3e8;
+  --wy-scrim: rgb(29 35 39 / 0.45);
+  --wy-sep: #fed7aa;
+  --wy-shadow-rgb: 26 10 2;
+
+  --wy-text: #363636;
+  --wy-text-2: rgb(29 35 39 / 0.78);
+  --wy-text-3: rgb(29 35 39 / 0.62);
+  --wy-text-muted: rgb(29 35 39 / 0.6);
+  --wy-text-on-dark: #ffffff;
+
+  --wy-brand-tint: rgb(var(--wy-primary-rgb) / 0.12);
+
+  --wy-success: #16a34a;
+  --wy-warning: #d97706;
+  --wy-amber-text: #d97706;
+  --wy-success-text: #15803d;
+  --wy-warning-text: #92400e;
+  --wy-danger-text: #b91c1c;
+  --wy-info-text: #b45309;
+  --wy-success-bg: rgb(22 163 74 / 0.12);
+  --wy-warning-bg: rgb(217 119 6 / 0.14);
+  --wy-danger-bg: rgb(220 38 38 / 0.1);
+  --wy-info-bg: rgb(var(--wy-primary-rgb) / 0.12);
+  --wy-neutral-bg: rgb(29 35 39 / 0.06);
+  --wy-focus: #b45309;
+
+  --wy-card-bg: #ffffff;
+  --wy-card-border: #fed7aa;
+  --wy-card-shadow: 0 8px 24px rgb(var(--wy-primary-rgb) / 0.1);
+  --wy-edge: transparent;
+  --wy-chrome-bg: rgb(255 255 255 / 0.96);
+  --wy-sheet-bg: #ffffff;
+  --wy-field-bg: #ffffff;
+  --wy-btn-glow: 0 0 22px -6px rgb(var(--wy-primary-rgb) / 0.5);
+  --wy-btn-edge: inset 0 1px 0 rgb(255 255 255 / 0.5);
+
+  --wy-chart-bar: #fed7aa;
+  --wy-chart-grid: #fde6cf;
+  --wy-ring-track: #fde6cf;
+}
+
+/* Persian first: Vazirmatn leads, Inter covers Latin */
+:root:lang(fa),
+:root[dir="rtl"] {
+  --wy-font: "Vazirmatn", "Inter", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --wy-font-display: var(--wy-font);
+}
+
+/* Reduce transparency: sheets lose blur and become solid */
+@media (prefers-reduced-transparency: reduce) {
+  :root:root {
+    --wy-chrome-bg: var(--wy-solid);
+    --wy-sheet-bg: var(--wy-solid);
+    --wy-blur: 0px;
+    --wy-saturate: 1;
+  }
+}
+:root:root[data-transparency="reduce"] {
+  --wy-chrome-bg: var(--wy-solid);
+  --wy-sheet-bg: var(--wy-solid);
+  --wy-blur: 0px;
+  --wy-saturate: 1;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  :root:root {
+    --wy-dur: 1ms;
+    --wy-dur-press: 1ms;
+    --wy-dur-enter: 1ms;
+    --wy-dur-exit: 1ms;
+    --wy-ease: linear;
+    --wy-press-scale: 1;
+    --wy-skeleton-anim: none;
+  }
+}
+:root:root[data-motion="reduce"] {
+  --wy-dur: 1ms;
+  --wy-dur-press: 1ms;
+  --wy-dur-enter: 1ms;
+  --wy-dur-exit: 1ms;
+  --wy-ease: linear;
+  --wy-press-scale: 1;
+  --wy-skeleton-anim: none;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; background: var(--wy-bg); }
+body {
+  margin: 0;
+  font-family: var(--wy-font);
+  font-size: var(--wy-fs-body);
+  line-height: var(--wy-lh-body);
+  color: var(--wy-text);
+  background: var(--wy-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:where(button, input, select, textarea) { font: inherit; color: inherit; }
+:where(button) { -webkit-appearance: none; appearance: none; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--wy-focus); outline-offset: 2px; }
+.wy-visually-hidden {
+  position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; margin: -1px; padding: 0; border: 0;
+}
+@keyframes wy-shimmer { to { background-position: -200% 0; } }
+
+/* Density: compact tightens spacing and list rows. */
+:root[data-density="compact"] { --wy-s-3: 8px; --wy-s-4: 12px; --wy-s-5: 16px; --wy-s-6: 20px; }
+:root[data-density="compact"] .wy-row { min-block-size: 46px; }
+
+/* ===== Premium: quiet editorial utility. Neutral surfaces, hairlines, no glow; the accent
+   (--wy-primary) is reserved for primary action, active tab, focus and key numbers. ===== */
+:root {
+  --wy-r-card: 14px; --wy-r-sheet: 14px; --wy-r-chip: 6px; --wy-r-tile: 10px; --wy-r-control: 10px;
+  --wy-tile-size: 40px;
+  --wy-dur: 0.18s; --wy-press-scale: 0.985; --wy-ease: cubic-bezier(0.2, 0, 0, 1);
+  --wy-lh-body: 1.6; --wy-fw-black: 600;
+  --wy-grad-primary: var(--wy-primary);
+  --wy-grad-soft: var(--wy-brand-tint);
+  --wy-atmos: none;
+  --wy-card-shadow: none; --wy-btn-glow: none; --wy-btn-edge: none; --wy-edge: transparent;
+}
+:root,
+:root[data-theme="dark"] {
+  --wy-bg: #1b1a19; --wy-bg-alt: #262422; --wy-solid: #1b1a19; --wy-solid-2: #262422;
+  --wy-fill-inset: rgb(255 255 255 / 0.04); --wy-sep: #3b3834; --wy-scrim: rgb(0 0 0 / 0.6);
+  --wy-text: #f3efeb; --wy-text-2: #a8a29b; --wy-text-3: #a8a29b; --wy-text-muted: #a8a29b;
+  --wy-accent-text: #f87b16; --wy-brand-tint: rgb(var(--wy-primary-rgb) / 0.12);
+  --wy-card-bg: #262422; --wy-card-border: #3b3834; --wy-chrome-bg: #1b1a19; --wy-sheet-bg: #262422;
+  --wy-field-bg: #262422; --wy-neutral-bg: rgb(255 255 255 / 0.06); --wy-info-text: #f87b16;
+  --wy-chart-bar: #414a50; --wy-chart-grid: #3b3834; --wy-ring-track: #3b3834;
+  --wy-focus: #f87b16;
+}
+:root[data-theme="light"] {
+  --wy-bg: #fbf8f5; --wy-bg-alt: #f6efe8; --wy-solid: #ffffff; --wy-solid-2: #f6efe8;
+  --wy-fill-inset: #f6efe8; --wy-sep: #e7e0d9; --wy-scrim: rgb(27 26 25 / 0.4);
+  --wy-text: #363636; --wy-text-2: #625c56; --wy-text-3: #625c56; --wy-text-muted: #625c56;
+  --wy-accent-text: #a8540f; --wy-brand-tint: rgb(var(--wy-primary-rgb) / 0.1);
+  --wy-card-bg: #ffffff; --wy-card-border: #e7e0d9; --wy-chrome-bg: #ffffff; --wy-sheet-bg: #ffffff;
+  --wy-card-shadow: 0 1px 2px rgb(54 54 54 / 0.05);
+  --wy-field-bg: #ffffff; --wy-neutral-bg: #f6efe8; --wy-info-text: #a8540f;
+  --wy-chart-bar: #eadfd3; --wy-chart-grid: #f2e9df; --wy-ring-track: #eadfd3;
+  --wy-focus: #a8540f;
+}

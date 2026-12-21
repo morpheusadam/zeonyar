@@ -1,0 +1,28 @@
+[package]
+name = "wpyar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "ZeonYar Tauri 2 shell (Android + iOS)."
+
+[lib]
+name = "wpyar_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+wpyar-core = { path = "../core" }
+wpyar-native = { path = "../native" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
+tauri-plugin-barcode-scanner = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-wpyar-keystore = { path = "../plugins/keystore" }
+tauri-plugin-wpyar-biometric = { path = "../plugins/biometric" }
+tauri-plugin-wpyar-notify = { path = "../plugins/notify" }

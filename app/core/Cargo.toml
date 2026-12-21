@@ -1,0 +1,10 @@
+[package]
+name = "wpyar-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "ZeonYar app core: plain Rust logic testable on the host (API client, cache, sync come here)."
+
+[dependencies]
+serde_json = "1"

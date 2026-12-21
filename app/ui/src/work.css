@@ -1,0 +1,89 @@
+/* Project screen: checklists, done-work timeline, invoices. Logical properties keep RTL right. */
+.wk-seg { margin-block: var(--wy-s-2, 8px) var(--wy-s-3, 12px); }
+.wk-body { display: block; }
+.wk-stack { display: flex; flex-direction: column; gap: var(--wy-s-3, 12px); padding-block-end: var(--wy-s-4, 16px); }
+.wk-err { color: var(--wy-danger-text, #b3261e); margin: 0; }
+.wk-close { inline-size: 100%; margin-block-start: var(--wy-s-3, 12px); }
+
+/* Checklist cards */
+.wk-card { background: var(--wy-card-bg, var(--wy-fill-inset)); border: 1px solid var(--wy-card-border, var(--wy-sep)); border-radius: 16px; overflow: hidden; }
+.wk-head { display: flex; align-items: center; gap: 12px; inline-size: 100%; min-block-size: 56px; padding: 12px 16px; background: none; border: 0; font: inherit; color: inherit; text-align: start; cursor: pointer; }
+.wk-head:focus-visible { outline: 2px solid var(--wy-primary); outline-offset: -2px; }
+.wk-head__txt { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 2px; }
+.wk-title { font-weight: 600; overflow-wrap: anywhere; }
+.wk-sub { font-size: 13px; color: var(--wy-text-2); }
+.wk-pct { font-size: 15px; font-weight: 600; color: var(--wy-primary); font-variant-numeric: tabular-nums; }
+.wk-caret { inline-size: 8px; block-size: 8px; flex: none; border-inline-end: 2px solid var(--wy-text-2); border-block-end: 2px solid var(--wy-text-2); transform: rotate(45deg); transition: transform var(--wy-dur-fast, 160ms) ease; margin-inline: 4px; }
+.wk-card.is-open .wk-caret { transform: rotate(-135deg); }
+.wk-bar { block-size: 4px; background: var(--wy-fill-inset); margin-inline: 16px; border-radius: 999px; overflow: hidden; }
+.wk-bar > i { display: block; block-size: 100%; inline-size: var(--w, 0%); background: var(--wy-primary); border-radius: inherit; transition: inline-size var(--wy-dur-base, 320ms) ease; }
+.wk-items { list-style: none; margin: 0; padding: 4px 16px 12px; }
+.wk-card:not(.is-open) .wk-items { display: none; }
+.wk-card:not(.is-open) .wk-bar { margin-block-end: 12px; }
+.wk-item { display: flex; align-items: flex-start; gap: 12px; padding-block: 10px; border-block-end: 1px solid var(--wy-sep); }
+.wk-item:last-child { border-block-end: 0; }
+.wk-none { color: var(--wy-text-2); padding-block: 12px; }
+.wk-box { flex: none; inline-size: 22px; block-size: 22px; margin-block-start: 1px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--wy-text-3, var(--wy-text-2)); border-radius: 7px; color: transparent; }
+.wk-item.is-done .wk-box { background: var(--wy-success); border-color: var(--wy-success); color: #fff; }
+.wk-item__txt { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 2px; }
+.wk-item__t { overflow-wrap: anywhere; }
+.wk-item.is-done .wk-item__t { color: var(--wy-text-2); }
+.wk-item__n { font-size: 13px; color: var(--wy-text-2); overflow-wrap: anywhere; }
+.wk-item__d { flex: none; font-size: 12px; color: var(--wy-text-3, var(--wy-text-2)); font-variant-numeric: tabular-nums; }
+.wk-item.is-fresh { animation: wk-in 420ms cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes wk-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* Done-work timeline */
+.wk-day__h { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--wy-text-2); }
+.wk-tl { list-style: none; margin: 0; padding: 0; position: relative; }
+.wk-tl::before { content: ""; position: absolute; inset-block: 10px; inset-inline-start: 5px; inline-size: 2px; background: var(--wy-sep); }
+.wk-tl__i { position: relative; display: flex; align-items: flex-start; gap: 12px; padding-block: 8px; }
+.wk-tl__dot { flex: none; inline-size: 12px; block-size: 12px; margin-block-start: 5px; border-radius: 50%; background: var(--wy-success); box-shadow: 0 0 0 3px var(--wy-card-bg, transparent); position: relative; z-index: 1; }
+.wk-tl__txt { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 2px; }
+.wk-tl__t { overflow-wrap: anywhere; }
+.wk-tl__s { font-size: 13px; color: var(--wy-text-2); }
+.wk-tl__time { flex: none; font-size: 13px; color: var(--wy-text-2); font-variant-numeric: tabular-nums; }
+
+/* Invoices */
+.wk-inv { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; inline-size: 100%; padding: 14px 16px; background: var(--wy-card-bg, var(--wy-fill-inset)); border: 1px solid var(--wy-card-border, var(--wy-sep)); border-radius: 16px; font: inherit; color: inherit; text-align: start; cursor: pointer; }
+.wk-inv:focus-visible { outline: 2px solid var(--wy-primary); outline-offset: 2px; }
+.wk-inv__main { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 3px; }
+.wk-inv__no { font-size: 13px; color: var(--wy-text-2); }
+.wk-inv__t { font-weight: 600; overflow-wrap: anywhere; }
+.wk-inv__d { font-size: 13px; color: var(--wy-text-2); }
+.wk-inv__side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.wk-inv__amt { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Invoice sheet */
+.wk-sheet { overflow-y: auto; }
+.wk-sheet__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wk-sheet__who { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+.wk-sheet__site { font-weight: 600; overflow-wrap: anywhere; }
+.wk-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 12px 0; }
+.wk-meta > div { display: flex; flex-direction: column; gap: 2px; }
+.wk-meta dt, .wk-tot dt, .wk-note__h { font-size: 12px; color: var(--wy-text-2); }
+.wk-meta dd, .wk-tot dd { margin: 0; }
+.wk-tblw { overflow-x: auto; border: 1px solid var(--wy-sep); border-radius: 12px; }
+.wk-tbl { inline-size: 100%; border-collapse: collapse; font-size: 14px; }
+.wk-tbl th { font-size: 12px; font-weight: 600; color: var(--wy-text-2); text-align: start; padding: 8px 10px; background: var(--wy-fill-inset); white-space: nowrap; }
+.wk-tbl td { padding: 8px 10px; border-block-start: 1px solid var(--wy-sep); text-align: start; vertical-align: top; }
+.wk-tbl td:first-child { min-inline-size: 120px; overflow-wrap: anywhere; }
+.wk-tot { margin: 12px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.wk-tot > div { display: flex; justify-content: space-between; gap: 12px; }
+.wk-tot dt { font-size: 14px; }
+.wk-tot dd { font-variant-numeric: tabular-nums; }
+.wk-tot__sum { padding-block-start: 8px; border-block-start: 1px solid var(--wy-sep); font-weight: 700; }
+.wk-tot__sum dt { font-size: 15px; color: inherit; }
+.wk-note { margin-block-start: 12px; }
+.wk-note p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Dashboard card */
+.wk-widget { inline-size: 100%; text-align: start; font: inherit; color: inherit; cursor: pointer; border: 0; }
+.wk-widget:focus-visible { outline: 2px solid var(--wy-primary); outline-offset: 2px; }
+.wk-widget .wy-goal__txt > span { display: block; }
+.wk-widget__u { font-size: 13px; color: var(--wy-warning-text, var(--wy-text-2)); margin-block-start: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-item.is-fresh { animation: none; }
+  .wk-caret, .wk-bar > i { transition: none; }
+}

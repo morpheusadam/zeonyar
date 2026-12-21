@@ -1,0 +1,16 @@
+.dart_tool/
+build/
+dev/tools/vendor/
+dev/.env
+*.jks
+*.keystore
+local.properties
+
+# e2e harness
+e2e/node_modules/
+e2e/.dist/
+e2e/.results/
+
+# built web app (dev/tools/build-pwa.sh)
+plugin/wpyar/pwa/*
+!plugin/wpyar/pwa/.gitkeep

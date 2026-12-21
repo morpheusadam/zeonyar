@@ -1,0 +1,94 @@
+name: ios
+# Unsigned iOS build (device, arm64) packed into an unsigned .ipa. No Apple account, no secrets.
+# Expect roughly 10-14 minutes cold: the iOS toolchain build is slower than desktop, hence 15.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # app/ui has a path dependency on ../../../sotun-wpyar (public repo), a sibling of the checkout.
+      - name: Fetch sotun-wpyar sibling
+        run: git clone --depth 1 https://github.com/morpheusadam/sotun.git "$GITHUB_WORKSPACE/../sotun-wpyar"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            app -> target
+          key: ios
+
+      - uses: cargo-bins/cargo-binstall@main
+      - name: Install trunk and tauri-cli
+        run: cargo binstall --no-confirm --locked trunk tauri-cli@^2
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/trunk
+          key: trunk-tools-ios-${{ hashFiles('app/Cargo.lock') }}
+          restore-keys: trunk-tools-ios-
+
+      # app/src-tauri/gen/apple is not committed: generate the Xcode project on the runner.
+      - name: Generate iOS project
+        working-directory: app
+        run: |
+          cargo tauri ios init --ci
+          # Merge the repo's permission strings (Face ID etc.) into the generated Info.plist.
+          PLIST=$(find src-tauri/gen/apple -maxdepth 2 -name Info.plist | head -n1)
+          if [ -n "$PLIST" ]; then
+            /usr/libexec/PlistBuddy -c "Merge src-tauri/Info.ios.plist" "$PLIST" || true
+          fi
+
+      # Tauri's own iOS build asks for signing; build the .app with xcodebuild and signing off instead,
+      # but let `cargo tauri ios build` produce the Rust static lib + project via the xcode-script step.
+      - name: Build unsigned .app
+        working-directory: app
+        env:
+          CODE_SIGNING_ALLOWED: "NO"
+        run: |
+          cargo tauri ios build --ci --target aarch64 --export-method debugging -- --release 2>&1 | tail -n 60 || true
+          XPROJ=$(find src-tauri/gen/apple -maxdepth 1 -name '*.xcodeproj' | head -n1)
+          SCHEME=$(basename "$XPROJ" .xcodeproj)
+          xcodebuild -project "$XPROJ" -scheme "${SCHEME}_iOS" -configuration release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" ONLY_ACTIVE_ARCH=NO build 2>&1 | tail -n 40
+          test -d "$RUNNER_TEMP"/dd/Build/Products/release-iphoneos/*.app
+
+      - name: Pack unsigned .ipa
+        run: |
+          APP=$(ls -d "$RUNNER_TEMP"/dd/Build/Products/release-iphoneos/*.app | head -n1)
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/ZeonYar-unsigned.ipa" Payload)
+          ls -l ZeonYar-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZeonYar-unsigned-ipa
+          path: ZeonYar-unsigned.ipa
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --draft --title "WPyar $GITHUB_REF_NAME" --notes ""
+          gh release upload "$GITHUB_REF_NAME" ZeonYar-unsigned.ipa --clobber

@@ -1,0 +1,16 @@
+[package]
+name = "tauri-plugin-wpyar-biometric"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Fingerprint / face unlock for ZeonYar (Android BiometricPrompt, iOS LocalAuthentication)."
+build = "build.rs"
+links = "tauri-plugin-wpyar-biometric"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"] }

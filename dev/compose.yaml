@@ -1,0 +1,36 @@
+name: wpyar-dev
+services:
+  db:
+    image: docker.io/library/mariadb:11.4
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp-dev-only
+      MARIADB_ROOT_PASSWORD: root-dev-only
+    volumes: [dbdata:/var/lib/mysql]
+  wp:
+    image: docker.io/library/wordpress:6-php8.3-apache
+    depends_on: [db]
+    ports: ["8089:80"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-dev-only
+    volumes:
+      - wpdata:/var/www/html
+      - ../plugin/wpyar:/var/www/html/wp-content/plugins/wpyar:ro,z
+  cli:
+    image: docker.io/library/wordpress:cli-php8.3
+    profiles: [tools]
+    user: "33:33"
+    depends_on: [wp]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-dev-only
+    volumes:
+      - wpdata:/var/www/html
+      - ./seed.sh:/seed.sh:ro,z
+volumes: {dbdata: {}, wpdata: {}}

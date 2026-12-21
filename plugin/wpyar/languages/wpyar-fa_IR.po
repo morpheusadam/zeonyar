@@ -1,0 +1,1824 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ZeonYar Connect 0.2.1\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Not allowed."
+msgstr "اجازه ندارید."
+
+msgid "Connect the app"
+msgstr "اتصال به برنامه"
+
+msgid "Create a pairing code to show the QR here."
+msgstr "برای نمایش QR در اینجا، یک کد جفت‌سازی بسازید."
+
+msgid "Open the ZeonYar app"
+msgstr "برنامه ZeonYar را باز کنید"
+
+msgid "Choose Add site."
+msgstr "گزینه افزودن سایت را بزنید."
+
+msgid "Scan this code"
+msgstr "این کد را اسکن کنید"
+
+msgid "The code works once and expires in 10 minutes."
+msgstr "کد فقط یک‌بار کار می‌کند و پس از ۱۰ دقیقه منقضی می‌شود."
+
+msgid "You are connected"
+msgstr "وصل شدید"
+
+msgid "Your site appears in the app and in the list below."
+msgstr "سایت شما در برنامه و در فهرست زیر دیده می‌شود."
+
+msgid "Or type this code in the app:"
+msgstr "یا این کد را در برنامه وارد کنید:"
+
+msgid "Create a new pairing code"
+msgstr "ساخت کد جفت‌سازی تازه"
+
+msgid "Connected devices"
+msgstr "دستگاه‌های متصل"
+
+msgid "%s ago"
+msgstr "%s پیش"
+
+msgid "Last seen"
+msgstr "آخرین بازدید"
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "No devices yet."
+msgstr "هنوز دستگاهی وصل نشده است."
+
+msgid "Recent activity"
+msgstr "فعالیت‌های اخیر"
+
+msgid "Posts, categories and tags"
+msgstr "نوشته‌ها، دسته‌ها و برچسب‌ها"
+
+msgid "Pages"
+msgstr "برگه‌ها"
+
+msgid "Media library"
+msgstr "کتابخانه رسانه"
+
+msgid "Comments"
+msgstr "دیدگاه‌ها"
+
+msgid "Form messages"
+msgstr "پیام‌های فرم"
+
+msgid "Shop (products and orders)"
+msgstr "فروشگاه (محصولات و سفارش‌ها)"
+
+msgid "Push notifications"
+msgstr "اعلان‌های فوری"
+
+msgid "What the app can use"
+msgstr "امکاناتی که برنامه می‌تواند استفاده کند"
+
+msgid "Save"
+msgstr "ذخیره"
+
+msgid "Show in app"
+msgstr "نمایش در برنامه"
+
+msgid "Off"
+msgstr "خاموش"
+
+msgid "Read"
+msgstr "خواندن"
+
+msgid "Read and write"
+msgstr "خواندن و نوشتن"
+
+msgid "Menus and plugins"
+msgstr "منوها و افزونه‌ها"
+
+msgid ""
+"Every wp-admin menu and each plugin menu with its submenus. Choose what "
+"shows in the app and whether the app may only read or also change."
+msgstr ""
+"همه منوهای مدیریت وردپرس و منوی هر افزونه با زیرمنوهایشان. انتخاب کنید چه "
+"چیزی در برنامه نشان داده شود و برنامه فقط بخواند یا تغییر هم بدهد."
+
+msgid ""
+"The menu list is filled the next time an administrator opens any wp-admin "
+"page."
+msgstr "فهرست منوها دفعه بعد که مدیر یک صفحه از پیشخوان را باز کند پر می‌شود."
+
+msgid "Branding saved."
+msgstr "برندسازی ذخیره شد."
+
+msgid "Home screen and order"
+msgstr "صفحه اصلی و ترتیب"
+
+msgid "Show the quick-access grid on Home"
+msgstr "نمایش جدول دسترسی سریع در صفحه اصلی"
+
+msgid "Menu order (ids, comma separated)"
+msgstr "ترتیب منوها (شناسه‌ها، با ویرگول جدا شود)"
+
+msgid ""
+"Ids come from the Menus and plugins tab. Entries not listed follow in the "
+"default order."
+msgstr ""
+"شناسه‌ها را از زبانه منوها و افزونه‌ها بردارید. موارد ذکرنشده به ترتیب پیش‌فرض "
+"می‌آیند."
+
+msgid "Branding (white label)"
+msgstr "برندسازی (نام و نشان خودتان)"
+
+msgid "Name"
+msgstr "نام"
+
+msgid "Accent colour (6 hex digits)"
+msgstr "رنگ تأکید (۶ رقم هگز)"
+
+msgid "Logo address (https)"
+msgstr "نشانی لوگو (https)"
+
+msgid "Save branding"
+msgstr "ذخیره برندسازی"
+
+msgid "Live preview"
+msgstr "پیش‌نمایش زنده"
+
+msgid "Who can use the app"
+msgstr "چه کسی می‌تواند از برنامه استفاده کند"
+
+msgid ""
+"Tick the roles that may sign in to the app. Leave all unticked to allow "
+"every role that can edit. Administrators are always allowed."
+msgstr ""
+"نقش‌هایی را که می‌توانند وارد برنامه شوند تیک بزنید. اگر هیچ‌کدام تیک نخورد، هر "
+"نقشی که اجازه ویرایش دارد وارد می‌شود. مدیران همیشه مجازند."
+
+msgid "Session"
+msgstr "نشست"
+
+msgid "Sign a device out after this many idle days (0 = default, 180 at most)"
+msgstr "خروج دستگاه پس از این تعداد روز بی‌فعالیتی (۰ = پیش‌فرض، حداکثر ۱۸۰)"
+
+msgid "Connect"
+msgstr "اتصال"
+
+msgid "Features"
+msgstr "امکانات"
+
+msgid "App display"
+msgstr "نمایش برنامه"
+
+msgid "Security"
+msgstr "امنیت"
+
+msgid "Alerts"
+msgstr "هشدارها"
+
+msgid "%d device connected"
+msgid_plural "%d devices connected"
+msgstr[0] "%d دستگاه متصل است"
+msgstr[1] "%d دستگاه متصل است"
+
+msgid "Ready to pair"
+msgstr "آماده جفت‌سازی"
+
+msgid "Manage your site from your phone"
+msgstr "سایتتان را از گوشی مدیریت کنید"
+
+msgid "Device removed."
+msgstr "دستگاه حذف شد."
+
+msgid "Saved."
+msgstr "ذخیره شد."
+
+msgid "%1$d new order (%2$s)"
+msgid_plural "%1$d new orders (%2$s)"
+msgstr[0] "%1$d سفارش تازه (%2$s)"
+msgstr[1] "%1$d سفارش تازه (%2$s)"
+
+msgid "%d comment waiting"
+msgid_plural "%d comments waiting"
+msgstr[0] "%d دیدگاه در انتظار"
+msgstr[1] "%d دیدگاه در انتظار"
+
+msgid "%d product low on stock"
+msgid_plural "%d products low on stock"
+msgstr[0] "%d محصول با موجودی کم"
+msgstr[1] "%d محصول با موجودی کم"
+
+msgid "A quiet night: nothing needs you."
+msgstr "شب آرامی بود: چیزی منتظر شما نیست."
+
+msgid "Good morning: your site summary"
+msgstr "صبح بخیر: خلاصه سایت شما"
+
+msgid "New administrator account"
+msgstr "حساب مدیر تازه"
+
+msgid "A user became administrator"
+msgstr "یک کاربر مدیر شد"
+
+msgid "Many failed sign-ins"
+msgstr "ورودهای ناموفق زیاد"
+
+msgid "%d failed sign-in attempts in the last hour"
+msgstr "%d تلاش ناموفق برای ورود در یک ساعت گذشته"
+
+msgid "WordPress: %1$d · Plugins: %2$d"
+msgstr "وردپرس: %1$d · افزونه‌ها: %2$d"
+
+msgid "Updates are waiting"
+msgstr "به‌روزرسانی‌ها در انتظارند"
+
+msgid "ZeonYar test message"
+msgstr "پیام آزمایشی ZeonYar"
+
+msgid "Smart alerts"
+msgstr "هشدارهای هوشمند"
+
+msgid "Test message sent."
+msgstr "پیام آزمایشی ارسال شد."
+
+msgid "The test message could not be sent. Check the token and chat id."
+msgstr "پیام آزمایشی ارسال نشد. توکن و شناسه گفتگو را بررسی کنید."
+
+msgid "The new bot token is not valid, so the previous token was kept."
+msgstr "توکن تازه ربات معتبر نیست، پس توکن قبلی نگه داشته شد."
+
+msgid "The last chat message failed (%1$s): %2$s"
+msgstr "آخرین پیام گفتگو ناموفق بود (%1$s): %2$s"
+
+msgid "Morning summary"
+msgstr "خلاصه صبحگاهی"
+
+msgid "Send it at (hour, site time)"
+msgstr "ارسال در ساعت (به وقت سایت)"
+
+msgid "Security alerts (new administrator, failed sign-ins, waiting updates)"
+msgstr "هشدارهای امنیتی (مدیر تازه، ورودهای ناموفق، به‌روزرسانی‌های منتظر)"
+
+msgid "Failed sign-ins per hour before an alert"
+msgstr "تعداد ورود ناموفق در ساعت تا ارسال هشدار"
+
+msgid "Telegram or Bale copy"
+msgstr "رونوشت در تلگرام یا بله"
+
+msgid ""
+"Optional. Every alert is also sent to your chat. The token stays on this "
+"site and is never sent to the app."
+msgstr ""
+"اختیاری. هر هشدار به گفتگوی شما هم فرستاده می‌شود. توکن روی همین سایت می‌ماند "
+"و هرگز به برنامه فرستاده نمی‌شود."
+
+msgid "Service"
+msgstr "سرویس"
+
+msgid "A token is saved. Leave empty to keep it."
+msgstr "یک توکن ذخیره شده است. برای نگه‌داشتن آن خالی بگذارید."
+
+msgid "Bot token"
+msgstr "توکن ربات"
+
+msgid "Remove the saved token"
+msgstr "حذف توکن ذخیره‌شده"
+
+msgid "Chat id"
+msgstr "شناسه گفتگو"
+
+msgid "Orders"
+msgstr "سفارش‌ها"
+
+msgid "Low stock"
+msgstr "موجودی کم"
+
+msgid "Security alerts"
+msgstr "هشدارهای امنیتی"
+
+msgid "Send a test message"
+msgstr "ارسال پیام آزمایشی"
+
+msgid "The pairing code is wrong or expired."
+msgstr "کد جفت‌سازی اشتباه یا منقضی است."
+
+msgid "This user cannot be paired."
+msgstr "این کاربر قابل جفت‌سازی نیست."
+
+msgid "Missing device token."
+msgstr "توکن دستگاه ارسال نشده است."
+
+msgid "Too many requests."
+msgstr "درخواست‌ها بیش از حد است."
+
+msgid "Device token is invalid or revoked."
+msgstr "توکن دستگاه نامعتبر است یا لغو شده است."
+
+msgid "The paired user is no longer allowed."
+msgstr "کاربر جفت‌شده دیگر مجاز نیست."
+
+msgid "This device login expired. Pair the device again."
+msgstr "ورود این دستگاه منقضی شده است. دستگاه را دوباره جفت کنید."
+
+msgid "Your account may not do this."
+msgstr "حساب شما اجازه این کار را ندارد."
+
+msgid "New order #%s"
+msgstr "سفارش تازه #%s"
+
+msgid "New comment from %s"
+msgstr "دیدگاه تازه از %s"
+
+msgid "New form message"
+msgstr "پیام تازه از فرم"
+
+msgid "Low stock: %s"
+msgstr "موجودی کم: %s"
+
+msgid "The app is not enabled for your role."
+msgstr "برنامه برای نقش شما فعال نیست."
+
+msgid "This part is switched off for the app."
+msgstr "این بخش برای برنامه خاموش است."
+
+msgid "This part is read-only in the app."
+msgstr "این بخش در برنامه فقط‌خواندنی است."
+
+msgid "This menu entry does not exist."
+msgstr "این مورد منو وجود ندارد."
+
+msgid "This page is switched off for the app."
+msgstr "این صفحه برای برنامه خاموش است."
+
+msgid "The app has its own screen for this part."
+msgstr "برنامه برای این بخش صفحه اختصاصی خودش را دارد."
+
+msgid "Your account may not open this page."
+msgstr "حساب شما اجازه باز کردن این صفحه را ندارد."
+
+msgid "This page cannot be opened in the app."
+msgstr "این صفحه در برنامه باز نمی‌شود."
+
+msgid "This link is wrong, used or expired."
+msgstr "این پیوند اشتباه است، استفاده شده یا منقضی شده است."
+
+msgid "Post not found."
+msgstr "نوشته پیدا نشد."
+
+msgid "You cannot edit this post."
+msgstr "اجازه ویرایش این نوشته را ندارید."
+
+msgid "Restore the post first."
+msgstr "ابتدا نوشته را بازیابی کنید."
+
+msgid "Unknown status."
+msgstr "وضعیت ناشناخته."
+
+msgid "Bad date."
+msgstr "تاریخ نامعتبر."
+
+msgid "You cannot delete this post."
+msgstr "اجازه حذف این نوشته را ندارید."
+
+msgid "Already in the trash. Permanent delete is not available in the app."
+msgstr "از قبل در زباله‌دان است. حذف دائمی در برنامه ممکن نیست."
+
+msgid "The post is not in the trash."
+msgstr "نوشته در زباله‌دان نیست."
+
+msgid "Page not found."
+msgstr "برگه پیدا نشد."
+
+msgid "Name is required."
+msgstr "نام الزامی است."
+
+msgid "Send a multipart field named \"file\"."
+msgstr "یک فیلد multipart با نام «file» بفرستید."
+
+msgid "The file is too large."
+msgstr "فایل بیش از حد بزرگ است."
+
+msgid "Comment not found."
+msgstr "دیدگاه پیدا نشد."
+
+msgid "Use approve, unapprove, spam, trash or restore."
+msgstr "یکی از approve، unapprove، spam، trash یا restore را به کار ببرید."
+
+msgid "Write a reply first."
+msgstr "ابتدا پاسخ را بنویسید."
+
+msgid "Could not save the reply."
+msgstr "پاسخ ذخیره نشد."
+
+msgid "Message not found."
+msgstr "پیام پیدا نشد."
+
+msgid "Too many pairing attempts. Wait a few minutes."
+msgstr "تلاش‌های جفت‌سازی بیش از حد است. چند دقیقه صبر کنید."
+
+msgid "Device not found."
+msgstr "دستگاه پیدا نشد."
+
+msgid "Product not found."
+msgstr "محصول پیدا نشد."
+
+msgid "You cannot edit this product."
+msgstr "اجازه ویرایش این محصول را ندارید."
+
+msgid "Variation not found."
+msgstr "متغیر پیدا نشد."
+
+msgid "A price cannot be negative."
+msgstr "قیمت نمی‌تواند منفی باشد."
+
+msgid "The sale price cannot be above the regular price."
+msgstr "قیمت حراج نمی‌تواند بیشتر از قیمت عادی باشد."
+
+msgid "Customer not found."
+msgstr "مشتری پیدا نشد."
+
+msgid "Write a coupon code."
+msgstr "کد تخفیف را بنویسید."
+
+msgid "This code already exists."
+msgstr "این کد از قبل وجود دارد."
+
+msgid "Unknown coupon type."
+msgstr "نوع کد تخفیف ناشناخته است."
+
+msgid "The amount is not valid."
+msgstr "مبلغ معتبر نیست."
+
+msgid "Unknown period."
+msgstr "بازه ناشناخته."
+
+msgid "Unknown order status."
+msgstr "وضعیت سفارش ناشناخته."
+
+msgid "Order not found."
+msgstr "سفارش پیدا نشد."
+
+msgid "Changed from the ZeonYar app."
+msgstr "از برنامه ZeonYar تغییر کرد."
+
+msgid "Write a note first."
+msgstr "ابتدا یادداشت را بنویسید."
+
+msgid "Looking it up..."
+msgstr "در حال جستجو..."
+
+msgid "The lookup failed. Enter the date by hand."
+msgstr "جستجو ناموفق بود. تاریخ را دستی وارد کنید."
+
+msgid "Notifications"
+msgstr "اعلان‌ها"
+
+msgid "Security alerts (the rules are on the Notifications tab)"
+msgstr "هشدارهای امنیتی (قوانین در زبانه اعلان‌ها هستند)"
+
+msgid "Expiry reminders"
+msgstr "یادآوری انقضا"
+
+msgid "Your own reminders"
+msgstr "یادآوری‌های شما"
+
+msgid "The settings must be a JSON object."
+msgstr "تنظیمات باید یک شیء JSON باشند."
+
+msgid "This section must be an object."
+msgstr "این بخش باید یک شیء باشد."
+
+msgid "Use a valid date in the form YYYY-MM-DD."
+msgstr "یک تاریخ معتبر به شکل YYYY-MM-DD وارد کنید."
+
+msgid "This is not a valid domain name."
+msgstr "این یک نام دامنه معتبر نیست."
+
+msgid "Use at most 8 whole numbers of days between 0 and 365."
+msgstr "حداکثر ۸ عدد صحیح برای روز، بین ۰ تا ۳۶۵ وارد کنید."
+
+msgid "Use a list of order status slugs."
+msgstr "فهرستی از شناسه‌های وضعیت سفارش وارد کنید."
+
+msgid "Unknown form source."
+msgstr "منبع فرم ناشناخته است."
+
+msgid "Use a number of attempts between 3 and 100."
+msgstr "تعداد تلاش را بین ۳ تا ۱۰۰ وارد کنید."
+
+msgid "Use a number of minutes between 1 and 1440."
+msgstr "تعداد دقیقه را بین ۱ تا ۱۴۴۰ وارد کنید."
+
+msgid "Use a list of at most 50 reminders."
+msgstr "فهرستی با حداکثر ۵۰ یادآوری وارد کنید."
+
+msgid ""
+"Each reminder needs a title, a valid date and a repeat of none, monthly or "
+"yearly."
+msgstr ""
+"هر یادآوری به عنوان، تاریخ معتبر و تکرار (بدون تکرار، ماهانه یا سالانه) نیاز "
+"دارد."
+
+msgid "Use a list of user ids for a known notification type."
+msgstr "فهرستی از شناسه کاربران برای یک نوع اعلان شناخته‌شده وارد کنید."
+
+msgid "The expiry date could not be found automatically. Enter it by hand."
+msgstr "تاریخ انقضا به‌صورت خودکار پیدا نشد. آن را دستی وارد کنید."
+
+msgid "Expiry date found."
+msgstr "تاریخ انقضا پیدا شد."
+
+msgid "Some settings are not valid."
+msgstr "برخی تنظیمات معتبر نیستند."
+
+msgid "The certificate could not be read. Enter the date by hand."
+msgstr "گواهی خوانده نشد. تاریخ را دستی وارد کنید."
+
+msgid "Auto-detect"
+msgstr "تشخیص خودکار"
+
+msgid "Expiry dates"
+msgstr "تاریخ‌های انقضا"
+
+msgid ""
+"The app is told before your domain, hosting or SSL certificate runs out."
+msgstr "برنامه پیش از پایان دامنه، هاست یا گواهی SSL به شما خبر می‌دهد."
+
+msgid "Send expiry reminders"
+msgstr "ارسال یادآوری انقضا"
+
+msgid "Domain name"
+msgstr "نام دامنه"
+
+msgid "Leave empty to use this site."
+msgstr "برای استفاده از همین سایت خالی بگذارید."
+
+msgid "Domain expires on"
+msgstr "دامنه منقضی می‌شود در"
+
+msgid ""
+"Auto-detect asks the public RDAP service. If it fails, enter the date by "
+"hand."
+msgstr ""
+"تشخیص خودکار از سرویس عمومی RDAP می‌پرسد. اگر ناموفق بود، تاریخ را دستی وارد "
+"کنید."
+
+msgid "Hosting expires on"
+msgstr "هاست منقضی می‌شود در"
+
+msgid "Read the SSL certificate automatically"
+msgstr "گواهی SSL به‌صورت خودکار خوانده شود"
+
+msgid "No certificate date found yet."
+msgstr "هنوز تاریخ گواهی پیدا نشده است."
+
+msgid "Current date: %s"
+msgstr "تاریخ فعلی: %s"
+
+msgid "SSL expires on (used when automatic reading fails)"
+msgstr "انقضای SSL (اگر خواندن خودکار ناموفق بود استفاده می‌شود)"
+
+msgid "Remind me this many days before"
+msgstr "این تعداد روز قبل یادآوری کن"
+
+msgid "Comma separated, for example 30, 7, 1, 0. Use 0 for the day itself."
+msgstr "با ویرگول جدا کنید، مثلاً ۳۰، ۷، ۱، ۰. عدد ۰ یعنی خود روز."
+
+msgid "Store, forms and comments"
+msgstr "فروشگاه، فرم‌ها و دیدگاه‌ها"
+
+msgid "New WooCommerce order"
+msgstr "سفارش جدید ووکامرس"
+
+msgid "Tell me when an order has one of these statuses:"
+msgstr "وقتی سفارشی یکی از این وضعیت‌ها را داشت خبر بده:"
+
+msgid "WooCommerce is not active."
+msgstr "ووکامرس فعال نیست."
+
+msgid "New form entry"
+msgstr "ورودی جدید فرم"
+
+msgid "Other forms (wpyar_form_submitted hook)"
+msgstr "فرم‌های دیگر (هوک wpyar_form_submitted)"
+
+msgid "New comment"
+msgstr "دیدگاه جدید"
+
+msgid "Only comments waiting for moderation"
+msgstr "فقط دیدگاه‌های در انتظار بررسی"
+
+msgid "Security rules"
+msgstr "قوانین امنیتی"
+
+msgid ""
+"Security alerts are switched off on the Alerts tab, so none of these rules "
+"will notify."
+msgstr ""
+"هشدارهای امنیتی در زبانه هشدارها خاموش است، پس هیچ‌کدام از این قوانین اعلان "
+"نمی‌فرستد."
+
+msgid "The master switch for security alerts is on the Alerts tab."
+msgstr "کلید اصلی هشدارهای امنیتی در زبانه هشدارها است."
+
+msgid "A new administrator is created"
+msgstr "مدیر جدیدی ساخته شود"
+
+msgid "A user is made an administrator"
+msgstr "کاربری مدیر شود"
+
+msgid "An administrator signs in from a new network"
+msgstr "مدیری از یک شبکه جدید وارد شود"
+
+msgid "A plugin or theme is installed, activated or deleted"
+msgstr "افزونه یا پوسته‌ای نصب، فعال یا حذف شود"
+
+msgid "WordPress, plugin or theme files change (checked daily)"
+msgstr "فایل‌های وردپرس، افزونه یا پوسته تغییر کنند (روزانه بررسی می‌شود)"
+
+msgid "The site address is changed"
+msgstr "نشانی سایت تغییر کند"
+
+msgid "Alert after this many failed sign-ins"
+msgstr "بعد از این تعداد ورود ناموفق هشدار بده"
+
+msgid "within this many minutes"
+msgstr "در این تعداد دقیقه"
+
+msgid ""
+"Anything with a date: a renewal, a licence, a tax deadline. It uses the same "
+"reminder days as above."
+msgstr ""
+"هر چیزی که تاریخ دارد: تمدید، مجوز، مهلت مالیات. از همان روزهای یادآوری بالا "
+"استفاده می‌کند."
+
+msgid "Does not repeat"
+msgstr "تکرار نمی‌شود"
+
+msgid "Every month"
+msgstr "هر ماه"
+
+msgid "Every year"
+msgstr "هر سال"
+
+msgid "Title"
+msgstr "عنوان"
+
+msgid "Date"
+msgstr "تاریخ"
+
+msgid "Repeat"
+msgstr "تکرار"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Save to add more empty rows."
+msgstr "برای افزودن ردیف خالی بیشتر ذخیره کنید."
+
+msgid "Who receives what"
+msgstr "چه کسی چه چیزی دریافت می‌کند"
+
+msgid "No one has paired the app yet."
+msgstr "هنوز کسی برنامه را جفت نکرده است."
+
+msgid "Leave a row empty to notify everyone who is allowed to see it."
+msgstr ""
+"ردیفی را خالی بگذارید تا به همه کسانی که اجازه دیدن دارند خبر داده شود."
+
+msgid "Form entries"
+msgstr "ورودی‌های فرم"
+
+msgid "%1$d failed sign-in attempts in %2$d minutes"
+msgstr "%1$d تلاش ناموفق برای ورود در %2$d دقیقه"
+
+msgid "Last network: %s"
+msgstr "آخرین شبکه: %s"
+
+msgid "%1$s signed in from a new network (%2$s)"
+msgstr "%1$s از یک شبکه جدید وارد شد (%2$s)"
+
+msgid "New country: %s"
+msgstr "کشور جدید: %s"
+
+msgid "Administrator sign-in from a new network"
+msgstr "ورود مدیر از یک شبکه جدید"
+
+msgid "Plugin activated"
+msgstr "افزونه فعال شد"
+
+msgid "Plugin deleted"
+msgstr "افزونه حذف شد"
+
+msgid "Plugin installed"
+msgstr "افزونه نصب شد"
+
+msgid "Theme installed"
+msgstr "پوسته نصب شد"
+
+msgid "Theme activated"
+msgstr "پوسته فعال شد"
+
+msgid "Theme deleted"
+msgstr "پوسته حذف شد"
+
+msgid "The site address was changed"
+msgstr "نشانی سایت تغییر کرد"
+
+msgid "Now: %s"
+msgstr "اکنون: %s"
+
+msgid "Files changed"
+msgstr "فایل‌ها تغییر کردند"
+
+msgid "Changed: %s"
+msgstr "تغییر کرد: %s"
+
+msgid "You have unsaved changes. Leave this page?"
+msgstr "تغییرات ذخیره‌نشده دارید. از این صفحه خارج می‌شوید؟"
+
+msgid "Copied"
+msgstr "کپی شد"
+
+msgid "Unsaved changes"
+msgstr "تغییرات ذخیره‌نشده"
+
+msgid "Your site is connected"
+msgstr "سایت شما متصل است"
+
+msgid "The app can reach this site and receive alerts."
+msgstr "برنامه به این سایت دسترسی دارد و هشدارها را دریافت می‌کند."
+
+msgid "Create a pairing code and scan it with the ZeonYar app."
+msgstr "یک کد جفت‌سازی بسازید و با برنامه ZeonYar اسکن کنید."
+
+msgid "Devices"
+msgstr "دستگاه‌ها"
+
+msgid "Plugin version"
+msgstr "نسخه افزونه"
+
+msgid "Last sync"
+msgstr "آخرین همگام‌سازی"
+
+msgid "Never"
+msgstr "هرگز"
+
+msgid "Security events (24 hours)"
+msgstr "رویدادهای امنیتی (۲۴ ساعت)"
+
+msgid "%d in the last 7 days"
+msgstr "%d مورد در ۷ روز گذشته"
+
+msgid "Failed sign-ins now"
+msgstr "ورودهای ناموفق اکنون"
+
+msgid "within %d minutes"
+msgstr "در %d دقیقه"
+
+msgid "Notifications (7 days)"
+msgstr "اعلان‌ها (۷ روز)"
+
+msgid "sent to the app"
+msgstr "ارسال‌شده به برنامه"
+
+msgid "paired phones"
+msgstr "گوشی‌های جفت‌شده"
+
+msgid "Domain"
+msgstr "دامنه"
+
+msgid "Hosting"
+msgstr "هاست"
+
+msgid "SSL certificate"
+msgstr "گواهی SSL"
+
+msgid "Upcoming expiries"
+msgstr "انقضاهای پیش رو"
+
+msgid "Domain, hosting and SSL"
+msgstr "دامنه، هاست و SSL"
+
+msgid "Not set"
+msgstr "تنظیم نشده"
+
+msgid "Quick actions"
+msgstr "دسترسی سریع"
+
+msgid "Jump to a setting"
+msgstr "رفتن به یک تنظیم"
+
+msgid "Scan the code or type it in the app"
+msgstr "کد را اسکن کنید یا در برنامه وارد کنید"
+
+msgid "Copy code"
+msgstr "کپی کد"
+
+msgid "Remove this device from the app?"
+msgstr "این دستگاه از برنامه حذف شود؟"
+
+msgid "No activity yet."
+msgstr "هنوز فعالیتی ثبت نشده است."
+
+msgid "Switch whole areas on or off for the app."
+msgstr "بخش‌های کامل را برای برنامه روشن یا خاموش کنید."
+
+msgid "Show in app: %s"
+msgstr "نمایش در برنامه: %s"
+
+msgid "Access: %s"
+msgstr "دسترسی: %s"
+
+msgid "All"
+msgstr "همه"
+
+msgid "Critical"
+msgstr "بحرانی"
+
+msgid "Warning"
+msgstr "هشدار"
+
+msgid "Info"
+msgstr "اطلاعات"
+
+msgid "Security events"
+msgstr "رویدادهای امنیتی"
+
+msgid "The latest 50 security events from the last 14 days."
+msgstr "۵۰ رویداد امنیتی اخیر از ۱۴ روز گذشته."
+
+msgid "No security events. All quiet."
+msgstr "رویداد امنیتی‌ای نیست. همه چیز آرام است."
+
+msgid "Filter by severity"
+msgstr "فیلتر بر اساس شدت"
+
+msgid "No events match this filter."
+msgstr "رویدادی با این فیلتر پیدا نشد."
+
+msgid "Alert rules"
+msgstr "قوانین هشدار"
+
+msgid "Choose which events raise a security alert."
+msgstr "انتخاب کنید کدام رویدادها هشدار امنیتی بدهند."
+
+msgid "Overview"
+msgstr "نمای کلی"
+
+msgid "Connection status, activity and upcoming expiries."
+msgstr "وضعیت اتصال، فعالیت‌ها و انقضاهای پیش رو."
+
+msgid "Choose what the app can use."
+msgstr "انتخاب کنید برنامه از چه چیزهایی استفاده کند."
+
+msgid "Choose which menus show in the app."
+msgstr "انتخاب کنید کدام منوها در برنامه نشان داده شوند."
+
+msgid "Home screen, order and branding."
+msgstr "صفحه اصلی، ترتیب و برندسازی."
+
+msgid "Events, alert rules and who can sign in."
+msgstr "رویدادها، قوانین هشدار و افرادی که می‌توانند وارد شوند."
+
+msgid "Daily summary, security alerts and chat copy."
+msgstr "خلاصه روزانه، هشدارهای امنیتی و نسخه چت."
+
+msgid "Expiry, orders, forms, comments and reminders."
+msgstr "انقضا، سفارش‌ها، فرم‌ها، دیدگاه‌ها و یادآورها."
+
+msgid "Someone with full control was added. Check it was you."
+msgstr "فردی با کنترل کامل اضافه شد. مطمئن شوید خودتان بوده‌اید."
+
+msgid "An existing account gained full control."
+msgstr "یک حساب موجود کنترل کامل گرفت."
+
+msgid "Catches a stolen password used from somewhere unusual."
+msgstr "استفاده از رمز دزدیده‌شده از جایی غیرعادی را شناسایی می‌کند."
+
+msgid "Unexpected code is the usual sign of a hack."
+msgstr "کد غیرمنتظره نشانه رایج هک است."
+
+msgid "A daily check compares files with their original versions."
+msgstr "بررسی روزانه، فایل‌ها را با نسخه اصلی مقایسه می‌کند."
+
+msgid "A changed address can send visitors somewhere else."
+msgstr "تغییر نشانی می‌تواند بازدیدکنندگان را به جای دیگری ببرد."
+
+msgid "Looks like someone guessing passwords. Set the limits below."
+msgstr "شبیه حدس زدن رمز است. حدها را در پایین تنظیم کنید."
+
+msgid "Forms"
+msgstr "فرم‌ها"
+
+msgid "Expired"
+msgstr "منقضی شده"
+
+msgid "Expires today"
+msgstr "امروز منقضی می‌شود"
+
+msgid "%d day left"
+msgid_plural "%d days left"
+msgstr[0] "%d روز مانده"
+msgstr[1] "%d روز مانده"
+
+msgid "Admin page blocked"
+msgstr "صفحه مدیریت مسدود شد"
+
+msgid "Admin page link failed"
+msgstr "ساخت پیوند صفحه مدیریت ناموفق بود"
+
+msgid "Admin page open denied"
+msgstr "باز کردن صفحه مدیریت رد شد"
+
+msgid "Admin page opened in the app"
+msgstr "صفحه مدیریت در برنامه باز شد"
+
+msgid "Admin page session started"
+msgstr "نشست صفحه مدیریت آغاز شد"
+
+msgid "An update needs a title."
+msgstr "کارت به‌روزرسانی به عنوان نیاز دارد."
+
+msgid "Attach a file"
+msgstr "پیوست فایل"
+
+msgid "Back to conversations"
+msgstr "بازگشت به گفتگوها"
+
+msgid "Cancel"
+msgstr "انصراف"
+
+msgid "Chat"
+msgstr "گفتگو"
+
+msgid "Chat message"
+msgstr "پیام گفتگو"
+
+msgid "Choose a device to start chatting."
+msgstr "برای شروع گفتگو یک دستگاه را انتخاب کنید."
+
+msgid "Comment approved"
+msgstr "دیدگاه تأیید شد"
+
+msgid "Comment deleted"
+msgstr "دیدگاه حذف شد"
+
+msgid "Comment marked as spam"
+msgstr "دیدگاه به‌عنوان هرزنامه علامت خورد"
+
+msgid "Comment moved to trash"
+msgstr "دیدگاه به زباله‌دان رفت"
+
+msgid "Comment reply sent"
+msgstr "پاسخ دیدگاه ارسال شد"
+
+msgid "Comment restored"
+msgstr "دیدگاه بازیابی شد"
+
+msgid "Comment set to pending"
+msgstr "دیدگاه در انتظار بررسی قرار گرفت"
+
+msgid "Conversation"
+msgstr "گفتگو"
+
+msgid "Could not load the conversation. Retrying..."
+msgstr "بارگذاری گفتگو ممکن نشد. دوباره تلاش می‌شود..."
+
+msgid "Coupon created"
+msgstr "کوپن ساخته شد"
+
+msgid "Daily summary"
+msgstr "خلاصه روزانه"
+
+msgid "Delete this message?"
+msgstr "این پیام حذف شود؟"
+
+msgid "Device paired"
+msgstr "دستگاه جفت شد"
+
+msgid "Device removed"
+msgstr "دستگاه حذف شد"
+
+msgid "Enter sends, Shift+Enter adds a new line."
+msgstr "Enter ارسال می‌کند و Shift+Enter خط جدید می‌سازد."
+
+msgid "Expiry reminder"
+msgstr "یادآوری انقضا"
+
+msgid "Failed sign-in attempts"
+msgstr "تلاش‌های ناموفق ورود"
+
+msgid "File not found."
+msgstr "فایل پیدا نشد."
+
+msgid "Form message"
+msgstr "پیام فرم"
+
+msgid "Give the update card a title."
+msgstr "برای کارت به‌روزرسانی یک عنوان بنویسید."
+
+msgid "Load earlier messages"
+msgstr "بارگذاری پیام‌های قبلی"
+
+msgid "Media uploaded"
+msgstr "رسانه بارگذاری شد"
+
+msgid "Message"
+msgstr "پیام"
+
+msgid "New chat message from the dashboard"
+msgstr "پیام گفتگوی جدید از داشبورد"
+
+msgid "New order"
+msgstr "سفارش جدید"
+
+msgid "No file was sent."
+msgstr "هیچ فایلی ارسال نشد."
+
+msgid "No messages yet"
+msgstr "هنوز پیامی نیست"
+
+msgid "No messages yet. Say hello to start the conversation."
+msgstr "هنوز پیامی نیست. سلام کنید تا گفتگو شروع شود."
+
+msgid ""
+"No paired devices yet. Pair the app from the Overview tab, then you can chat "
+"with its owner here."
+msgstr ""
+"هنوز دستگاهی جفت نشده است. برنامه را از زبانه نمای کلی جفت کنید تا بتوانید "
+"اینجا با صاحب آن گفتگو کنید."
+
+msgid "Open file"
+msgstr "باز کردن فایل"
+
+msgid "Order status changed"
+msgstr "وضعیت سفارش تغییر کرد"
+
+msgid "Pairing code created"
+msgstr "کد جفت‌سازی ساخته شد"
+
+msgid "Pairing failed"
+msgstr "جفت‌سازی ناموفق بود"
+
+msgid "Photo"
+msgstr "عکس"
+
+msgid "Post created"
+msgstr "نوشته ساخته شد"
+
+msgid "Post deleted"
+msgstr "نوشته حذف شد"
+
+msgid "Post moved to trash"
+msgstr "نوشته به زباله‌دان رفت"
+
+msgid "Post updated"
+msgstr "نوشته به‌روز شد"
+
+msgid "Product created"
+msgstr "محصول ساخته شد"
+
+msgid "Product deleted"
+msgstr "محصول حذف شد"
+
+msgid "Product moved to trash"
+msgstr "محصول به زباله‌دان رفت"
+
+msgid "Product updated"
+msgstr "محصول به‌روز شد"
+
+msgid "Product variation updated"
+msgstr "تنوع محصول به‌روز شد"
+
+msgid "Reminder"
+msgstr "یادآوری"
+
+msgid "Remove the attached file"
+msgstr "حذف فایل پیوست"
+
+msgid "Send"
+msgstr "ارسال"
+
+msgid "Send as a highlighted update card"
+msgstr "ارسال به‌صورت کارت به‌روزرسانی برجسته"
+
+msgid "Sending..."
+msgstr "در حال ارسال..."
+
+msgid ""
+"Sends a notification to the app when you write to a device from the Chat tab."
+msgstr ""
+"وقتی از زبانه گفتگو برای یک دستگاه پیام می‌نویسید، یک اعلان به برنامه ارسال "
+"می‌شود."
+
+msgid "Sent"
+msgstr "ارسال‌شده"
+
+msgid "Talk to the people who use the app: messages, files and update cards."
+msgstr ""
+"با کسانی که از برنامه استفاده می‌کنند گفتگو کنید: پیام، فایل و کارت "
+"به‌روزرسانی."
+
+msgid "That file is too large."
+msgstr "حجم این فایل بیش از حد مجاز است."
+
+msgid "The app can only send text messages."
+msgstr "برنامه فقط می‌تواند پیام متنی بفرستد."
+
+msgid "The file could not be stored."
+msgstr "ذخیره فایل ممکن نشد."
+
+msgid "The file is empty."
+msgstr "فایل خالی است."
+
+msgid "The message could not be deleted."
+msgstr "حذف پیام ممکن نشد."
+
+msgid "The message could not be saved."
+msgstr "ذخیره پیام ممکن نشد."
+
+msgid "The message could not be sent. Try again."
+msgstr "ارسال پیام ممکن نشد. دوباره تلاش کنید."
+
+msgid "The message is empty."
+msgstr "پیام خالی است."
+
+msgid "The upload folder is not writable."
+msgstr "پوشه بارگذاری قابل نوشتن نیست."
+
+msgid "Theme switched"
+msgstr "پوسته عوض شد"
+
+msgid "This file type is not allowed."
+msgstr "این نوع فایل مجاز نیست."
+
+msgid "This message was deleted."
+msgstr "این پیام حذف شد."
+
+msgid "Today"
+msgstr "امروز"
+
+msgid "Too many messages. Try again in a minute."
+msgstr "پیام‌ها بیش از حد است. یک دقیقه دیگر دوباره تلاش کنید."
+
+msgid "Update"
+msgstr "به‌روزرسانی"
+
+msgid "Update card"
+msgstr "کارت به‌روزرسانی"
+
+msgid "Update title"
+msgstr "عنوان به‌روزرسانی"
+
+msgid "Write a message..."
+msgstr "یک پیام بنویسید..."
+
+msgid "Yes, delete"
+msgstr "بله، حذف شود"
+
+msgid "Yesterday"
+msgstr "دیروز"
+
+msgid "You"
+msgstr "شما"
+
+msgid "You can only delete messages sent from the dashboard."
+msgstr "فقط می‌توانید پیام‌های ارسال‌شده از داشبورد را حذف کنید."
+
+msgid "You can only delete your own messages."
+msgstr "فقط می‌توانید پیام‌های خودتان را حذف کنید."
+
+msgid "unread"
+msgstr "خوانده‌نشده"
+
+msgid "Attachment"
+msgstr "پیوست"
+
+msgid "Bad or expired code"
+msgstr "کد نامعتبر یا منقضی"
+
+msgid "Chat messages"
+msgstr "پیام‌های گفتگو"
+
+msgid "Code already used"
+msgstr "کد قبلاً استفاده شده"
+
+msgid "Comment"
+msgstr "دیدگاه"
+
+msgid "Coupon"
+msgstr "کد تخفیف"
+
+msgid "Order"
+msgstr "سفارش"
+
+msgid "Post"
+msgstr "نوشته"
+
+msgid "Product"
+msgstr "محصول"
+
+msgid "Variation"
+msgstr "تنوع"
+
+msgid "less than a minute"
+msgstr "کمتر از یک دقیقه"
+
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] "%s دقیقه"
+msgstr[1] "%s دقیقه"
+
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s ساعت"
+msgstr[1] "%s ساعت"
+
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s روز"
+msgstr[1] "%s روز"
+
+# Project feature
+msgid "Enter a title."
+msgstr "یک عنوان بنویسید."
+
+msgid "Not found."
+msgstr "پیدا نشد."
+
+msgid "A paid or cancelled invoice cannot be edited."
+msgstr "فاکتور پرداخت‌شده یا لغوشده قابل ویرایش نیست."
+
+msgid "This invoice number is already used."
+msgstr "این شماره فاکتور قبلاً استفاده شده است."
+
+msgid "This change is not allowed."
+msgstr "این تغییر مجاز نیست."
+
+msgid "Add at least one line before sending."
+msgstr "پیش از ارسال دست‌کم یک ردیف اضافه کنید."
+
+msgid "Only drafts and cancelled invoices can be deleted."
+msgstr "فقط پیش‌نویس و فاکتور لغوشده قابل حذف است."
+
+msgid "Unknown action."
+msgstr "عملیات نامشخص."
+
+msgid "Your session expired. Reload the page."
+msgstr "نشست شما منقضی شد. صفحه را دوباره باز کنید."
+
+msgid "Subtotal"
+msgstr "جمع جزء"
+
+msgid "Discount"
+msgstr "تخفیف"
+
+msgid "Tax"
+msgstr "مالیات"
+
+msgid "Total"
+msgstr "جمع کل"
+
+msgid "Issued"
+msgstr "صدور"
+
+msgid "Due"
+msgstr "سررسید"
+
+msgid "Invoice"
+msgstr "فاکتور"
+
+msgid "Description"
+msgstr "شرح"
+
+msgid "Qty"
+msgstr "تعداد"
+
+msgid "Unit price"
+msgstr "قیمت واحد"
+
+msgid "Amount"
+msgstr "مبلغ"
+
+msgid "Print"
+msgstr "چاپ"
+
+msgid "Checklists"
+msgstr "چک‌لیست‌ها"
+
+msgid "Invoices"
+msgstr "فاکتورها"
+
+msgid "New checklist"
+msgstr "چک‌لیست جدید"
+
+msgid "Checklist title"
+msgstr "عنوان چک‌لیست"
+
+msgid "Create"
+msgstr "ایجاد"
+
+msgid "Add an item"
+msgstr "افزودن مورد"
+
+msgid "Add"
+msgstr "افزودن"
+
+msgid "Edit"
+msgstr "ویرایش"
+
+msgid "Delete for good?"
+msgstr "برای همیشه حذف شود؟"
+
+msgid "Move up"
+msgstr "انتقال به بالا"
+
+msgid "Move down"
+msgstr "انتقال به پایین"
+
+msgid "Note"
+msgstr "یادداشت"
+
+msgid "Item"
+msgstr "مورد"
+
+msgid "No checklists yet. Create the first one above."
+msgstr "هنوز چک‌لیستی نیست. اولین را در بالا بسازید."
+
+msgid "No items yet."
+msgstr "هنوز موردی نیست."
+
+msgid "No invoices yet."
+msgstr "هنوز فاکتوری نیست."
+
+msgid "New invoice"
+msgstr "فاکتور جدید"
+
+msgid "Number"
+msgstr "شماره"
+
+msgid "Currency"
+msgstr "واحد پول"
+
+msgid "Issue date"
+msgstr "تاریخ صدور"
+
+msgid "Due date"
+msgstr "تاریخ سررسید"
+
+msgid "Lines"
+msgstr "ردیف‌ها"
+
+msgid "Add a line"
+msgstr "افزودن ردیف"
+
+msgid "Remove line"
+msgstr "حذف ردیف"
+
+msgid "Tax %"
+msgstr "مالیات ٪"
+
+msgid "Save draft"
+msgstr "ذخیره پیش‌نویس"
+
+msgid "Save changes"
+msgstr "ذخیره تغییرات"
+
+msgid "Send to client"
+msgstr "ارسال برای مشتری"
+
+msgid "Mark paid"
+msgstr "ثبت پرداخت"
+
+msgid "Cancel invoice"
+msgstr "لغو فاکتور"
+
+msgid "Back to draft"
+msgstr "بازگشت به پیش‌نویس"
+
+msgid "Print view"
+msgstr "نمای چاپ"
+
+msgid "Back to list"
+msgstr "بازگشت به فهرست"
+
+msgid "Something went wrong. Try again."
+msgstr "مشکلی پیش آمد. دوباره امتحان کنید."
+
+msgid "Draft"
+msgstr "پیش‌نویس"
+
+msgid "Paid"
+msgstr "پرداخت‌شده"
+
+msgid "Cancelled"
+msgstr "لغوشده"
+
+msgid "done"
+msgstr "انجام‌شده"
+
+msgid "of"
+msgstr "از"
+
+msgid ""
+"Drafts are hidden from the app. Sending shows the invoice to the client."
+msgstr ""
+"پیش‌نویس‌ها در اپ دیده نمی‌شوند. با ارسال، فاکتور برای مشتری نمایش داده می‌شود."
+
+msgid "This page needs JavaScript."
+msgstr "این صفحه به جاوااسکریپت نیاز دارد."
+
+msgid "Project"
+msgstr "پروژه"
+
+msgid "Checklists, done work and invoices for your client."
+msgstr "چک‌لیست، کارهای انجام‌شده و فاکتورهای مشتری شما."
+
+msgid "Project updates"
+msgstr "به‌روزرسانی‌های پروژه"
+
+msgid "The request must be a JSON object."
+msgstr "درخواست باید یک شیء JSON باشد."
+
+msgid "Write a title."
+msgstr "یک عنوان بنویسید."
+
+msgid "Pick a valid date and time."
+msgstr "تاریخ و ساعت معتبر انتخاب کنید."
+
+msgid "Choose none, daily, weekly or monthly."
+msgstr "یکی از «بدون تکرار»، روزانه، هفتگی یا ماهانه را انتخاب کنید."
+
+msgid "This device is not paired."
+msgstr "این دستگاه جفت نشده است."
+
+msgid "Some fields are not valid."
+msgstr "برخی فیلدها معتبر نیستند."
+
+msgid "Sent."
+msgstr "ارسال شد."
+
+msgid "Could not send. Check that the device is still paired."
+msgstr "ارسال نشد. بررسی کنید دستگاه هنوز جفت است."
+
+msgid "Write a title and pick a valid date and time."
+msgstr "عنوان بنویسید و تاریخ و ساعت معتبر انتخاب کنید."
+
+msgid "Scheduled notifications"
+msgstr "اعلان‌های زمان‌بندی‌شده"
+
+msgid "Write a message and the app shows it at the time you pick."
+msgstr "پیام را بنویسید؛ اپ آن را در زمانی که انتخاب می‌کنید نشان می‌دهد."
+
+msgid "Scheduled"
+msgstr "زمان‌بندی‌شده"
+
+msgid "Failed"
+msgstr "ناموفق"
+
+msgid "Every day"
+msgstr "هر روز"
+
+msgid "Every week"
+msgstr "هر هفته"
+
+msgid "When"
+msgstr "زمان"
+
+msgid "Status"
+msgstr "وضعیت"
+
+msgid "All paired devices"
+msgstr "همه دستگاه‌های جفت‌شده"
+
+msgid "Send now"
+msgstr "همین حالا بفرست"
+
+msgid "Nothing scheduled yet."
+msgstr "هنوز چیزی زمان‌بندی نشده است."
+
+msgid "New scheduled notification"
+msgstr "اعلان زمان‌بندی‌شده جدید"
+
+msgid ""
+"Times use the site timezone (%s). WordPress sends the message when someone "
+"visits the site or when a real cron job calls wp-cron.php, so for exact "
+"timing set up a server cron job."
+msgstr ""
+"زمان‌ها بر پایه منطقه زمانی سایت (%s) هستند. وردپرس پیام را وقتی کسی به سایت "
+"سر می‌زند یا کرون واقعی wp-cron.php را صدا می‌زند ارسال می‌کند؛ برای زمان دقیق "
+"یک کرون سروری بسازید."
+
+msgid "Date and time"
+msgstr "تاریخ و ساعت"
+
+msgid "Send to"
+msgstr "ارسال به"
+
+msgid "Schedule"
+msgstr "زمان‌بندی"
+
+msgid "Edit dates"
+msgstr "ویرایش تاریخ‌ها"
+
+msgid "Domain registrar"
+msgstr "ثبت‌کننده دامنه"
+
+msgid "Hosting provider"
+msgstr "ارائه‌دهنده هاستینگ"
+
+msgid "SSL expires on (manual override)"
+msgstr "انقضای SSL (تنظیم دستی)"
+
+msgid "Used when automatic reading is off or fails."
+msgstr "وقتی خواندن خودکار خاموش است یا شکست می‌خورد استفاده می‌شود."
+
+msgid "App notifications"
+msgstr "اعلان‌های اپ"
+
+msgid "Notify the app when a checklist is created"
+msgstr "وقتی چک‌لیست ساخته شد به اپ اعلان بده"
+
+msgid "Notify the app when a checklist item is ticked"
+msgstr "وقتی یک مورد چک‌لیست تیک خورد به اپ اعلان بده"
+
+msgid "Write the update text first."
+msgstr "ابتدا متن به‌روزرسانی را بنویسید."
+
+msgid "Expiry dates saved."
+msgstr "تاریخ‌های انقضا ذخیره شد."
+
+msgid "Web app (iPhone):"
+msgstr "وب‌اپ (آیفون):"
+
+msgid "iPhone / iPad"
+msgstr "آیفون / آیپد"
+
+msgid "Scan with the Camera app, then add it to the Home Screen"
+msgstr "با برنامه دوربین اسکن کنید، سپس به صفحه اصلی اضافه کنید"
+
+msgid "Scan with the iPhone Camera"
+msgstr "با دوربین آیفون اسکن کنید"
+
+msgid "It opens the web app in Safari."
+msgstr "وب‌اپ در سافاری باز می‌شود."
+
+msgid "Add to Home Screen"
+msgstr "افزودن به صفحه اصلی"
+
+msgid "Tap Share, then Add to Home Screen."
+msgstr "روی Share بزنید، سپس Add to Home Screen."
+
+msgid "Open ZeonYar from the Home Screen"
+msgstr "ZeonYar را از صفحه اصلی باز کنید"
+
+msgid ""
+"Scan the other QR above or type the code. The code expires in 10 minutes."
+msgstr "QR دیگر بالا را اسکن کنید یا کد را وارد کنید. کد ۱۰ دقیقه اعتبار دارد."
+
+msgid "%d new message from the app"
+msgstr "%d پیام تازه از اپ"
+
+msgid "%d new messages from the app"
+msgstr "%d پیام تازه از اپ"
+
+msgid "Open Chat"
+msgstr "باز کردن چت"
+
+msgid "New message from the app"
+msgstr "پیام تازه از اپ"
+
+msgid "+%d more"
+msgstr "+%d مورد دیگر"
+
+msgid "Chat found"
+msgstr "چت پیدا شد"
+
+msgid "Checklist"
+msgstr "چک‌لیست"
+
+msgid "Connected as @%s"
+msgstr "متصل به @%s"
+
+msgid "Could not reach the service."
+msgstr "ارتباط با سرویس برقرار نشد."
+
+msgid "Detect chat id"
+msgstr "پیدا کردن شناسه چت"
+
+msgid "Hide token"
+msgstr "پنهان کردن توکن"
+
+msgid "How to connect (2 minutes)"
+msgstr "راهنمای اتصال (۲ دقیقه)"
+
+msgid ""
+"In Telegram (or Bale) open @BotFather (or @botfather) and create a bot. Copy "
+"the token it gives you."
+msgstr ""
+"در تلگرام (یا بله) @BotFather را باز کنید و یک ربات بسازید. توکنی که می‌دهد "
+"را کپی کنید."
+
+msgid "More events"
+msgstr "رویدادهای بیشتر"
+
+msgid "No bot token is saved."
+msgstr "توکن رباتی ذخیره نشده است."
+
+msgid ""
+"No messages yet. Open the bot (@%s), send it /start, then press Detect again."
+msgstr ""
+"هنوز پیامی نیست. ربات (@%s) را باز کنید، /start بفرستید و دوباره «پیدا کردن» "
+"را بزنید."
+
+msgid "Not connected: %s"
+msgstr "متصل نیست: %s"
+
+msgid "Open ZeonYar"
+msgstr "باز کردن زئون‌یار"
+
+msgid "Open comment"
+msgstr "باز کردن دیدگاه"
+
+msgid "Open order"
+msgstr "باز کردن سفارش"
+
+msgid "Open product"
+msgstr "باز کردن محصول"
+
+msgid ""
+"Open your bot and send it /start (or add it to a group and write there)."
+msgstr ""
+"ربات خود را باز کنید و /start بفرستید (یا آن را به یک گروه اضافه کنید و آنجا "
+"بنویسید)."
+
+msgid "Paste the bot token first."
+msgstr "ابتدا توکن ربات را بچسبانید."
+
+msgid ""
+"Paste the token below and save. You will see \"Connected as\" with your bot "
+"name."
+msgstr ""
+"توکن را پایین بچسبانید و ذخیره کنید. عبارت «متصل به» با نام ربات را خواهید "
+"دید."
+
+msgid "Press \"Detect chat id\". Then save and press \"Send a test message\"."
+msgstr ""
+"«پیدا کردن شناسه چت» را بزنید. سپس ذخیره کنید و «ارسال پیام آزمایشی» را "
+"بزنید."
+
+msgid "Save the token and chat id, then you can send a test message."
+msgstr "توکن و شناسه چت را ذخیره کنید، سپس می‌توانید پیام آزمایشی بفرستید."
+
+msgid "Show token"
+msgstr "نمایش توکن"
+
+msgid "Switch the service on and save the token and chat id first."
+msgstr "ابتدا سرویس را روشن کنید و توکن و شناسه چت را ذخیره کنید."
+
+msgid "The test message could not be sent: %s"
+msgstr "پیام آزمایشی ارسال نشد: %s"
+
+msgid "Update cards"
+msgstr "کارت‌های به‌روزرسانی"
+
+msgid "What to send"
+msgstr "چه چیزی ارسال شود"
+
+msgid "Working…"
+msgstr "در حال انجام…"
+
+msgid "Your alerts will arrive here."
+msgstr "هشدارهای شما اینجا می‌رسند."
+
+msgid "Support contract"
+msgstr "قرارداد پشتیبانی"
+
+msgid "Support contract ends on"
+msgstr "پایان قرارداد پشتیبانی"
+
+msgid "Use a full web address starting with https://"
+msgstr "آدرس کامل وب را با https:// وارد کنید"
+
+msgid "Add expiry date"
+msgstr "افزودن تاریخ انقضا"
+
+msgid "Expiry date"
+msgstr "تاریخ انقضا"
+
+msgid "Quick dates"
+msgstr "تاریخ‌های سریع"
+
+msgid "+1 month"
+msgstr "یک ماه بعد"
+
+msgid "+6 months"
+msgstr "شش ماه بعد"
+
+msgid "+1 year"
+msgstr "یک سال بعد"
+
+msgid "Renewed today"
+msgstr "امروز تمدید شد"
+
+msgid "Provider (optional)"
+msgstr "ارائه‌دهنده (اختیاری)"
+
+msgid "Renewal link (optional)"
+msgstr "پیوند تمدید (اختیاری)"
+
+msgid "Clear date"
+msgstr "پاک کردن تاریخ"
+
+msgid "Soon"
+msgstr "نزدیک"
+
+msgid "Overdue"
+msgstr "گذشته"
+
+msgid "Renew"
+msgstr "تمدید"
+
+msgid "Could not save. Try again."
+msgstr "ذخیره نشد. دوباره تلاش کنید."
+
+msgid "Pick a valid date."
+msgstr "یک تاریخ معتبر انتخاب کنید."
+
+msgid "Domain, hosting, SSL and support"
+msgstr "دامنه، هاست، SSL و پشتیبانی"
+
+msgid "Close"
+msgstr "بستن"
+
+msgid "OK"
+msgstr "خوب"
+
+msgid "Unknown item."
+msgstr "مورد ناشناخته."
+
+msgid "days left"
+msgstr "روز مانده"
+
+msgid "days overdue"
+msgstr "روز گذشته"
+
+msgid "%1$s. Provider: %2$s"
+msgstr "%1$s. ارائه‌دهنده: %2$s"
+
+msgid "%1$s. Renew: %2$s"
+msgstr "%1$s. تمدید: %2$s"
+
+#, php-format
+msgid "Update: %s"
+msgstr "به‌روزرسانی: %s"
+
+#, php-format
+msgid "%s has expired"
+msgstr "%s منقضی شد"
+
+#, php-format
+msgid "%s expires today"
+msgstr "%s امروز منقضی می‌شود"
+
+#, php-format
+msgid "%s expires tomorrow"
+msgstr "%s فردا منقضی می‌شود"
+
+#, php-format
+msgid "%1$s expires in %2$d days"
+msgstr "%1$s تا %2$d روز دیگر منقضی می‌شود"
+
+#, php-format
+msgid "Expiry date: %s"
+msgstr "تاریخ انقضا: %s"
+
+#, php-format
+msgid "Reminder: %s is today"
+msgstr "یادآوری: %s امروز است"
+
+#, php-format
+msgid "Reminder: %s is tomorrow"
+msgstr "یادآوری: %s فردا است"
+
+#, php-format
+msgid "Reminder: %1$s in %2$d days"
+msgstr "یادآوری: %1$s تا %2$d روز دیگر"
+
+#, php-format
+msgid "Date: %s"
+msgstr "تاریخ: %s"
+
+msgid "New message"
+msgstr "پیام جدید"
+
+msgid "Security alert"
+msgstr "هشدار امنیتی"
+
+msgid "Project update"
+msgstr "به‌روزرسانی پروژه"

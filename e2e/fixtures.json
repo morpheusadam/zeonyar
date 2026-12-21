@@ -1,0 +1,1489 @@
+{
+ "dashboard.DEMO": {
+  "posts": {
+   "published": 42,
+   "drafts": 3,
+   "scheduled": 2
+  },
+  "pending_comments": 4,
+  "new_form_messages": 2,
+  "woocommerce": {
+   "currency": "IRT",
+   "sales": {
+    "today": 2390000,
+    "yesterday": 1980000,
+    "week": 14800000,
+    "prev_week": 16200000,
+    "month": 61500000,
+    "prev_month": 48000000
+   },
+   "daily": {
+    "2026-12-10": 1200000,
+    "2026-12-11": 2100000,
+    "2026-12-12": 900000,
+    "2026-12-13": 3100000,
+    "2026-12-14": 2500000,
+    "2026-12-15": 1980000,
+    "2026-12-16": 2390000
+   },
+   "order_counts": {
+    "processing": 5,
+    "completed": 18,
+    "on-hold": 1,
+    "cancelled": 2
+   },
+   "low_stock": 3,
+   "out_of_stock": 1,
+   "hourly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    40000,
+    120000,
+    310000,
+    420000,
+    380000,
+    260000,
+    300000,
+    450000,
+    520000,
+    410000,
+    330000,
+    280000,
+    360000,
+    490000,
+    330000,
+    150000,
+    60000,
+    0
+   ],
+   "top_products": [
+    {
+     "id": 11,
+     "name": "Winter jacket",
+     "qty": 14,
+     "revenue": 8400000
+    },
+    {
+     "id": 12,
+     "name": "Wool scarf",
+     "qty": 22,
+     "revenue": 4400000
+    },
+    {
+     "id": 13,
+     "name": "Leather boots",
+     "qty": 5,
+     "revenue": 3900000
+    },
+    {
+     "id": 14,
+     "name": "Gloves",
+     "qty": 17,
+     "revenue": 2550000
+    }
+   ],
+   "week_orders": 31
+  }
+ },
+ "dashboard.DEMO_EVENTS": {
+  "events": [
+   {
+    "id": 1,
+    "type": "order",
+    "title": "Order #1042",
+    "created_at": "2026-12-16 09:12:00"
+   },
+   {
+    "id": 2,
+    "type": "comment",
+    "title": "New comment on Winter offers",
+    "created_at": "2026-12-16 10:40:00"
+   },
+   {
+    "id": 3,
+    "type": "form",
+    "title": "Contact form: Sara",
+    "created_at": "2026-12-16 11:05:00"
+   },
+   {
+    "id": 4,
+    "type": "summary",
+    "title": "Morning summary",
+    "created_at": "2026-12-16 08:00:00"
+   },
+   {
+    "id": 5,
+    "type": "security",
+    "title": "New administrator",
+    "created_at": "2026-12-16 11:30:00"
+   }
+  ],
+  "next": 5
+ },
+ "inbox.DEMO_COMMENTS": {
+  "items": [
+   {
+    "id": 11,
+    "post_title": "Winter boiler tips",
+    "author": "Ann Lee",
+    "email": "ann@example.com",
+    "content": "Great article, thank you! Does this also work for combi boilers?",
+    "date": "2026-12-16 09:12:00",
+    "status": "hold"
+   },
+   {
+    "id": 12,
+    "post_title": "Blocked drain guide",
+    "author": "Sam Brown",
+    "email": "sam@example.com",
+    "content": "Buy cheap watches here http://spam.example",
+    "date": "2026-12-15 17:40:00",
+    "status": "hold"
+   },
+   {
+    "id": 13,
+    "post_title": "Blocked drain guide",
+    "author": "Mia Clark",
+    "email": "mia@example.com",
+    "content": "Called them last week, fixed in an hour.",
+    "date": "2026-12-15 11:05:00",
+    "status": "hold"
+   }
+  ],
+  "total": 3
+ },
+ "inbox.DEMO_MESSAGES": {
+  "items": [
+   {
+    "id": "flamingo:21",
+    "source": "flamingo",
+    "form": "Contact",
+    "subject": "Leaking tap",
+    "name": "Joe Hall",
+    "email": "joe@example.com",
+    "excerpt": "Hi, my kitchen tap has been dripping since Monday. Can someone come this week?",
+    "date": "2026-12-16T08:30:00",
+    "read": false
+   },
+   {
+    "id": "wpforms:7",
+    "source": "wpforms",
+    "form": "Quote",
+    "subject": "",
+    "name": "Eve Adams",
+    "email": "eve@example.com",
+    "excerpt": "Please send a quote for a new bathroom sink and fitting.",
+    "date": "2026-12-15T14:10:00",
+    "read": true
+   }
+  ],
+  "total": 2
+ },
+ "manage.DEMO_EVENTS": {
+  "events": [
+   {
+    "id": 6,
+    "type": "security",
+    "title": "Many failed sign-ins",
+    "created_at": "2026-12-16 09:20:00"
+   },
+   {
+    "id": 5,
+    "type": "summary",
+    "title": "Morning summary: 3 orders",
+    "created_at": "2026-12-16 09:15:00"
+   },
+   {
+    "id": 4,
+    "type": "order",
+    "title": "Order #1042 · £86.00",
+    "created_at": "2026-12-16 09:14:00"
+   },
+   {
+    "id": 3,
+    "type": "comment",
+    "title": "Ann Lee on Winter boiler tips",
+    "created_at": "2026-12-16 08:40:00"
+   },
+   {
+    "id": 2,
+    "type": "form",
+    "title": "Contact: Leaking tap",
+    "created_at": "2026-12-15 17:02:00"
+   },
+   {
+    "id": 1,
+    "type": "low_stock",
+    "title": "Copper pipe 15mm (2 left)",
+    "created_at": "2026-12-15 10:30:00"
+   }
+  ]
+ },
+ "manage.DEMO_MEDIA": {
+  "items": [
+   {
+    "id": 1,
+    "title": "boiler",
+    "thumb": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='3'><rect width='4' height='3' fill='%2394a3b8'/></svg>",
+    "url": "",
+    "width": 1600,
+    "height": 1200,
+    "date": "2026-12-16"
+   },
+   {
+    "id": 2,
+    "title": "sink",
+    "thumb": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='3'><rect width='4' height='3' fill='%2367e8f9'/></svg>",
+    "url": "",
+    "width": 1200,
+    "height": 800,
+    "date": "2026-12-15"
+   },
+   {
+    "id": 3,
+    "title": "van",
+    "thumb": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='3'><rect width='4' height='3' fill='%23fcd34d'/></svg>",
+    "url": "",
+    "width": 1024,
+    "height": 768,
+    "date": "2026-12-12"
+   },
+   {
+    "id": 4,
+    "title": "pipe",
+    "thumb": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='3'><rect width='4' height='3' fill='%23a7f3d0'/></svg>",
+    "url": "",
+    "width": 800,
+    "height": 800,
+    "date": "2026-12-10"
+   },
+   {
+    "id": 5,
+    "title": "tap",
+    "thumb": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='3'><rect width='4' height='3' fill='%23fda4af'/></svg>",
+    "url": "",
+    "width": 900,
+    "height": 600,
+    "date": "2026-12-09"
+   },
+   {
+    "id": 6,
+    "title": "tools",
+    "thumb": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='3'><rect width='4' height='3' fill='%23fdba74'/></svg>",
+    "url": "",
+    "width": 1400,
+    "height": 900,
+    "date": "2026-12-01"
+   }
+  ],
+  "total": 6
+ },
+ "manage.DEMO_SITES": [
+  {
+   "site": "https://shop.example.com",
+   "name": "Example Shop",
+   "active": true,
+   "icon": "globe"
+  },
+  {
+   "site": "https://blog.example.org",
+   "name": "Example Blog",
+   "active": false,
+   "icon": "bag"
+  },
+  {
+   "site": "https://store.example.net",
+   "name": "Example Store",
+   "active": false,
+   "icon": "cloud"
+  }
+ ],
+ "posts.DEMO": {
+  "items": [
+   {
+    "id": 12,
+    "title": "Winter boiler checklist",
+    "status": "publish",
+    "date": "2026-12-10 09:00:00",
+    "excerpt": "Five quick checks before the cold arrives.",
+    "comment_count": 3,
+    "can_edit": true
+   },
+   {
+    "id": 11,
+    "title": "New opening hours",
+    "status": "draft",
+    "date": "2026-12-09 17:30:00",
+    "excerpt": "We now open at 8.",
+    "comment_count": 0,
+    "can_edit": true
+   },
+   {
+    "id": 10,
+    "title": "Christmas offer",
+    "status": "future",
+    "date": "2026-12-20 08:00:00",
+    "excerpt": "Ten percent off every call-out.",
+    "comment_count": 0,
+    "can_edit": true
+   },
+   {
+    "id": 200,
+    "title": "Why does my drain smell?",
+    "status": "publish",
+    "date": "2026-11-28 10:00:00",
+    "excerpt": "Short summary of: Why does my drain smell?",
+    "comment_count": 0,
+    "can_edit": true
+   },
+   {
+    "id": 199,
+    "title": "Blocked sink: five quick fixes",
+    "status": "publish",
+    "date": "2026-11-27 10:00:00",
+    "excerpt": "Short summary of: Blocked sink: five quick fixes",
+    "comment_count": 1,
+    "can_edit": true
+   },
+   {
+    "id": 198,
+    "title": "Boiler service guide",
+    "status": "draft",
+    "date": "2026-11-26 10:00:00",
+    "excerpt": "Short summary of: Boiler service guide",
+    "comment_count": 2,
+    "can_edit": true
+   },
+   {
+    "id": 197,
+    "title": "Leak under the bath",
+    "status": "publish",
+    "date": "2026-11-25 10:00:00",
+    "excerpt": "Short summary of: Leak under the bath",
+    "comment_count": 3,
+    "can_edit": true
+   },
+   {
+    "id": 196,
+    "title": "Frozen pipe checklist",
+    "status": "future",
+    "date": "2026-11-24 10:00:00",
+    "excerpt": "Short summary of: Frozen pipe checklist",
+    "comment_count": 0,
+    "can_edit": true
+   },
+   {
+    "id": 195,
+    "title": "New customer offer",
+    "status": "publish",
+    "date": "2026-11-23 10:00:00",
+    "excerpt": "Short summary of: New customer offer",
+    "comment_count": 1,
+    "can_edit": true
+   },
+   {
+    "id": 194,
+    "title": "Gutter cleaning in autumn",
+    "status": "publish",
+    "date": "2026-11-22 10:00:00",
+    "excerpt": "Short summary of: Gutter cleaning in autumn",
+    "comment_count": 2,
+    "can_edit": true
+   },
+   {
+    "id": 193,
+    "title": "Toilet keeps running",
+    "status": "draft",
+    "date": "2026-11-21 10:00:00",
+    "excerpt": "Short summary of: Toilet keeps running",
+    "comment_count": 3,
+    "can_edit": true
+   },
+   {
+    "id": 192,
+    "title": "Choosing a plumber",
+    "status": "publish",
+    "date": "2026-11-20 10:00:00",
+    "excerpt": "Short summary of: Choosing a plumber",
+    "comment_count": 0,
+    "can_edit": true
+   },
+   {
+    "id": 191,
+    "title": "Pipe insulation tips",
+    "status": "future",
+    "date": "2026-11-19 10:00:00",
+    "excerpt": "Short summary of: Pipe insulation tips",
+    "comment_count": 1,
+    "can_edit": true
+   },
+   {
+    "id": 190,
+    "title": "Radiator bleeding steps",
+    "status": "publish",
+    "date": "2026-11-18 10:00:00",
+    "excerpt": "Short summary of: Radiator bleeding steps",
+    "comment_count": 2,
+    "can_edit": true
+   },
+   {
+    "id": 189,
+    "title": "Hot water cylinder basics",
+    "status": "publish",
+    "date": "2026-11-17 10:00:00",
+    "excerpt": "Short summary of: Hot water cylinder basics",
+    "comment_count": 3,
+    "can_edit": true
+   },
+   {
+    "id": 188,
+    "title": "Tap washer replacement",
+    "status": "draft",
+    "date": "2026-11-16 10:00:00",
+    "excerpt": "Short summary of: Tap washer replacement",
+    "comment_count": 0,
+    "can_edit": true
+   },
+   {
+    "id": 187,
+    "title": "Shower pressure low",
+    "status": "publish",
+    "date": "2026-11-15 10:00:00",
+    "excerpt": "Short summary of: Shower pressure low",
+    "comment_count": 1,
+    "can_edit": true
+   },
+   {
+    "id": 186,
+    "title": "Drain rods explained",
+    "status": "future",
+    "date": "2026-11-14 10:00:00",
+    "excerpt": "Short summary of: Drain rods explained",
+    "comment_count": 2,
+    "can_edit": true
+   },
+   {
+    "id": 185,
+    "title": "Water meter reading",
+    "status": "publish",
+    "date": "2026-11-13 10:00:00",
+    "excerpt": "Short summary of: Water meter reading",
+    "comment_count": 3,
+    "can_edit": true
+   },
+   {
+    "id": 184,
+    "title": "Winter heating costs",
+    "status": "publish",
+    "date": "2026-11-12 10:00:00",
+    "excerpt": "Short summary of: Winter heating costs",
+    "comment_count": 0,
+    "can_edit": true
+   },
+   {
+    "id": 183,
+    "title": "Emergency call-out hours",
+    "status": "draft",
+    "date": "2026-11-11 10:00:00",
+    "excerpt": "Short summary of: Emergency call-out hours",
+    "comment_count": 1,
+    "can_edit": true
+   },
+   {
+    "id": 182,
+    "title": "Kitchen waste disposal",
+    "status": "publish",
+    "date": "2026-11-10 10:00:00",
+    "excerpt": "Short summary of: Kitchen waste disposal",
+    "comment_count": 2,
+    "can_edit": true
+   },
+   {
+    "id": 181,
+    "title": "Septic tank care",
+    "status": "future",
+    "date": "2026-11-09 10:00:00",
+    "excerpt": "Short summary of: Septic tank care",
+    "comment_count": 3,
+    "can_edit": true
+   },
+   {
+    "id": 180,
+    "title": "Stopcock location",
+    "status": "publish",
+    "date": "2026-11-08 10:00:00",
+    "excerpt": "Short summary of: Stopcock location",
+    "comment_count": 0,
+    "can_edit": true
+   },
+   {
+    "id": 179,
+    "title": "Limescale removal",
+    "status": "publish",
+    "date": "2026-11-07 10:00:00",
+    "excerpt": "Short summary of: Limescale removal",
+    "comment_count": 1,
+    "can_edit": true
+   },
+   {
+    "id": 178,
+    "title": "Garden tap frost cover",
+    "status": "draft",
+    "date": "2026-11-06 10:00:00",
+    "excerpt": "Short summary of: Garden tap frost cover",
+    "comment_count": 2,
+    "can_edit": true
+   },
+   {
+    "id": 177,
+    "title": "Dishwasher drain blocked",
+    "status": "publish",
+    "date": "2026-11-05 10:00:00",
+    "excerpt": "Short summary of: Dishwasher drain blocked",
+    "comment_count": 3,
+    "can_edit": true
+   }
+  ],
+  "total": 27,
+  "pages": 2
+ },
+ "shop.DEMO_PRODUCTS": {
+  "items": [
+   {
+    "id": 31,
+    "name": "Copper pipe 15mm",
+    "status": "publish",
+    "sku": "CP-15",
+    "price": "8.5",
+    "regular_price": "8.5",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 24,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 32,
+    "name": "Boiler pressure valve",
+    "status": "publish",
+    "sku": "BV-2",
+    "price": "19",
+    "regular_price": "24",
+    "sale_price": "19",
+    "manage_stock": true,
+    "stock": 3,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 33,
+    "name": "Drain rod set",
+    "status": "publish",
+    "sku": "DR-9",
+    "price": "35",
+    "regular_price": "35",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 0,
+    "stock_status": "outofstock",
+    "image": ""
+   },
+   {
+    "id": 34,
+    "name": "Radiator key",
+    "status": "draft",
+    "sku": "",
+    "price": "2",
+    "regular_price": "2",
+    "sale_price": "",
+    "manage_stock": false,
+    "stock": null,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 300,
+    "name": "Fitting 1 (brass)",
+    "status": "publish",
+    "sku": "FT-1",
+    "price": "3",
+    "regular_price": "3",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 0,
+    "stock_status": "outofstock",
+    "image": ""
+   },
+   {
+    "id": 301,
+    "name": "Fitting 2 (brass)",
+    "status": "publish",
+    "sku": "FT-2",
+    "price": "4",
+    "regular_price": "4",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 1,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 302,
+    "name": "Fitting 3 (brass)",
+    "status": "publish",
+    "sku": "FT-3",
+    "price": "5",
+    "regular_price": "5",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 2,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 303,
+    "name": "Fitting 4 (brass)",
+    "status": "publish",
+    "sku": "FT-4",
+    "price": "6",
+    "regular_price": "6",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 3,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 304,
+    "name": "Fitting 5 (brass)",
+    "status": "publish",
+    "sku": "FT-5",
+    "price": "7",
+    "regular_price": "7",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 4,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 305,
+    "name": "Fitting 6 (brass)",
+    "status": "publish",
+    "sku": "FT-6",
+    "price": "8",
+    "regular_price": "8",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 5,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 306,
+    "name": "Fitting 7 (brass)",
+    "status": "publish",
+    "sku": "FT-7",
+    "price": "9",
+    "regular_price": "9",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 6,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 307,
+    "name": "Fitting 8 (brass)",
+    "status": "publish",
+    "sku": "FT-8",
+    "price": "10",
+    "regular_price": "10",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 0,
+    "stock_status": "outofstock",
+    "image": ""
+   },
+   {
+    "id": 308,
+    "name": "Fitting 9 (brass)",
+    "status": "publish",
+    "sku": "FT-9",
+    "price": "11",
+    "regular_price": "11",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 1,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 309,
+    "name": "Fitting 10 (brass)",
+    "status": "publish",
+    "sku": "FT-10",
+    "price": "12",
+    "regular_price": "12",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 2,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 310,
+    "name": "Fitting 11 (brass)",
+    "status": "publish",
+    "sku": "FT-11",
+    "price": "13",
+    "regular_price": "13",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 3,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 311,
+    "name": "Fitting 12 (brass)",
+    "status": "publish",
+    "sku": "FT-12",
+    "price": "14",
+    "regular_price": "14",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 4,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 312,
+    "name": "Fitting 13 (brass)",
+    "status": "publish",
+    "sku": "FT-13",
+    "price": "15",
+    "regular_price": "15",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 5,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 313,
+    "name": "Fitting 14 (brass)",
+    "status": "publish",
+    "sku": "FT-14",
+    "price": "16",
+    "regular_price": "16",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 6,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 314,
+    "name": "Fitting 15 (brass)",
+    "status": "publish",
+    "sku": "FT-15",
+    "price": "17",
+    "regular_price": "17",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 0,
+    "stock_status": "outofstock",
+    "image": ""
+   },
+   {
+    "id": 315,
+    "name": "Fitting 16 (brass)",
+    "status": "publish",
+    "sku": "FT-16",
+    "price": "18",
+    "regular_price": "18",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 1,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 316,
+    "name": "Fitting 17 (brass)",
+    "status": "publish",
+    "sku": "FT-17",
+    "price": "19",
+    "regular_price": "19",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 2,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 317,
+    "name": "Fitting 18 (brass)",
+    "status": "publish",
+    "sku": "FT-18",
+    "price": "20",
+    "regular_price": "20",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 3,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 318,
+    "name": "Fitting 19 (brass)",
+    "status": "publish",
+    "sku": "FT-19",
+    "price": "21",
+    "regular_price": "21",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 4,
+    "stock_status": "instock",
+    "image": ""
+   },
+   {
+    "id": 319,
+    "name": "Fitting 20 (brass)",
+    "status": "publish",
+    "sku": "FT-20",
+    "price": "22",
+    "regular_price": "22",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 5,
+    "stock_status": "instock",
+    "image": ""
+   }
+  ],
+  "total": 24
+ },
+ "shop.DEMO_ORDERS": {
+  "items": [
+   {
+    "id": 101,
+    "number": "101",
+    "status": "processing",
+    "total": "128.50",
+    "currency": "GBP",
+    "date": "2026-12-16T09:12:00",
+    "customer": "Ann Lee",
+    "items": 3
+   },
+   {
+    "id": 100,
+    "number": "100",
+    "status": "completed",
+    "total": "54.00",
+    "currency": "GBP",
+    "date": "2026-12-15T17:40:00",
+    "customer": "Sam Brown",
+    "items": 1
+   },
+   {
+    "id": 99,
+    "number": "99",
+    "status": "pending",
+    "total": "19.00",
+    "currency": "GBP",
+    "date": "2026-12-15T11:05:00",
+    "customer": "Mia Clark",
+    "items": 1
+   },
+   {
+    "id": 98,
+    "number": "98",
+    "status": "cancelled",
+    "total": "72.00",
+    "currency": "GBP",
+    "date": "2026-12-14T08:30:00",
+    "customer": "Joe Hall",
+    "items": 2
+   },
+   {
+    "id": 90,
+    "number": "90",
+    "status": "processing",
+    "total": "10.00",
+    "currency": "GBP",
+    "date": "2026-12-14T09:00:00",
+    "customer": "Ann Lee",
+    "items": 1
+   },
+   {
+    "id": 89,
+    "number": "89",
+    "status": "completed",
+    "total": "13.00",
+    "currency": "GBP",
+    "date": "2026-12-13T09:00:00",
+    "customer": "Sam Brown",
+    "items": 2
+   },
+   {
+    "id": 88,
+    "number": "88",
+    "status": "pending",
+    "total": "16.00",
+    "currency": "GBP",
+    "date": "2026-12-12T09:00:00",
+    "customer": "Mia Clark",
+    "items": 3
+   },
+   {
+    "id": 87,
+    "number": "87",
+    "status": "on-hold",
+    "total": "19.00",
+    "currency": "GBP",
+    "date": "2026-12-11T09:00:00",
+    "customer": "Joe Hall",
+    "items": 1
+   },
+   {
+    "id": 86,
+    "number": "86",
+    "status": "cancelled",
+    "total": "22.00",
+    "currency": "GBP",
+    "date": "2026-12-10T09:00:00",
+    "customer": "Eva Stone",
+    "items": 2
+   },
+   {
+    "id": 85,
+    "number": "85",
+    "status": "refunded",
+    "total": "25.00",
+    "currency": "GBP",
+    "date": "2026-12-09T09:00:00",
+    "customer": "Tom Reed",
+    "items": 3
+   },
+   {
+    "id": 84,
+    "number": "84",
+    "status": "processing",
+    "total": "28.00",
+    "currency": "GBP",
+    "date": "2026-12-08T09:00:00",
+    "customer": "Ann Lee",
+    "items": 1
+   },
+   {
+    "id": 83,
+    "number": "83",
+    "status": "completed",
+    "total": "31.00",
+    "currency": "GBP",
+    "date": "2026-12-07T09:00:00",
+    "customer": "Sam Brown",
+    "items": 2
+   },
+   {
+    "id": 82,
+    "number": "82",
+    "status": "pending",
+    "total": "34.00",
+    "currency": "GBP",
+    "date": "2026-12-06T09:00:00",
+    "customer": "Mia Clark",
+    "items": 3
+   },
+   {
+    "id": 81,
+    "number": "81",
+    "status": "on-hold",
+    "total": "37.00",
+    "currency": "GBP",
+    "date": "2026-12-05T09:00:00",
+    "customer": "Joe Hall",
+    "items": 1
+   },
+   {
+    "id": 80,
+    "number": "80",
+    "status": "cancelled",
+    "total": "40.00",
+    "currency": "GBP",
+    "date": "2026-12-04T09:00:00",
+    "customer": "Eva Stone",
+    "items": 2
+   },
+   {
+    "id": 79,
+    "number": "79",
+    "status": "refunded",
+    "total": "43.00",
+    "currency": "GBP",
+    "date": "2026-12-03T09:00:00",
+    "customer": "Tom Reed",
+    "items": 3
+   },
+   {
+    "id": 78,
+    "number": "78",
+    "status": "processing",
+    "total": "46.00",
+    "currency": "GBP",
+    "date": "2026-12-02T09:00:00",
+    "customer": "Ann Lee",
+    "items": 1
+   },
+   {
+    "id": 77,
+    "number": "77",
+    "status": "completed",
+    "total": "49.00",
+    "currency": "GBP",
+    "date": "2026-12-14T09:00:00",
+    "customer": "Sam Brown",
+    "items": 2
+   },
+   {
+    "id": 76,
+    "number": "76",
+    "status": "pending",
+    "total": "52.00",
+    "currency": "GBP",
+    "date": "2026-12-13T09:00:00",
+    "customer": "Mia Clark",
+    "items": 3
+   },
+   {
+    "id": 75,
+    "number": "75",
+    "status": "on-hold",
+    "total": "55.00",
+    "currency": "GBP",
+    "date": "2026-12-12T09:00:00",
+    "customer": "Joe Hall",
+    "items": 1
+   },
+   {
+    "id": 74,
+    "number": "74",
+    "status": "cancelled",
+    "total": "58.00",
+    "currency": "GBP",
+    "date": "2026-12-11T09:00:00",
+    "customer": "Eva Stone",
+    "items": 2
+   },
+   {
+    "id": 73,
+    "number": "73",
+    "status": "refunded",
+    "total": "61.00",
+    "currency": "GBP",
+    "date": "2026-12-10T09:00:00",
+    "customer": "Tom Reed",
+    "items": 3
+   },
+   {
+    "id": 72,
+    "number": "72",
+    "status": "processing",
+    "total": "64.00",
+    "currency": "GBP",
+    "date": "2026-12-09T09:00:00",
+    "customer": "Ann Lee",
+    "items": 1
+   },
+   {
+    "id": 71,
+    "number": "71",
+    "status": "completed",
+    "total": "67.00",
+    "currency": "GBP",
+    "date": "2026-12-08T09:00:00",
+    "customer": "Sam Brown",
+    "items": 2
+   }
+  ],
+  "total": 24
+ },
+ "shop.DEMO_ORDER": {
+  "id": 101,
+  "number": "101",
+  "status": "processing",
+  "total": "128.50",
+  "currency": "GBP",
+  "date": "2026-12-16T09:12:00",
+  "customer": "Ann Lee",
+  "items": 3,
+  "lines": [
+   {
+    "name": "Copper pipe 15mm",
+    "quantity": 2,
+    "total": "17.00"
+   },
+   {
+    "name": "Boiler pressure valve",
+    "quantity": 1,
+    "total": "19.00"
+   }
+  ],
+  "payment_method": "Card",
+  "customer_note": "Please ring the bell twice.",
+  "billing": {
+   "name": "Ann Lee",
+   "email": "ann@example.com",
+   "phone": "07123 456789",
+   "address": "12 High Street<br/>Brighton BN1 1AA"
+  },
+  "statuses": {
+   "pending": "Pending payment",
+   "processing": "Processing",
+   "on-hold": "On hold",
+   "completed": "Completed",
+   "cancelled": "Cancelled"
+  }
+ },
+ "shop.DEMO_NOTES": {
+  "items": [
+   {
+    "note": "Payment received.",
+    "customer_note": false,
+    "author": "system",
+    "date": "2026-12-16T09:13:00"
+   },
+   {
+    "note": "Your order is being prepared.",
+    "customer_note": true,
+    "author": "admin",
+    "date": "2026-12-16T10:00:00"
+   }
+  ]
+ },
+ "shopmore.DEMO_CATEGORIES": {
+  "items": [
+   {
+    "id": 3,
+    "name": "Plumbing",
+    "parent": 0,
+    "count": 12
+   },
+   {
+    "id": 4,
+    "name": "Heating",
+    "parent": 0,
+    "count": 8
+   },
+   {
+    "id": 5,
+    "name": "Tools",
+    "parent": 0,
+    "count": 5
+   }
+  ]
+ },
+ "shopmore.DEMO_PRODUCT_FULL": {
+  "id": 32,
+  "type": "variable",
+  "content": "Brass pressure relief valve for sealed heating systems. Fits 15mm pipe.",
+  "categories": [
+   3,
+   4
+  ]
+ },
+ "shopmore.DEMO_VARIATIONS": {
+  "items": [
+   {
+    "id": 321,
+    "name": "Size: 15mm",
+    "sku": "BV-15",
+    "status": "publish",
+    "price": "19",
+    "regular_price": "24",
+    "sale_price": "19",
+    "manage_stock": true,
+    "stock": 12,
+    "stock_status": "instock"
+   },
+   {
+    "id": 322,
+    "name": "Size: 22mm",
+    "sku": "BV-22",
+    "status": "publish",
+    "price": "29",
+    "regular_price": "29",
+    "sale_price": "",
+    "manage_stock": true,
+    "stock": 0,
+    "stock_status": "outofstock"
+   },
+   {
+    "id": 323,
+    "name": "Size: 28mm",
+    "sku": "BV-28",
+    "status": "publish",
+    "price": "39",
+    "regular_price": "39",
+    "sale_price": "",
+    "manage_stock": false,
+    "stock": null,
+    "stock_status": "instock"
+   }
+  ]
+ },
+ "shopmore.DEMO_CUSTOMERS": {
+  "items": [
+   {
+    "id": 11,
+    "name": "Ann Lee",
+    "email": "ann@example.com",
+    "phone": "07123 456789",
+    "orders": 6,
+    "currency": "GBP",
+    "total_spent": "842.50",
+    "registered": "2026-03-02"
+   },
+   {
+    "id": 12,
+    "name": "Sam Brown",
+    "email": "sam@example.com",
+    "phone": "07700 900123",
+    "orders": 3,
+    "currency": "GBP",
+    "total_spent": "214.00",
+    "registered": "2026-05-19"
+   },
+   {
+    "id": 13,
+    "name": "Mia Clark",
+    "email": "mia@example.com",
+    "phone": "",
+    "orders": 1,
+    "currency": "GBP",
+    "total_spent": "19.00",
+    "registered": "2026-11-30"
+   },
+   {
+    "id": 14,
+    "name": "Joe Hall",
+    "email": "joe@example.com",
+    "phone": "07911 123456",
+    "orders": 2,
+    "currency": "GBP",
+    "total_spent": "126.00",
+    "registered": "2026-09-08"
+   }
+  ],
+  "total": 4
+ },
+ "shopmore.DEMO_CUSTOMER": {
+  "id": 11,
+  "name": "Ann Lee",
+  "email": "ann@example.com",
+  "phone": "07123 456789",
+  "orders": 6,
+  "currency": "GBP",
+  "total_spent": "842.50",
+  "registered": "2026-03-02",
+  "billing": {
+   "address": "12 High Street<br/>Brighton BN1 1AA",
+   "phone": "07123 456789"
+  },
+  "shipping": {
+   "address": "12 High Street<br/>Brighton BN1 1AA"
+  },
+  "orders_recent": [
+   {
+    "id": 101,
+    "number": "101",
+    "status": "processing",
+    "total": "128.50"
+   },
+   {
+    "id": 88,
+    "number": "88",
+    "status": "completed",
+    "total": "54.00"
+   }
+  ]
+ },
+ "shopmore.DEMO_COUPONS": {
+  "items": [
+   {
+    "id": 51,
+    "code": "WINTER10",
+    "type": "percent",
+    "amount": "10",
+    "expires": "2027-01-31",
+    "usage_count": 14,
+    "usage_limit": 100,
+    "free_shipping": false,
+    "min_amount": ""
+   },
+   {
+    "id": 52,
+    "code": "FREESHIP",
+    "type": "fixed_cart",
+    "amount": "5",
+    "expires": "",
+    "usage_count": 3,
+    "usage_limit": 0,
+    "free_shipping": true,
+    "min_amount": "40"
+   }
+  ],
+  "total": 2
+ },
+ "shopmore.DEMO_SALES": {
+  "period": "week",
+  "currency": "GBP",
+  "total": "1284.50",
+  "orders": 23,
+  "items": [
+   {
+    "date": "2026-12-13",
+    "total": 120,
+    "orders": 2
+   },
+   {
+    "date": "2026-12-14",
+    "total": 260.5,
+    "orders": 4
+   },
+   {
+    "date": "2026-12-15",
+    "total": 95,
+    "orders": 2
+   },
+   {
+    "date": "2026-12-16",
+    "total": 340,
+    "orders": 6
+   },
+   {
+    "date": "2026-12-17",
+    "total": 0,
+    "orders": 0
+   },
+   {
+    "date": "2026-12-18",
+    "total": 210,
+    "orders": 4
+   },
+   {
+    "date": "2026-12-19",
+    "total": 259,
+    "orders": 5
+   }
+  ]
+ },
+ "shopmore.DEMO_TOP": {
+  "days": 30,
+  "currency": "GBP",
+  "items": [
+   {
+    "id": 31,
+    "name": "Copper pipe 15mm",
+    "quantity": 48,
+    "revenue": 408
+   },
+   {
+    "id": 32,
+    "name": "Boiler pressure valve",
+    "quantity": 21,
+    "revenue": 399
+   },
+   {
+    "id": 33,
+    "name": "Drain rod set",
+    "quantity": 9,
+    "revenue": 315
+   }
+  ]
+ },
+ "comments": {
+  "items": [
+   {
+    "id": 11,
+    "post_title": "Winter boiler tips",
+    "author": "Ann Lee",
+    "email": "ann@example.com",
+    "content": "Great article, thank you! Does this also work for combi boilers?",
+    "date": "2026-12-16 09:12:00",
+    "status": "hold"
+   },
+   {
+    "id": 12,
+    "post_title": "Blocked drain guide",
+    "author": "Sam Brown",
+    "email": "sam@example.com",
+    "content": "Buy cheap watches here http://spam.example",
+    "date": "2026-12-15 17:40:00",
+    "status": "hold"
+   },
+   {
+    "id": 13,
+    "post_title": "Blocked drain guide",
+    "author": "Mia Clark",
+    "email": "mia@example.com",
+    "content": "Called them last week, fixed in an hour.",
+    "date": "2026-12-15 11:05:00",
+    "status": "hold"
+   }
+  ],
+  "total": 3
+ },
+ "messages": {
+  "items": [
+   {
+    "id": "flamingo:21",
+    "source": "flamingo",
+    "form": "Contact",
+    "subject": "Leaking tap",
+    "name": "Joe Hall",
+    "email": "joe@example.com",
+    "excerpt": "Hi, my kitchen tap has been dripping since Monday. Can someone come this week?",
+    "date": "2026-12-16T08:30:00",
+    "read": false
+   },
+   {
+    "id": "wpforms:7",
+    "source": "wpforms",
+    "form": "Quote",
+    "subject": "",
+    "name": "Eve Adams",
+    "email": "eve@example.com",
+    "excerpt": "Please send a quote for a new bathroom sink and fitting.",
+    "date": "2026-12-15T14:10:00",
+    "read": true
+   }
+  ],
+  "total": 2
+ },
+ "sites": [
+  {
+   "site": "https://shop.example.com",
+   "name": "Example Shop",
+   "active": true,
+   "icon": "globe"
+  },
+  {
+   "site": "https://blog.example.org",
+   "name": "Example Blog",
+   "active": false,
+   "icon": "bag"
+  },
+  {
+   "site": "https://store.example.net",
+   "name": "Example Store",
+   "active": false,
+   "icon": "cloud"
+  }
+ ]
+}
