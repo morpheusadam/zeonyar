@@ -1,1241 +1,2401 @@
+# Copyright (C) 2026 
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ZeonYar Connect 0.2.1\n"
-"Language: \n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-21T14:50:56+00:00\n"
+"Project-Id-Version: ZeonYar Connect 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpyar\n"
+"X-Domain: wpyar\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
+#. Plugin Name of the plugin
+#: wpyar.php:3
+msgid "ZeonYar Connect"
+msgstr ""
+
+#. Description of the plugin
+#: wpyar.php:4
+msgid "Companion plugin for the ZeonYar mobile app: QR pairing, per-device tokens, REST API, notifications queue."
+msgstr ""
+
+#: includes/class-wpyar-admin.php:74
+#: includes/class-wpyar-admin.php:90
+#: includes/class-wpyar-admin.php:132
+#: includes/class-wpyar-admin.php:211
+#: includes/class-wpyar-admin.php:233
+#: includes/class-wpyar-alerts.php:851
+#: includes/class-wpyar-alerts.php:902
+#: includes/class-wpyar-alerts.php:923
+#: includes/class-wpyar-alerts.php:935
+#: includes/class-wpyar-notify.php:1207
+#: includes/class-wpyar-notify.php:1222
+#: includes/class-wpyar-sched.php:590
+#: includes/class-wpyar-sched.php:628
+#: includes/class-wpyar-sched.php:650
+#: includes/class-wpyar-work.php:1267
+#: includes/class-wpyar-work.php:1284
+#: includes/class-wpyar-work.php:1433
 msgid "Not allowed."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:284
 msgid "Looking it up..."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:285
 msgid "The lookup failed. Enter the date by hand."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:296
 msgid "You have unsaved changes. Leave this page?"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:297
 msgid "Copied"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:321
 msgid "Unsaved changes"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:321
+#: includes/class-wpyar-sched.php:796
+#: includes/class-wpyar-sched.php:860
+#: includes/class-wpyar-work.php:1338
+#: includes/class-wpyar-work.php:1470
 msgid "Save"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:394
 msgid "Your site is connected"
 msgstr ""
 
+#. translators: %d: number of devices
+#: includes/class-wpyar-admin.php:394
+#: includes/class-wpyar-admin.php:772
 msgid "Ready to pair"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:395
 msgid "The app can reach this site and receive alerts."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:395
 msgid "Create a pairing code and scan it with the ZeonYar app."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:397
+#: includes/class-wpyar-chat.php:1233
+#: includes/class-wpyar-chat.php:1234
 msgid "Devices"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:398
 msgid "Plugin version"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:399
 msgid "Last sync"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:399
 msgid "Never"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:403
 msgid "Create a new pairing code"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:414
 msgid "Security events (24 hours)"
 msgstr ""
 
+#. translators: %d: number of events
+#: includes/class-wpyar-admin.php:414
 #, php-format
 msgid "%d in the last 7 days"
 msgstr ""
 
+#. translators: %d: number of events
+#: includes/class-wpyar-admin.php:415
 msgid "Failed sign-ins now"
 msgstr ""
 
+#. translators: %d: minutes
+#: includes/class-wpyar-admin.php:415
 #, php-format
 msgid "within %d minutes"
 msgstr ""
 
+#. translators: %d: minutes
+#: includes/class-wpyar-admin.php:416
 msgid "Notifications (7 days)"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:416
 msgid "sent to the app"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:417
+#: includes/class-wpyar-admin.php:474
 msgid "Connected devices"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:417
 msgid "paired phones"
 msgstr ""
 
-msgid "Domain"
+#: includes/class-wpyar-admin.php:423
+msgid "Expiry dates saved."
 msgstr ""
 
-msgid "Hosting"
+#: includes/class-wpyar-admin.php:425
+#: includes/class-wpyar-notify.php:437
+msgid "Use a valid date in the form YYYY-MM-DD."
 msgstr ""
 
-msgid "SSL certificate"
-msgstr ""
-
+#: includes/class-wpyar-admin.php:427
 msgid "Upcoming expiries"
 msgstr ""
 
-msgid "Domain, hosting and SSL"
+#: includes/class-wpyar-admin.php:427
+msgid "Domain, hosting, SSL and support"
 msgstr ""
 
-msgid "Not set"
-msgstr ""
-
+#: includes/class-wpyar-admin.php:431
+#: includes/class-wpyar-admin.php:764
 msgid "Notifications"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:432
+#: includes/class-wpyar-admin.php:762
+#: includes/class-wpyar-i18n.php:115
 msgid "Security"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:433
+#: includes/class-wpyar-admin.php:758
 msgid "Features"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:434
+#: includes/class-wpyar-admin.php:760
 msgid "App display"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:436
 msgid "Quick actions"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:436
 msgid "Jump to a setting"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:444
 msgid "Connect the app"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:444
 msgid "Scan the code or type it in the app"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:449
+#: includes/class-wpyar-admin.php:466
 msgid "Create a pairing code to show the QR here."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:452
 msgid "Open the ZeonYar app"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:452
 msgid "Choose Add site."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:453
 msgid "Scan this code"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:453
 msgid "The code works once and expires in 10 minutes."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:454
 msgid "You are connected"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:454
 msgid "Your site appears in the app and in the list below."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:456
 msgid "Or type this code in the app:"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:456
 msgid "Copy code"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:458
+msgid "Web app (iPhone):"
+msgstr ""
+
+#: includes/class-wpyar-admin.php:462
+msgid "iPhone / iPad"
+msgstr ""
+
+#: includes/class-wpyar-admin.php:462
+msgid "Scan with the Camera app, then add it to the Home Screen"
+msgstr ""
+
+#: includes/class-wpyar-admin.php:468
+msgid "Scan with the iPhone Camera"
+msgstr ""
+
+#: includes/class-wpyar-admin.php:468
+msgid "It opens the web app in Safari."
+msgstr ""
+
+#: includes/class-wpyar-admin.php:469
+msgid "Add to Home Screen"
+msgstr ""
+
+#: includes/class-wpyar-admin.php:469
+msgid "Tap Share, then Add to Home Screen."
+msgstr ""
+
+#: includes/class-wpyar-admin.php:470
+msgid "Open ZeonYar from the Home Screen"
+msgstr ""
+
+#: includes/class-wpyar-admin.php:470
+msgid "Scan the other QR above or type the code. The code expires in 10 minutes."
+msgstr ""
+
+#: includes/class-wpyar-admin.php:483
 msgid "Last seen"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:487
 msgid "Remove this device from the app?"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:487
 msgid "Remove"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:491
 msgid "No devices yet."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:497
 msgid "Recent activity"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:500
 msgid "No activity yet."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:519
 msgid "Posts, categories and tags"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:520
 msgid "Pages"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:521
 msgid "Media library"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:522
+#: includes/class-wpyar-alerts.php:1128
+#: includes/class-wpyar-notify.php:1415
+#: includes/class-wpyar-notify.php:1488
 msgid "Comments"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:523
+#: includes/class-wpyar-alerts.php:1123
 msgid "Form messages"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:524
 msgid "Shop (products and orders)"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:525
 msgid "Push notifications"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:528
 msgid "What the app can use"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:528
 msgid "Switch whole areas on or off for the app."
 msgstr ""
 
+#. translators: %s: menu title
+#: includes/class-wpyar-admin.php:548
 #, php-format
 msgid "Show in app: %s"
 msgstr ""
 
+#. translators: %s: menu title
+#: includes/class-wpyar-admin.php:548
 msgid "Show in app"
 msgstr ""
 
+#. translators: %s: menu title
+#: includes/class-wpyar-admin.php:549
 #, php-format
 msgid "Access: %s"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:551
+#: includes/class-wpyar-alerts.php:1089
 msgid "Off"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:552
+#: includes/class-wpyar-chat.php:1203
 msgid "Read"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:553
 msgid "Read and write"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:566
+#: includes/class-wpyar-admin.php:759
 msgid "Menus and plugins"
 msgstr ""
 
-msgid ""
-"Every wp-admin menu and each plugin menu with its submenus. Choose what "
-"shows in the app and whether the app may only read or also change."
+#: includes/class-wpyar-admin.php:566
+msgid "Every wp-admin menu and each plugin menu with its submenus. Choose what shows in the app and whether the app may only read or also change."
 msgstr ""
 
-msgid ""
-"The menu list is filled the next time an administrator opens any wp-admin "
-"page."
+#: includes/class-wpyar-admin.php:568
+msgid "The menu list is filled the next time an administrator opens any wp-admin page."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:602
 msgid "Home screen and order"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:603
 msgid "Show the quick-access grid on Home"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:604
 msgid "Menu order (ids, comma separated)"
 msgstr ""
 
-msgid ""
-"Ids come from the Menus and plugins tab. Entries not listed follow in the "
-"default order."
+#: includes/class-wpyar-admin.php:604
+msgid "Ids come from the Menus and plugins tab. Entries not listed follow in the default order."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:608
 msgid "Branding (white label)"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:611
 msgid "Name"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:612
 msgid "Accent colour (6 hex digits)"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:613
 msgid "Logo address (https)"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:614
 msgid "Save branding"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:617
 msgid "Live preview"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:657
 msgid "All"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:658
+#: includes/class-wpyar-ui.php:104
 msgid "Critical"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:659
+#: includes/class-wpyar-ui.php:105
 msgid "Warning"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:660
+#: includes/class-wpyar-ui.php:106
 msgid "Info"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:663
 msgid "Security events"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:663
 msgid "The latest 50 security events from the last 14 days."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:665
 msgid "No security events. All quiet."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:667
 msgid "Filter by severity"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:675
 msgid "No events match this filter."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:681
 msgid "Alert rules"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:681
 msgid "Choose which events raise a security alert."
 msgstr ""
 
-msgid ""
-"Security alerts are switched off on the Alerts tab, so none of these rules "
-"will notify."
+#: includes/class-wpyar-admin.php:685
+#: includes/class-wpyar-notify.php:1428
+msgid "Security alerts are switched off on the Alerts tab, so none of these rules will notify."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:690
+#: includes/class-wpyar-notify.php:1435
 msgid "Alert after this many failed sign-ins"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:691
+#: includes/class-wpyar-notify.php:1436
 msgid "within this many minutes"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:696
 msgid "Who can use the app"
 msgstr ""
 
-msgid ""
-"Tick the roles that may sign in to the app. Leave all unticked to allow "
-"every role that can edit. Administrators are always allowed."
+#: includes/class-wpyar-admin.php:696
+msgid "Tick the roles that may sign in to the app. Leave all unticked to allow every role that can edit. Administrators are always allowed."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:702
 msgid "Session"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:703
 msgid "Sign a device out after this many idle days (0 = default, 180 at most)"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:757
 msgid "Overview"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:757
 msgid "Connection status, activity and upcoming expiries."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:758
 msgid "Choose what the app can use."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:759
 msgid "Choose which menus show in the app."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:760
 msgid "Home screen, order and branding."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:761
+msgid "Project"
+msgstr ""
+
+#: includes/class-wpyar-admin.php:761
+msgid "Checklists, done work and invoices for your client."
+msgstr ""
+
+#: includes/class-wpyar-admin.php:762
 msgid "Events, alert rules and who can sign in."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:763
 msgid "Alerts"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:763
 msgid "Daily summary, security alerts and chat copy."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:764
 msgid "Expiry, orders, forms, comments and reminders."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:765
+#: includes/class-wpyar-notify.php:1421
+msgid "Chat"
+msgstr ""
+
+#: includes/class-wpyar-admin.php:765
+msgid "Talk to the people who use the app: messages, files and update cards."
+msgstr ""
+
+#. translators: %d: number of devices
+#: includes/class-wpyar-admin.php:771
 #, php-format
 msgid "%d device connected"
 msgid_plural "%d devices connected"
 msgstr[0] ""
 msgstr[1] ""
 
+#: includes/class-wpyar-admin.php:775
 msgid "Manage your site from your phone"
 msgstr ""
 
+#: includes/class-wpyar-admin.php:789
 msgid "Device removed."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:792
 msgid "Branding saved."
 msgstr ""
 
+#: includes/class-wpyar-admin.php:795
+#: includes/class-wpyar-alerts.php:1054
+#: includes/class-wpyar-notify.php:1358
+#: includes/class-wpyar-sched.php:692
+#: includes/class-wpyar-sched.php:820
+#: includes/class-wpyar-work.php:1376
 msgid "Saved."
 msgstr ""
 
+#. translators: 1: order count, 2: money total
+#: includes/class-wpyar-alerts.php:285
 #, php-format
 msgid "%1$d new order (%2$s)"
 msgid_plural "%1$d new orders (%2$s)"
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %d: comment count
+#: includes/class-wpyar-alerts.php:289
 #, php-format
 msgid "%d comment waiting"
 msgid_plural "%d comments waiting"
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %d: product count
+#: includes/class-wpyar-alerts.php:293
 #, php-format
 msgid "%d product low on stock"
 msgid_plural "%d products low on stock"
 msgstr[0] ""
 msgstr[1] ""
 
+#: includes/class-wpyar-alerts.php:295
 msgid "A quiet night: nothing needs you."
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:296
 msgid "Good morning: your site summary"
 msgstr ""
 
-msgid "ZeonYar test message"
+#: includes/class-wpyar-alerts.php:393
+msgid "No bot token is saved."
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:824
+msgid "Open ZeonYar"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:835
+#: includes/class-wpyar-alerts.php:1058
 msgid "Test message sent."
 msgstr ""
 
+#. translators: %s: error from the chat service
+#: includes/class-wpyar-alerts.php:837
+#, php-format
+msgid "The test message could not be sent: %s"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:954
+msgid "Paste the bot token first."
+msgstr ""
+
+#. translators: %s: bot username
+#: includes/class-wpyar-alerts.php:1005
+#, php-format
+msgid "No messages yet. Open the bot (@%s), send it /start, then press Detect again."
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1035
+msgid "Working…"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1036
+msgid "Chat found"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1037
+msgid "Could not reach the service."
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1038
+#: includes/class-wpyar-alerts.php:1106
+msgid "Show token"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1039
+msgid "Hide token"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1058
 msgid "The test message could not be sent. Check the token and chat id."
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1061
 msgid "The new bot token is not valid, so the previous token was kept."
 msgstr ""
 
+#. translators: 1: date and time, 2: error text
+#: includes/class-wpyar-alerts.php:1068
 #, php-format
 msgid "The last chat message failed (%1$s): %2$s"
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1078
 msgid "Smart alerts"
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1079
 msgid "Morning summary"
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1080
 msgid "Send it at (hour, site time)"
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1081
 msgid "Security alerts (the rules are on the Notifications tab)"
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1085
 msgid "Telegram or Bale copy"
 msgstr ""
 
-msgid ""
-"Optional. Every alert is also sent to your chat. The token stays on this "
-"site and is never sent to the app."
+#: includes/class-wpyar-alerts.php:1085
+msgid "Optional. Every alert is also sent to your chat. The token stays on this site and is never sent to the app."
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1087
 msgid "Service"
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1098
+msgid "How to connect (2 minutes)"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1099
+msgid "In Telegram (or Bale) open @BotFather (or @botfather) and create a bot. Copy the token it gives you."
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1100
+msgid "Paste the token below and save. You will see \"Connected as\" with your bot name."
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1101
+msgid "Open your bot and send it /start (or add it to a group and write there)."
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1102
+msgid "Press \"Detect chat id\". Then save and press \"Send a test message\"."
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1105
 msgid "A token is saved. Leave empty to keep it."
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1105
+#: includes/class-wpyar-alerts.php:1106
 msgid "Bot token"
 msgstr ""
 
+#. translators: %s: bot username
+#: includes/class-wpyar-alerts.php:1109
+#, php-format
+msgid "Connected as @%s"
+msgstr ""
+
+#. translators: %s: error from the chat service
+#: includes/class-wpyar-alerts.php:1111
+#, php-format
+msgid "Not connected: %s"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1113
 msgid "Remove the saved token"
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1117
 msgid "Chat id"
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1117
+msgid "Detect chat id"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1120
+#: includes/class-wpyar-notify.php:1380
+#: includes/class-wpyar-notify.php:1486
 msgid "Orders"
 msgstr ""
 
-msgid "Low stock"
+#: includes/class-wpyar-alerts.php:1121
+msgid "Chat messages"
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1122
+msgid "Update cards"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1124
+#: includes/class-wpyar-notify.php:1489
 msgid "Security alerts"
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1125
+msgid "Checklist"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1126
+#: includes/class-wpyar-notify.php:1484
 msgid "Expiry reminders"
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1127
+#: includes/class-wpyar-i18n.php:114
+msgid "Daily summary"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1129
+#: includes/class-wpyar-i18n.php:113
+msgid "Low stock"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1130
+#: includes/class-wpyar-notify.php:1440
+#: includes/class-wpyar-notify.php:1485
 msgid "Your own reminders"
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1131
+msgid "Project updates"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1133
+msgid "What to send"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1137
+msgid "More events"
+msgstr ""
+
+#: includes/class-wpyar-alerts.php:1144
 msgid "Send a test message"
 msgstr ""
 
+#: includes/class-wpyar-alerts.php:1146
+msgid "Save the token and chat id, then you can send a test message."
+msgstr ""
+
+#: includes/class-wpyar-auth.php:117
+#: includes/class-wpyar-auth.php:123
 msgid "The pairing code is wrong or expired."
 msgstr ""
 
+#: includes/class-wpyar-auth.php:129
 msgid "This user cannot be paired."
 msgstr ""
 
+#: includes/class-wpyar-auth.php:223
 msgid "Missing device token."
 msgstr ""
 
+#: includes/class-wpyar-auth.php:233
+#: includes/class-wpyar-auth.php:243
+#: includes/class-wpyar-pages.php:152
 msgid "Too many requests."
 msgstr ""
 
+#: includes/class-wpyar-auth.php:236
 msgid "Device token is invalid or revoked."
 msgstr ""
 
+#: includes/class-wpyar-auth.php:240
 msgid "The paired user is no longer allowed."
 msgstr ""
 
+#: includes/class-wpyar-auth.php:246
 msgid "This device login expired. Pair the device again."
 msgstr ""
 
+#: includes/class-wpyar-auth.php:293
 msgid "Your account may not do this."
 msgstr ""
 
-#, php-format
-msgid "Low stock: %s"
+#: includes/class-wpyar-chat.php:219
+msgid "An update needs a title."
 msgstr ""
 
+#: includes/class-wpyar-chat.php:222
+msgid "The message is empty."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:225
+#: includes/class-wpyar-chat.php:394
+msgid "No file was sent."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:243
+msgid "The message could not be saved."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:398
+msgid "The file is empty."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:401
+#: includes/class-wpyar-rest-content.php:523
+msgid "The file is too large."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:407
+#: includes/class-wpyar-chat.php:418
+msgid "This file type is not allowed."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:422
+#: includes/class-wpyar-chat.php:427
+msgid "The upload folder is not writable."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:440
+msgid "The file could not be stored."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:500
+#: includes/class-wpyar-chat.php:504
+#: includes/class-wpyar-chat.php:929
+#: includes/class-wpyar-chat.php:1152
+msgid "File not found."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:814
+msgid "Too many messages. Try again in a minute."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:833
+msgid "The app can only send text messages."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:894
+#: includes/class-wpyar-chat.php:1102
+#: includes/class-wpyar-rest-content.php:731
+#: includes/class-wpyar-rest-content.php:742
+msgid "Message not found."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:897
+msgid "You can only delete your own messages."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:947
+#: includes/class-wpyar-rest-core.php:336
+msgid "Device not found."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1105
+msgid "You can only delete messages sent from the dashboard."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1185
+msgid "Today"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1186
+msgid "Yesterday"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1187
+msgid "You"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1188
+msgid "No messages yet. Say hello to start the conversation."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1189
+msgid "Choose a device to start chatting."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1190
+msgid "This message was deleted."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1191
+#: includes/class-wpyar-notify.php:1470
+#: includes/class-wpyar-sched.php:734
+#: includes/class-wpyar-work.php:1341
+msgid "Delete"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1192
+msgid "Delete this message?"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1193
+#: includes/class-wpyar-work.php:1343
+msgid "Yes, delete"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1194
+#: includes/class-wpyar-sched.php:733
+#: includes/class-wpyar-sched.php:860
+#: includes/class-wpyar-work.php:1339
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1195
+msgid "Load earlier messages"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1196
+msgid "Sending..."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1197
+msgid "The message could not be sent. Try again."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1198
+msgid "That file is too large."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1199
+msgid "Could not load the conversation. Retrying..."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1200
+msgid "No messages yet"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1201
+msgid "Update"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1202
+msgid "unread"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1204
+#: includes/class-wpyar-sched.php:712
+#: includes/class-wpyar-work.php:1379
+msgid "Sent"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1205
+msgid "Open file"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1206
+msgid "Remove the attached file"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1207
+msgid "The message could not be deleted."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1208
+msgid "Photo"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1209
+msgid "Give the update card a title."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1210
+msgid "Write the update text first."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1211
+msgid "Back to conversations"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1227
+msgid "No paired devices yet. Pair the app from the Overview tab, then you can chat with its owner here."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1237
+msgid "Conversation"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1243
+msgid "Update title"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1246
+msgid "Attach a file"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1248
+msgid "Write a message..."
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1248
+#: includes/class-wpyar-sched.php:724
+#: includes/class-wpyar-sched.php:784
+msgid "Message"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1249
+msgid "Send as a highlighted update card"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1249
+msgid "Update card"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1250
+msgid "Send"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1252
+msgid "Enter sends, Shift+Enter adds a new line."
+msgstr ""
+
+#. translators: %d: number of unread chat messages.
+#: includes/class-wpyar-chat.php:1286
+#: includes/class-wpyar-chat.php:1323
+#, php-format
+msgid "%d new message from the app"
+msgstr ""
+
+#. translators: %d: number of unread chat messages.
+#: includes/class-wpyar-chat.php:1288
+#: includes/class-wpyar-chat.php:1325
+#, php-format
+msgid "%d new messages from the app"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1289
+msgid "Open Chat"
+msgstr ""
+
+#: includes/class-wpyar-chat.php:1326
+msgid "New message from the app"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:110
+msgid "New order"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:111
+msgid "Form message"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:112
+#: includes/class-wpyar-notify.php:1416
+msgid "New comment"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:116
+msgid "Expiry reminder"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:117
+msgid "Reminder"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:118
+msgid "Chat message"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:119
+#: includes/class-wpyar-i18n.php:152
+msgid "Product moved to trash"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:120
+msgid "Product deleted"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:121
+#: includes/class-wpyar-i18n.php:149
+msgid "Post moved to trash"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:122
+msgid "Post deleted"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:123
+msgid "Failed sign-in attempts"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:124
+msgid "New administrator account"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:125
+msgid "A user became administrator"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:126
+msgid "Plugin activated"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:127
+msgid "Plugin deleted"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:128
+msgid "Theme switched"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:129
+#: includes/class-wpyar-i18n.php:144
+msgid "Device paired"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:130
+#: includes/class-wpyar-i18n.php:146
+msgid "Device removed"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:145
+msgid "Pairing failed"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:147
+msgid "Post created"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:148
+msgid "Post updated"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:150
+msgid "Product created"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:151
+msgid "Product updated"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:153
+msgid "Product variation updated"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:154
+msgid "Order status changed"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:155
+msgid "Coupon created"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:156
+msgid "Pairing code created"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:157
+msgid "Media uploaded"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:158
+msgid "Admin page opened in the app"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:159
+msgid "Admin page open denied"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:160
+msgid "Admin page blocked"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:161
+msgid "Admin page link failed"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:162
+msgid "Admin page session started"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:163
+#: includes/class-wpyar-i18n.php:166
+msgid "Comment approved"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:164
+#: includes/class-wpyar-i18n.php:167
+#: includes/class-wpyar-i18n.php:168
+msgid "Comment set to pending"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:165
+msgid "Comment restored"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:169
+msgid "Comment marked as spam"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:170
+#: includes/class-wpyar-i18n.php:171
+msgid "Comment moved to trash"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:172
+msgid "Comment deleted"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:173
+#: includes/class-wpyar-i18n.php:174
+msgid "Comment reply sent"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:195
+msgid "Bad or expired code"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:196
+msgid "Code already used"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:206
+msgid "Post"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:207
+msgid "Attachment"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:208
+msgid "Comment"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:209
+msgid "Variation"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:210
+msgid "Coupon"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:211
+msgid "Product"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:212
+msgid "Order"
+msgstr ""
+
+#: includes/class-wpyar-i18n.php:232
+msgid "less than a minute"
+msgstr ""
+
+#. translators: %s: number of minutes
+#: includes/class-wpyar-i18n.php:237
+#, php-format
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of hours
+#: includes/class-wpyar-i18n.php:242
+#, php-format
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of days
+#: includes/class-wpyar-i18n.php:246
+#, php-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-wpyar-menus.php:378
+#: includes/class-wpyar-pages.php:100
 msgid "The app is not enabled for your role."
 msgstr ""
 
+#: includes/class-wpyar-menus.php:382
 msgid "This part is switched off for the app."
 msgstr ""
 
+#: includes/class-wpyar-menus.php:385
 msgid "This part is read-only in the app."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:426
 msgid "The settings must be a JSON object."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:430
 msgid "This section must be an object."
 msgstr ""
 
-msgid "Use a valid date in the form YYYY-MM-DD."
+#: includes/class-wpyar-notify.php:442
+#: includes/class-wpyar-sched.php:822
+msgid "Use a full web address starting with https://"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:446
+#: includes/class-wpyar-notify.php:749
 msgid "This is not a valid domain name."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:458
 msgid "Use at most 8 whole numbers of days between 0 and 365."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:472
 msgid "Use a list of order status slugs."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:477
 msgid "Unknown form source."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:483
 msgid "Use a number of attempts between 3 and 100."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:486
 msgid "Use a number of minutes between 1 and 1440."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:491
 msgid "Use a list of at most 50 reminders."
 msgstr ""
 
-msgid ""
-"Each reminder needs a title, a valid date and a repeat of none, monthly or "
-"yearly."
+#: includes/class-wpyar-notify.php:495
+msgid "Each reminder needs a title, a valid date and a repeat of none, monthly or yearly."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:511
 msgid "Use a list of user ids for a known notification type."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:764
+#: includes/class-wpyar-notify.php:772
 msgid "The expiry date could not be found automatically. Enter it by hand."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:778
+#: includes/class-wpyar-notify.php:1195
 msgid "Expiry date found."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1160
 msgid "Some settings are not valid."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1195
 msgid "The certificate could not be read. Enter the date by hand."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1319
 msgid "A new administrator is created"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1319
 msgid "Someone with full control was added. Check it was you."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1320
 msgid "A user is made an administrator"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1320
 msgid "An existing account gained full control."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1321
 msgid "An administrator signs in from a new network"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1321
 msgid "Catches a stolen password used from somewhere unusual."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1322
 msgid "A plugin or theme is installed, activated or deleted"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1322
 msgid "Unexpected code is the usual sign of a hack."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1323
 msgid "WordPress, plugin or theme files change (checked daily)"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1323
 msgid "A daily check compares files with their original versions."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1324
 msgid "The site address is changed"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1324
 msgid "A changed address can send visitors somewhere else."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1325
 msgid "Many failed sign-ins"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1325
 msgid "Looks like someone guessing passwords. Set the limits below."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1342
 msgid "Auto-detect"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1365
 msgid "Expiry dates"
 msgstr ""
 
-msgid ""
-"The app is told before your domain, hosting or SSL certificate runs out."
+#: includes/class-wpyar-notify.php:1365
+msgid "The app is told before your domain, hosting or SSL certificate runs out."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1366
 msgid "Send expiry reminders"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1367
 msgid "Domain name"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1367
 msgid "Leave empty to use this site."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1368
 msgid "Domain expires on"
 msgstr ""
 
-msgid ""
-"Auto-detect asks the public RDAP service. If it fails, enter the date by "
-"hand."
+#: includes/class-wpyar-notify.php:1368
+msgid "Auto-detect asks the public RDAP service. If it fails, enter the date by hand."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1370
 msgid "Hosting expires on"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1371
+msgid "Support contract ends on"
+msgstr ""
+
+#: includes/class-wpyar-notify.php:1372
+#: includes/class-wpyar-sched.php:857
 msgid "Read the SSL certificate automatically"
 msgstr ""
 
+#. translators: %s: date
+#: includes/class-wpyar-notify.php:1374
 msgid "No certificate date found yet."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1374
 #, php-format
 msgid "Current date: %s"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1375
 msgid "SSL expires on (used when automatic reading fails)"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1376
 msgid "Remind me this many days before"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1376
 msgid "Comma separated, for example 30, 7, 1, 0. Use 0 for the day itself."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1380
+#: includes/class-wpyar-notify.php:1381
 msgid "New WooCommerce order"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1384
 msgid "Tell me when an order has one of these statuses:"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1390
 msgid "WooCommerce is not active."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1398
 msgid "Forms"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1398
+#: includes/class-wpyar-notify.php:1399
 msgid "New form entry"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1406
 msgid "Other forms (wpyar_form_submitted hook)"
 msgstr ""
 
-msgid "New comment"
-msgstr ""
-
+#: includes/class-wpyar-notify.php:1417
 msgid "Only comments waiting for moderation"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1422
+msgid "New chat message from the dashboard"
+msgstr ""
+
+#: includes/class-wpyar-notify.php:1422
+msgid "Sends a notification to the app when you write to a device from the Chat tab."
+msgstr ""
+
+#: includes/class-wpyar-notify.php:1426
 msgid "Security rules"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1430
 msgid "The master switch for security alerts is on the Alerts tab."
 msgstr ""
 
-msgid ""
-"Anything with a date: a renewal, a licence, a tax deadline. It uses the same "
-"reminder days as above."
+#: includes/class-wpyar-notify.php:1440
+msgid "Anything with a date: a renewal, a licence, a tax deadline. It uses the same reminder days as above."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1455
+#: includes/class-wpyar-sched.php:717
 msgid "Does not repeat"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1456
+#: includes/class-wpyar-sched.php:720
 msgid "Every month"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1457
 msgid "Every year"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1462
+#: includes/class-wpyar-sched.php:783
+#: includes/class-wpyar-work.php:1353
 msgid "Title"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1463
 msgid "Date"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1464
+#: includes/class-wpyar-sched.php:786
 msgid "Repeat"
 msgstr ""
 
-msgid "Delete"
-msgstr ""
-
+#: includes/class-wpyar-notify.php:1474
 msgid "Save to add more empty rows."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1477
 msgid "Who receives what"
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1480
 msgid "No one has paired the app yet."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1482
 msgid "Leave a row empty to notify everyone who is allowed to see it."
 msgstr ""
 
+#: includes/class-wpyar-notify.php:1487
 msgid "Form entries"
 msgstr ""
 
+#: includes/class-wpyar-pages.php:116
 msgid "This menu entry does not exist."
 msgstr ""
 
+#: includes/class-wpyar-pages.php:122
 msgid "This page is switched off for the app."
 msgstr ""
 
+#: includes/class-wpyar-pages.php:125
 msgid "The app has its own screen for this part."
 msgstr ""
 
+#: includes/class-wpyar-pages.php:128
 msgid "Your account may not open this page."
 msgstr ""
 
+#: includes/class-wpyar-pages.php:131
 msgid "This page cannot be opened in the app."
 msgstr ""
 
+#: includes/class-wpyar-pages.php:185
 msgid "This link is wrong, used or expired."
 msgstr ""
 
+#: includes/class-wpyar-rest-content.php:213
 msgid "Post not found."
 msgstr ""
 
+#: includes/class-wpyar-rest-content.php:216
 msgid "You cannot edit this post."
 msgstr ""
 
+#: includes/class-wpyar-rest-content.php:249
 msgid "Restore the post first."
 msgstr ""
 
+#: includes/class-wpyar-rest-content.php:267
+#: includes/class-wpyar-work.php:857
 msgid "Unknown status."
 msgstr ""
 
+#: includes/class-wpyar-rest-content.php:277
 msgid "Bad date."
 msgstr ""
 
+#: includes/class-wpyar-rest-content.php:324
 msgid "You cannot delete this post."
 msgstr ""
 
+#: includes/class-wpyar-rest-content.php:327
 msgid "Already in the trash. Permanent delete is not available in the app."
 msgstr ""
 
+#: includes/class-wpyar-rest-content.php:349
 msgid "The post is not in the trash."
 msgstr ""
 
+#: includes/class-wpyar-rest-content.php:399
 msgid "Page not found."
 msgstr ""
 
+#: includes/class-wpyar-rest-content.php:454
+#: includes/class-wpyar-rest-woo.php:413
 msgid "Name is required."
 msgstr ""
 
+#: includes/class-wpyar-rest-content.php:519
 msgid "Send a multipart field named \"file\"."
 msgstr ""
 
-msgid "The file is too large."
-msgstr ""
-
+#: includes/class-wpyar-rest-content.php:641
+#: includes/class-wpyar-rest-content.php:681
 msgid "Comment not found."
 msgstr ""
 
+#: includes/class-wpyar-rest-content.php:666
 msgid "Use approve, unapprove, spam, trash or restore."
 msgstr ""
 
+#: includes/class-wpyar-rest-content.php:686
 msgid "Write a reply first."
 msgstr ""
 
+#: includes/class-wpyar-rest-content.php:704
 msgid "Could not save the reply."
 msgstr ""
 
-msgid "Message not found."
-msgstr ""
-
+#: includes/class-wpyar-rest-core.php:184
 msgid "Too many pairing attempts. Wait a few minutes."
 msgstr ""
 
-msgid "Device not found."
-msgstr ""
-
+#: includes/class-wpyar-rest-shop.php:119
+#: includes/class-wpyar-rest-woo.php:307
 msgid "Product not found."
 msgstr ""
 
+#: includes/class-wpyar-rest-shop.php:122
+#: includes/class-wpyar-rest-woo.php:310
 msgid "You cannot edit this product."
 msgstr ""
 
+#: includes/class-wpyar-rest-shop.php:157
 msgid "Variation not found."
 msgstr ""
 
+#: includes/class-wpyar-rest-shop.php:168
 msgid "A price cannot be negative."
 msgstr ""
 
+#: includes/class-wpyar-rest-shop.php:174
 msgid "The sale price cannot be above the regular price."
 msgstr ""
 
+#: includes/class-wpyar-rest-shop.php:245
 msgid "Customer not found."
 msgstr ""
 
+#: includes/class-wpyar-rest-shop.php:327
 msgid "Write a coupon code."
 msgstr ""
 
+#: includes/class-wpyar-rest-shop.php:330
 msgid "This code already exists."
 msgstr ""
 
+#: includes/class-wpyar-rest-shop.php:334
 msgid "Unknown coupon type."
 msgstr ""
 
+#: includes/class-wpyar-rest-shop.php:338
 msgid "The amount is not valid."
 msgstr ""
 
+#: includes/class-wpyar-rest-shop.php:395
 msgid "Unknown period."
 msgstr ""
 
+#: includes/class-wpyar-rest-woo.php:544
+#: includes/class-wpyar-rest-woo.php:597
 msgid "Unknown order status."
 msgstr ""
 
+#: includes/class-wpyar-rest-woo.php:567
 msgid "Order not found."
 msgstr ""
 
+#: includes/class-wpyar-rest-woo.php:599
 msgid "Changed from the ZeonYar app."
 msgstr ""
 
+#: includes/class-wpyar-rest-woo.php:646
 msgid "Write a note first."
 msgstr ""
 
-msgid "Expired"
+#: includes/class-wpyar-sched.php:140
+msgid "The request must be a JSON object."
 msgstr ""
 
+#: includes/class-wpyar-sched.php:144
+msgid "Write a title."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:150
+msgid "Pick a valid date and time."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:154
+msgid "Choose none, daily, weekly or monthly."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:157
+msgid "This device is not paired."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:525
+#: includes/class-wpyar-sched.php:547
+msgid "Some fields are not valid."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:555
+#: includes/class-wpyar-sched.php:565
+#: includes/class-wpyar-sched.php:577
+#: includes/class-wpyar-sched.php:696
+#: includes/class-wpyar-work.php:450
+#: includes/class-wpyar-work.php:534
+#: includes/class-wpyar-work.php:795
+#: includes/class-wpyar-work.php:854
+#: includes/class-wpyar-work.php:912
+#: includes/class-wpyar-work.php:1165
+#: includes/class-wpyar-work.php:1288
+msgid "Not found."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:655
+msgid "Unknown item."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:693
+msgid "Sent."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:694
+msgid "Could not send. Check that the device is still paired."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:695
+msgid "Write a title and pick a valid date and time."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:699
+msgid "Scheduled notifications"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:700
+msgid "Write a message and the app shows it at the time you pick."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:711
+msgid "Scheduled"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:713
+msgid "Failed"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:714
+#: includes/class-wpyar-work.php:1381
+msgid "Cancelled"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:718
+msgid "Every day"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:719
+msgid "Every week"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:724
+msgid "When"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:724
+msgid "Status"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:727
+#: includes/class-wpyar-sched.php:791
+msgid "All paired devices"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:732
+msgid "Send now"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:744
+#: includes/class-wpyar-work.php:1340
+msgid "Edit"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:750
+msgid "Nothing scheduled yet."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:752
+msgid "New scheduled notification"
+msgstr ""
+
+#. translators: %s: timezone name
+#: includes/class-wpyar-sched.php:767
+#, php-format
+msgid "Times use the site timezone (%s). WordPress sends the message when someone visits the site or when a real cron job calls wp-cron.php, so for exact timing set up a server cron job."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:785
+msgid "Date and time"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:791
+msgid "Send to"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:796
+msgid "Schedule"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:821
+msgid "Could not save. Try again."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:823
+msgid "Pick a valid date."
+msgstr ""
+
+#: includes/class-wpyar-sched.php:824
+#: includes/class-wpyar-sched.php:895
+msgid "days left"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:825
+#: includes/class-wpyar-sched.php:895
+msgid "days overdue"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:826
+#: includes/class-wpyar-sched.php:895
+#: includes/class-wpyar-ui.php:144
 msgid "Expires today"
 msgstr ""
 
+#: includes/class-wpyar-sched.php:827
+#: includes/class-wpyar-sched.php:889
+msgid "Add expiry date"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:838
+msgid "Close"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:840
+msgid "Expiry date"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:843
+msgid "Quick dates"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:845
+msgid "+1 month"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:846
+msgid "+6 months"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:847
+msgid "+1 year"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:848
+msgid "Renewed today"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:853
+msgid "Provider (optional)"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:855
+msgid "Renewal link (optional)"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:860
+msgid "Clear date"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:874
+msgid "Domain"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:875
+msgid "Hosting"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:876
+msgid "SSL certificate"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:877
+msgid "Support contract"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:899
+#: includes/class-wpyar-ui.php:137
+msgid "Not set"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:900
+msgid "OK"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:901
+msgid "Soon"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:902
+msgid "Overdue"
+msgstr ""
+
+#: includes/class-wpyar-sched.php:920
+msgid "Renew"
+msgstr ""
+
+#: includes/class-wpyar-ui.php:141
+msgid "Expired"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/class-wpyar-ui.php:146
 #, php-format
 msgid "%d day left"
 msgid_plural "%d days left"
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %s: time span like "5 mins"
+#: includes/class-wpyar-ui.php:245
 #, php-format
 msgid "%s ago"
 msgstr ""
 
-msgid "A user became administrator"
+#: includes/class-wpyar-work.php:303
+#: includes/class-wpyar-work.php:354
+#: includes/class-wpyar-work.php:446
+#: includes/class-wpyar-work.php:482
+msgid "Enter a title."
 msgstr ""
 
-msgid "Admin page blocked"
+#: includes/class-wpyar-work.php:798
+msgid "A paid or cancelled invoice cannot be edited."
 msgstr ""
 
-msgid "Admin page link failed"
+#: includes/class-wpyar-work.php:806
+msgid "This invoice number is already used."
 msgstr ""
 
-msgid "Admin page open denied"
+#: includes/class-wpyar-work.php:870
+msgid "This change is not allowed."
 msgstr ""
 
-msgid "Admin page opened in the app"
+#: includes/class-wpyar-work.php:880
+msgid "Add at least one line before sending."
 msgstr ""
 
-msgid "Admin page session started"
+#: includes/class-wpyar-work.php:915
+msgid "Only drafts and cancelled invoices can be deleted."
 msgstr ""
 
-msgid "An update needs a title."
+#: includes/class-wpyar-work.php:1235
+msgid "Unknown action."
 msgstr ""
 
-msgid "Attach a file"
+#: includes/class-wpyar-work.php:1264
+msgid "Your session expired. Reload the page."
 msgstr ""
 
-msgid "Back to conversations"
+#: includes/class-wpyar-work.php:1309
+#: includes/class-wpyar-work.php:1366
+msgid "Subtotal"
 msgstr ""
 
-msgid "Cancel"
+#: includes/class-wpyar-work.php:1311
+#: includes/class-wpyar-work.php:1364
+msgid "Discount"
 msgstr ""
 
-msgid "Chat"
+#: includes/class-wpyar-work.php:1314
+msgid "Tax"
 msgstr ""
 
-msgid "Chat message"
+#: includes/class-wpyar-work.php:1316
+#: includes/class-wpyar-work.php:1367
+msgid "Total"
 msgstr ""
 
-msgid "Choose a device to start chatting."
+#: includes/class-wpyar-work.php:1317
+msgid "Issued"
 msgstr ""
 
-msgid "Comment approved"
+#: includes/class-wpyar-work.php:1317
+msgid "Due"
 msgstr ""
 
-msgid "Comment deleted"
+#: includes/class-wpyar-work.php:1319
+msgid "Invoice"
 msgstr ""
 
-msgid "Comment marked as spam"
+#: includes/class-wpyar-work.php:1319
+#: includes/class-wpyar-work.php:1358
+msgid "Description"
 msgstr ""
 
-msgid "Comment moved to trash"
+#: includes/class-wpyar-work.php:1319
+#: includes/class-wpyar-work.php:1359
+msgid "Qty"
 msgstr ""
 
-msgid "Comment reply sent"
+#: includes/class-wpyar-work.php:1319
+#: includes/class-wpyar-work.php:1360
+msgid "Unit price"
 msgstr ""
 
-msgid "Comment restored"
+#: includes/class-wpyar-work.php:1319
+#: includes/class-wpyar-work.php:1361
+msgid "Amount"
 msgstr ""
 
-msgid "Comment set to pending"
+#: includes/class-wpyar-work.php:1319
+msgid "Print"
 msgstr ""
 
-msgid "Conversation"
+#: includes/class-wpyar-work.php:1331
+msgid "Checklists"
 msgstr ""
 
-msgid "Could not load the conversation. Retrying..."
+#: includes/class-wpyar-work.php:1332
+msgid "Invoices"
 msgstr ""
 
-msgid "Coupon created"
+#: includes/class-wpyar-work.php:1333
+msgid "New checklist"
 msgstr ""
 
-msgid "Daily summary"
+#: includes/class-wpyar-work.php:1334
+msgid "Checklist title"
 msgstr ""
 
-msgid "Delete this message?"
+#: includes/class-wpyar-work.php:1335
+msgid "Create"
 msgstr ""
 
-msgid "Device paired"
+#: includes/class-wpyar-work.php:1336
+msgid "Add an item"
 msgstr ""
 
-msgid "Device removed"
+#: includes/class-wpyar-work.php:1337
+msgid "Add"
 msgstr ""
 
-msgid "Enter sends, Shift+Enter adds a new line."
+#: includes/class-wpyar-work.php:1342
+msgid "Delete for good?"
 msgstr ""
 
-msgid "Expiry reminder"
+#: includes/class-wpyar-work.php:1344
+msgid "Move up"
 msgstr ""
 
-msgid "Failed sign-in attempts"
+#: includes/class-wpyar-work.php:1345
+msgid "Move down"
 msgstr ""
 
-msgid "File not found."
+#: includes/class-wpyar-work.php:1346
+msgid "Note"
 msgstr ""
 
-msgid "Form message"
+#: includes/class-wpyar-work.php:1347
+msgid "Item"
 msgstr ""
 
-msgid "Give the update card a title."
+#: includes/class-wpyar-work.php:1348
+msgid "No checklists yet. Create the first one above."
 msgstr ""
 
-msgid "Load earlier messages"
+#: includes/class-wpyar-work.php:1349
+msgid "No items yet."
 msgstr ""
 
-msgid "Media uploaded"
+#: includes/class-wpyar-work.php:1350
+msgid "No invoices yet."
 msgstr ""
 
-msgid "Message"
+#: includes/class-wpyar-work.php:1351
+msgid "New invoice"
 msgstr ""
 
-msgid "New administrator account"
+#: includes/class-wpyar-work.php:1352
+msgid "Number"
 msgstr ""
 
-msgid "New chat message from the dashboard"
+#: includes/class-wpyar-work.php:1354
+msgid "Currency"
 msgstr ""
 
-msgid "New order"
+#: includes/class-wpyar-work.php:1355
+msgid "Issue date"
 msgstr ""
 
-msgid "No file was sent."
+#: includes/class-wpyar-work.php:1356
+msgid "Due date"
 msgstr ""
 
-msgid "No messages yet"
+#: includes/class-wpyar-work.php:1357
+msgid "Lines"
 msgstr ""
 
-msgid "No messages yet. Say hello to start the conversation."
+#: includes/class-wpyar-work.php:1362
+msgid "Add a line"
 msgstr ""
 
-msgid "No paired devices yet. Pair the app from the Overview tab, then you can chat with its owner here."
+#: includes/class-wpyar-work.php:1363
+msgid "Remove line"
 msgstr ""
 
-msgid "Open file"
+#: includes/class-wpyar-work.php:1365
+msgid "Tax %"
 msgstr ""
 
-msgid "Order status changed"
+#: includes/class-wpyar-work.php:1368
+msgid "Save draft"
 msgstr ""
 
-msgid "Pairing code created"
+#: includes/class-wpyar-work.php:1369
+msgid "Save changes"
 msgstr ""
 
-msgid "Pairing failed"
+#: includes/class-wpyar-work.php:1370
+msgid "Send to client"
 msgstr ""
 
-msgid "Photo"
+#: includes/class-wpyar-work.php:1371
+msgid "Mark paid"
 msgstr ""
 
-msgid "Plugin activated"
+#: includes/class-wpyar-work.php:1372
+msgid "Cancel invoice"
 msgstr ""
 
-msgid "Plugin deleted"
+#: includes/class-wpyar-work.php:1373
+msgid "Back to draft"
 msgstr ""
 
-msgid "Post created"
+#: includes/class-wpyar-work.php:1374
+msgid "Print view"
 msgstr ""
 
-msgid "Post deleted"
+#: includes/class-wpyar-work.php:1375
+msgid "Back to list"
 msgstr ""
 
-msgid "Post moved to trash"
+#: includes/class-wpyar-work.php:1377
+msgid "Something went wrong. Try again."
 msgstr ""
 
-msgid "Post updated"
+#: includes/class-wpyar-work.php:1378
+msgid "Draft"
 msgstr ""
 
-msgid "Product created"
+#: includes/class-wpyar-work.php:1380
+msgid "Paid"
 msgstr ""
 
-msgid "Product deleted"
+#: includes/class-wpyar-work.php:1382
+msgid "done"
 msgstr ""
 
-msgid "Product moved to trash"
+#: includes/class-wpyar-work.php:1383
+msgid "of"
 msgstr ""
 
-msgid "Product updated"
+#: includes/class-wpyar-work.php:1384
+msgid "Drafts are hidden from the app. Sending shows the invoice to the client."
 msgstr ""
 
-msgid "Product variation updated"
+#: includes/class-wpyar-work.php:1467
+msgid "App notifications"
 msgstr ""
 
-msgid "Reminder"
+#: includes/class-wpyar-work.php:1468
+msgid "Notify the app when a checklist is created"
 msgstr ""
 
-msgid "Remove the attached file"
+#: includes/class-wpyar-work.php:1469
+msgid "Notify the app when a checklist item is ticked"
 msgstr ""
 
-msgid "Send"
+#: includes/class-wpyar-work.php:1473
+msgid "This page needs JavaScript."
 msgstr ""
 
-msgid "Send as a highlighted update card"
+#. dynamic WPyar_Notify::msg() strings
+msgid "Connect"
 msgstr ""
 
-msgid "Sending..."
+msgid "%d failed sign-in attempts in the last hour"
 msgstr ""
 
-msgid "Sends a notification to the app when you write to a device from the Chat tab."
+msgid "WordPress: %1$d · Plugins: %2$d"
 msgstr ""
 
-msgid "Sent"
+msgid "Updates are waiting"
 msgstr ""
 
-msgid "Talk to the people who use the app: messages, files and update cards."
+msgid "ZeonYar test message"
 msgstr ""
 
-msgid "That file is too large."
+msgid "Security alerts (new administrator, failed sign-ins, waiting updates)"
 msgstr ""
 
-msgid "The app can only send text messages."
+msgid "Failed sign-ins per hour before an alert"
 msgstr ""
 
-msgid "The file could not be stored."
+msgid "New order #%s"
 msgstr ""
 
-msgid "The file is empty."
+msgid "New comment from %s"
 msgstr ""
 
-msgid "The message could not be deleted."
+msgid "New form message"
 msgstr ""
 
-msgid "The message could not be saved."
+msgid "Low stock: %s"
 msgstr ""
 
-msgid "The message could not be sent. Try again."
+msgid "Store, forms and comments"
 msgstr ""
 
-msgid "The message is empty."
+msgid "%1$d failed sign-in attempts in %2$d minutes"
 msgstr ""
 
-msgid "The upload folder is not writable."
+msgid "Last network: %s"
 msgstr ""
 
-msgid "Theme switched"
+msgid "%1$s signed in from a new network (%2$s)"
 msgstr ""
 
-msgid "This file type is not allowed."
+msgid "New country: %s"
 msgstr ""
 
-msgid "This message was deleted."
+msgid "Administrator sign-in from a new network"
 msgstr ""
 
-msgid "Today"
+msgid "Plugin installed"
 msgstr ""
 
-msgid "Too many messages. Try again in a minute."
+msgid "Theme installed"
 msgstr ""
 
-msgid "Update"
+msgid "Theme activated"
 msgstr ""
 
-msgid "Update card"
+msgid "Theme deleted"
 msgstr ""
 
-msgid "Update title"
+msgid "The site address was changed"
 msgstr ""
 
-msgid "Write a message..."
+msgid "Now: %s"
 msgstr ""
 
-msgid "Yes, delete"
+msgid "Files changed"
 msgstr ""
 
-msgid "Yesterday"
+msgid "Changed: %s"
 msgstr ""
 
-msgid "You"
-msgstr ""
-
-msgid "You can only delete messages sent from the dashboard."
-msgstr ""
-
-msgid "You can only delete your own messages."
-msgstr ""
-
-msgid "unread"
-msgstr ""
-
-
-msgid "Attachment"
-msgstr ""
-
-msgid "Bad or expired code"
-msgstr ""
-
-msgid "Chat messages"
-msgstr ""
-
-msgid "Code already used"
-msgstr ""
-
-msgid "Comment"
-msgstr ""
-
-msgid "Coupon"
-msgstr ""
-
-msgid "Order"
-msgstr ""
-
-msgid "Post"
-msgstr ""
-
-msgid "Product"
-msgstr ""
-
-msgid "Variation"
-msgstr ""
-
-msgid "less than a minute"
-msgstr ""
-
-msgid "%s minute"
-msgid_plural "%s minutes"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "%s hour"
-msgid_plural "%s hours"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "%s day"
-msgid_plural "%s days"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "The request must be a JSON object."
-msgstr ""
-
-msgid "Write a title."
-msgstr ""
-
-msgid "Pick a valid date and time."
-msgstr ""
-
-msgid "Choose none, daily, weekly or monthly."
-msgstr ""
-
-msgid "This device is not paired."
-msgstr ""
-
-msgid "Some fields are not valid."
-msgstr ""
-
-msgid "Sent."
-msgstr ""
-
-msgid "Could not send. Check that the device is still paired."
-msgstr ""
-
-msgid "Write a title and pick a valid date and time."
-msgstr ""
-
-msgid "Scheduled notifications"
-msgstr ""
-
-msgid "Write a message and the app shows it at the time you pick."
-msgstr ""
-
-msgid "Scheduled"
-msgstr ""
-
-msgid "Failed"
-msgstr ""
-
-msgid "Every day"
-msgstr ""
-
-msgid "Every week"
-msgstr ""
-
-msgid "When"
-msgstr ""
-
-msgid "Status"
-msgstr ""
-
-msgid "All paired devices"
-msgstr ""
-
-msgid "Send now"
-msgstr ""
-
-msgid "Nothing scheduled yet."
-msgstr ""
-
-msgid "New scheduled notification"
-msgstr ""
-
-msgid "Times use the site timezone (%s). WordPress sends the message when someone visits the site or when a real cron job calls wp-cron.php, so for exact timing set up a server cron job."
-msgstr ""
-
-msgid "Date and time"
-msgstr ""
-
-msgid "Send to"
-msgstr ""
-
-msgid "Schedule"
+msgid "Domain, hosting and SSL"
 msgstr ""
 
 msgid "Edit dates"
@@ -1253,100 +2413,7 @@ msgstr ""
 msgid "Used when automatic reading is off or fails."
 msgstr ""
 
-msgid "App notifications"
-msgstr ""
-
-msgid "Notify the app when a checklist is created"
-msgstr ""
-
-msgid "Notify the app when a checklist item is ticked"
-msgstr ""
-
-msgid "Write the update text first."
-msgstr ""
-
-msgid "Expiry dates saved."
-msgstr ""
-
-msgid "Web app (iPhone):"
-msgstr ""
-
-msgid "iPhone / iPad"
-msgstr ""
-
-msgid "Scan with the Camera app, then add it to the Home Screen"
-msgstr ""
-
-msgid "Scan with the iPhone Camera"
-msgstr ""
-
-msgid "It opens the web app in Safari."
-msgstr ""
-
-msgid "Add to Home Screen"
-msgstr ""
-
-msgid "Tap Share, then Add to Home Screen."
-msgstr ""
-
-msgid "Open ZeonYar from the Home Screen"
-msgstr ""
-
-msgid "Scan the other QR above or type the code. The code expires in 10 minutes."
-msgstr ""
-
-msgid "%d new message from the app"
-msgstr ""
-
-msgid "%d new messages from the app"
-msgstr ""
-
-msgid "Open Chat"
-msgstr ""
-
-msgid "New message from the app"
-msgstr ""
-
 msgid "+%d more"
-msgstr ""
-
-msgid "Chat found"
-msgstr ""
-
-msgid "Checklist"
-msgstr ""
-
-msgid "Connected as @%s"
-msgstr ""
-
-msgid "Could not reach the service."
-msgstr ""
-
-msgid "Detect chat id"
-msgstr ""
-
-msgid "Hide token"
-msgstr ""
-
-msgid "How to connect (2 minutes)"
-msgstr ""
-
-msgid "In Telegram (or Bale) open @BotFather (or @botfather) and create a bot. Copy the token it gives you."
-msgstr ""
-
-msgid "More events"
-msgstr ""
-
-msgid "No bot token is saved."
-msgstr ""
-
-msgid "No messages yet. Open the bot (@%s), send it /start, then press Detect again."
-msgstr ""
-
-msgid "Not connected: %s"
-msgstr ""
-
-msgid "Open ZeonYar"
 msgstr ""
 
 msgid "Open comment"
@@ -1358,38 +2425,53 @@ msgstr ""
 msgid "Open product"
 msgstr ""
 
-msgid "Open your bot and send it /start (or add it to a group and write there)."
-msgstr ""
-
-msgid "Paste the bot token first."
-msgstr ""
-
-msgid "Paste the token below and save. You will see \"Connected as\" with your bot name."
-msgstr ""
-
-msgid "Press \"Detect chat id\". Then save and press \"Send a test message\"."
-msgstr ""
-
-msgid "Save the token and chat id, then you can send a test message."
-msgstr ""
-
-msgid "Show token"
-msgstr ""
-
 msgid "Switch the service on and save the token and chat id first."
 msgstr ""
 
-msgid "The test message could not be sent: %s"
-msgstr ""
-
-msgid "Update cards"
-msgstr ""
-
-msgid "What to send"
-msgstr ""
-
-msgid "Working…"
-msgstr ""
-
 msgid "Your alerts will arrive here."
+msgstr ""
+
+msgid "%1$s. Provider: %2$s"
+msgstr ""
+
+msgid "%1$s. Renew: %2$s"
+msgstr ""
+
+msgid "Update: %s"
+msgstr ""
+
+msgid "%s has expired"
+msgstr ""
+
+msgid "%s expires today"
+msgstr ""
+
+msgid "%s expires tomorrow"
+msgstr ""
+
+msgid "%1$s expires in %2$d days"
+msgstr ""
+
+msgid "Expiry date: %s"
+msgstr ""
+
+msgid "Reminder: %s is today"
+msgstr ""
+
+msgid "Reminder: %s is tomorrow"
+msgstr ""
+
+msgid "Reminder: %1$s in %2$d days"
+msgstr ""
+
+msgid "Date: %s"
+msgstr ""
+
+msgid "New message"
+msgstr ""
+
+msgid "Security alert"
+msgstr ""
+
+msgid "Project update"
 msgstr ""

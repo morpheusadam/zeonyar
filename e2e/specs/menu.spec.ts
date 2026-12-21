@@ -15,6 +15,8 @@ test.describe("hamburger menu", () => {
       await expect(page.locator(".wy-menu.is-open")).toHaveCount(1);
       await page.locator(".wy-menu__back").click({ position: { x: 20, y: 40 } });
       await expect(page.locator(".wy-menu.is-open")).toHaveCount(0);
+      // wait out the close transition (visibility flips after 0.3s) before reopening
+      await expect(page.locator(".wy-menu")).toBeHidden();
     }
   });
 

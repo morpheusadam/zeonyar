@@ -184,7 +184,8 @@ class WPyar_Chat {
 		global $wpdb;
 		$t = self::table();
 		$d = WPyar_DB::table( 'devices' );
-		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$t} c INNER JOIN {$d} d ON d.id = c.device_id AND d.revoked_at IS NULL WHERE c.sender = 'app' AND c.read_at IS NULL AND c.deleted_at IS NULL" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared
+		// Table names come from $wpdb->prefix via WPyar_DB::table(); no user input.
+		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$t} c INNER JOIN {$d} d ON d.id = c.device_id AND d.revoked_at IS NULL WHERE c.sender = 'app' AND c.read_at IS NULL AND c.deleted_at IS NULL" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
 
 	/**
@@ -889,7 +890,7 @@ class WPyar_Chat {
 	 */
 	public static function app_delete( $req ) {
 		$row = self::get( (int) $req['id'] );
-		if ( ! $row || (int) $row['device_id'] !== self::dev_id() ) {
+		if ( ! $row || self::dev_id() !== (int) $row['device_id'] ) {
 			return new WP_Error( 'wpyar_chat_missing', __( 'Message not found.', 'wpyar' ), array( 'status' => 404 ) );
 		}
 		if ( 'app' !== $row['sender'] ) {
@@ -924,7 +925,7 @@ class WPyar_Chat {
 	 */
 	public static function app_file( $req ) {
 		$row = self::get( (int) $req['id'] );
-		if ( ! $row || (int) $row['device_id'] !== self::dev_id() ) {
+		if ( ! $row || self::dev_id() !== (int) $row['device_id'] ) {
 			return new WP_Error( 'wpyar_chat_missing', __( 'File not found.', 'wpyar' ), array( 'status' => 404 ) );
 		}
 		return self::file_response( $row );
@@ -1281,7 +1282,11 @@ class WPyar_Chat {
 			return;
 		}
 		$n = self::unread_total();
-		echo '<div class="notice notice-info" data-wpyar-unread-notice' . ( $n ? '' : ' hidden' ) . '><p><strong data-wpyar-unread-text>' . esc_html( sprintf( 1 === $n ? __( '%d new message from the app', 'wpyar' ) : __( '%d new messages from the app', 'wpyar' ), $n ) ) . '</strong> <a href="' . esc_url( admin_url( 'admin.php?page=wpyar&tab=chat' ) ) . '">' . esc_html__( 'Open Chat', 'wpyar' ) . '</a></p></div>';
+		/* translators: %d: number of unread chat messages. */
+		$one = __( '%d new message from the app', 'wpyar' );
+		/* translators: %d: number of unread chat messages. */
+		$many = __( '%d new messages from the app', 'wpyar' );
+		echo '<div class="notice notice-info" data-wpyar-unread-notice' . ( $n ? '' : ' hidden' ) . '><p><strong data-wpyar-unread-text>' . esc_html( sprintf( 1 === $n ? $one : $many, $n ) ) . '</strong> <a href="' . esc_url( admin_url( 'admin.php?page=wpyar&tab=chat' ) ) . '">' . esc_html__( 'Open Chat', 'wpyar' ) . '</a></p></div>';
 	}
 
 	/**
@@ -1314,7 +1319,9 @@ class WPyar_Chat {
 		if ( ! self::admin_can() ) {
 			return;
 		}
-		$one   = __( '%d new message from the app', 'wpyar' );
+		/* translators: %d: number of unread chat messages. */
+		$one = __( '%d new message from the app', 'wpyar' );
+		/* translators: %d: number of unread chat messages. */
 		$many  = __( '%d new messages from the app', 'wpyar' );
 		$notif = __( 'New message from the app', 'wpyar' );
 		?>

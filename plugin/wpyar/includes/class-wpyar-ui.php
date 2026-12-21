@@ -65,16 +65,16 @@ class WPyar_UI {
 	/**
 	 * One inline SVG icon (decorative).
 	 *
-	 * @param string $name  Icon key.
-	 * @param string $class Extra CSS class.
+	 * @param string $name      Icon key.
+	 * @param string $css_class Extra CSS class.
 	 * @return string Trusted markup.
 	 */
-	public static function icon( $name, $class = '' ) {
+	public static function icon( $name, $css_class = '' ) {
 		$p = self::paths();
 		if ( ! isset( $p[ $name ] ) ) {
 			return '';
 		}
-		return '<svg class="wpyar-ic' . ( '' !== $class ? ' ' . esc_attr( $class ) : '' ) . '" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $p[ $name ] . '</svg>';
+		return '<svg class="wpyar-ic' . ( '' !== $css_class ? ' ' . esc_attr( $css_class ) : '' ) . '" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $p[ $name ] . '</svg>';
 	}
 
 	/**

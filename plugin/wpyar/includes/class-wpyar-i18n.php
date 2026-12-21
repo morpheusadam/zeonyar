@@ -58,7 +58,7 @@ class WPyar_I18n {
 			return;
 		}
 		$loc = self::locale();
-		if ( $loc === get_locale() ) {
+		if ( get_locale() === $loc ) {
 			return;
 		}
 		unload_textdomain( 'wpyar' );

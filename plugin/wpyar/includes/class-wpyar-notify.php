@@ -100,10 +100,8 @@ class WPyar_Notify {
 	}
 
 	/**
-	 * Pick one locale out of a message (or return a plain string).
+	 * Site locale reduced to fa|en.
 	 *
-	 * @param mixed  $m   Message array or string.
-	 * @param string $loc fa|en.
 	 * @return string
 	 */
 	public static function site_loc() {
@@ -130,13 +128,20 @@ class WPyar_Notify {
 	 * @return array{fa:string,en:string}
 	 */
 	public static function plural( $one, $many, $n, ...$args ) {
-		$en = (int) $n === 1 ? $one : $many;
+		$en = 1 === (int) $n ? $one : $many;
 		return array(
 			'fa' => vsprintf( self::tr( $one, 'fa' ), $args ),
 			'en' => vsprintf( $en, $args ),
 		);
 	}
 
+	/**
+	 * Pick one locale out of a message (or return a plain string).
+	 *
+	 * @param mixed  $m   Message array or string.
+	 * @param string $loc fa|en.
+	 * @return string
+	 */
 	public static function pick( $m, $loc ) {
 		return is_array( $m ) ? (string) ( $m[ $loc ] ?? '' ) : (string) $m;
 	}
@@ -1072,7 +1077,8 @@ class WPyar_Notify {
 		}
 		$out = array();
 		foreach ( wc_get_order_statuses() as $k => $label ) {
-			$out[ 0 === strpos( $k, 'wc-' ) ? substr( $k, 3 ) : $k ] = $label;
+			$key         = 0 === strpos( $k, 'wc-' ) ? substr( $k, 3 ) : $k;
+			$out[ $key ] = $label;
 		}
 		return $out;
 	}

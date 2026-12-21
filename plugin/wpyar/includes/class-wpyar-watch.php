@@ -214,7 +214,7 @@ class WPyar_Watch {
 			return;
 		}
 		$tokens = array( self::fingerprint( $net ) );
-		$cc     = isset( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ? strtoupper( substr( preg_replace( '/[^A-Za-z]/', '', wp_unslash( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ), 0, 2 ) ) : '';
+		$cc     = isset( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ? strtoupper( substr( preg_replace( '/[^A-Za-z]/', '', sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ) ), 0, 2 ) ) : '';
 		if ( 2 === strlen( $cc ) ) {
 			$tokens[] = 'c:' . $cc;
 		}
@@ -310,14 +310,14 @@ class WPyar_Watch {
 	/**
 	 * Site address (siteurl/home) changed.
 	 *
-	 * @param mixed $old Old value.
-	 * @param mixed $new New value.
+	 * @param mixed $old       Old value.
+	 * @param mixed $new_value New value.
 	 */
-	public static function on_url_change( $old, $new ) {
-		if ( (string) $old === (string) $new || ! self::enabled( 'url_change' ) || ! self::once( 'url_' . $new, 300 ) ) {
+	public static function on_url_change( $old, $new_value ) {
+		if ( (string) $old === (string) $new_value || ! self::enabled( 'url_change' ) || ! self::once( 'url_' . $new_value, 300 ) ) {
 			return;
 		}
-		self::raise( WPyar_Notify::msg( 'The site address was changed' ), WPyar_Notify::msg( 'Now: %s', (string) esc_url_raw( (string) $new ) ), 'critical' );
+		self::raise( WPyar_Notify::msg( 'The site address was changed' ), WPyar_Notify::msg( 'Now: %s', (string) esc_url_raw( (string) $new_value ) ), 'critical' );
 	}
 
 	/* ------------------------------------------------------------------ integrity */
@@ -404,7 +404,7 @@ class WPyar_Watch {
 		$bad = self::core_modified();
 		if ( is_array( $bad ) ) {
 			$sig = $bad ? md5( implode( '|', $bad ) ) : '';
-			if ( $sig !== (string) get_option( self::CORE_SIG, '' ) ) {
+			if ( (string) get_option( self::CORE_SIG, '' ) !== $sig ) {
 				update_option( self::CORE_SIG, $sig, false );
 				if ( $bad ) {
 					$changed[] = 'core';

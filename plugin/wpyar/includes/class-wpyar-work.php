@@ -1454,6 +1454,11 @@ class WPyar_Work {
 		exit;
 	}
 
+	/**
+	 * Render the Work tab.
+	 *
+	 * @return void
+	 */
 	public static function render_tab() {
 		?>
 		<form class="wpyar-card wpyar-work-notify" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-bottom:16px;padding:14px 16px">
