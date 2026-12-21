@@ -16,7 +16,7 @@ jobs:
   build:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -39,7 +39,7 @@ jobs:
       # app/ui has a path dependency on ../../../sotun-wpyar (public repo), a sibling of the checkout.
       - name: Fetch sotun-wpyar sibling
         shell: bash
-        run: git clone --depth 1 https://github.com/morpheusadam/sotun.git "$GITHUB_WORKSPACE/../sotun-wpyar"
+        run: git clone --depth 1 -b feat/wpyar https://github.com/morpheusadam/sotun.git "$GITHUB_WORKSPACE/../sotun-wpyar"
 
       - name: Linux system libraries
         if: matrix.os == 'ubuntu-22.04'

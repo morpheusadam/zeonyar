@@ -16,13 +16,13 @@ env:
 jobs:
   ios:
     runs-on: macos-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
       # app/ui has a path dependency on ../../../sotun-wpyar (public repo), a sibling of the checkout.
       - name: Fetch sotun-wpyar sibling
-        run: git clone --depth 1 https://github.com/morpheusadam/sotun.git "$GITHUB_WORKSPACE/../sotun-wpyar"
+        run: git clone --depth 1 -b feat/wpyar https://github.com/morpheusadam/sotun.git "$GITHUB_WORKSPACE/../sotun-wpyar"
 
       - uses: dtolnay/rust-toolchain@stable
         with:
