@@ -64,7 +64,9 @@ You need two parts: the plugin on your site and the app on your phone.
 
 - **Android:** download `zeonyar-1.0.0.apk` from the Releases page and open it. Your phone may ask once to allow installs from your browser or file manager.
 - **iPhone:** a native iOS install needs a paid Apple developer account, so ZeonYar runs as an installable web app. Open `https://YOURSITE/wpyar-app/` in Safari, tap Share, then **Add to Home Screen**. Step by step: [docs/install-iphone.md](docs/install-iphone.md). An unsigned `.ipa` is also attached to each release for people who sideload.
-- **Desktop:** Windows, macOS and Linux builds are produced by CI and attached to the release.
+- **Windows:** download `ZeonYar_1.0.0_x64-setup.exe` or `ZeonYar_1.0.0_x64_en-US.msi`. The installer is unsigned, so SmartScreen may warn you: click **More info**, then **Run anyway**.
+- **macOS:** download `ZeonYar_1.0.0_aarch64.dmg` (Apple silicon) or `ZeonYar_1.0.0_x64.dmg` (Intel). The app is unsigned: right-click it, choose **Open**, then confirm.
+- **Linux:** built by CI and attached to the release when available.
 
 Check downloads against `SHA256SUMS` on the same page.
 

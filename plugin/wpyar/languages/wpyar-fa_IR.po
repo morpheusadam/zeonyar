@@ -12,12 +12,12 @@ msgstr ""
 #. Plugin Name of the plugin
 #: wpyar.php:3
 msgid "ZeonYar Connect"
-msgstr ""
+msgstr "زئون‌یار کانکت"
 
 #. Description of the plugin
 #: wpyar.php:4
 msgid "Companion plugin for the ZeonYar mobile app: QR pairing, per-device tokens, REST API, notifications queue."
-msgstr ""
+msgstr "افزونه همراه برنامه موبایل ZeonYar: جفت‌سازی با QR، توکن جداگانه برای هر دستگاه، REST API و صف اعلان‌ها."
 
 #: includes/class-wpyar-admin.php:74 includes/class-wpyar-admin.php:90
 #: includes/class-wpyar-admin.php:132 includes/class-wpyar-admin.php:211

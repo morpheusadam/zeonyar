@@ -15,12 +15,15 @@ First public release of ZeonYar: a free, open-source WordPress and WooCommerce a
 |---|---|
 | `zeonyar-1.0.0.apk` | Android app (Android 7.0+) |
 | `zeonyar-connect.zip` | WordPress plugin (ZeonYar Connect), install via Plugins > Add New > Upload; the iPhone web app is bundled in it |
+| `ZeonYar_1.0.0_x64-setup.exe`, `ZeonYar_1.0.0_x64_en-US.msi` | Windows desktop app (unsigned) |
+| `ZeonYar_1.0.0_aarch64.dmg`, `ZeonYar_1.0.0_x64.dmg` | macOS desktop app, Apple silicon and Intel (unsigned) |
 | `SHA256SUMS` | Checksums: `sha256sum -c SHA256SUMS` |
 
 ### Install
 1. Upload and activate the plugin, then open **ZeonYar > Connect**.
 2. Android: install the APK, open the app and scan the QR code. iPhone: scan the iPhone QR with the Camera and add the page to your Home Screen.
 
+3. Windows and macOS builds are unsigned. Windows: SmartScreen shows a warning, click **More info**, then **Run anyway**. macOS: right-click the app, choose **Open**, then confirm.
 ### Requirements
 WordPress 6.4+, PHP 8.1+, Android 7.0+ or iOS 16.4+ (Safari). WooCommerce is optional.
 
