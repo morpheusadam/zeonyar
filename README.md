@@ -147,3 +147,15 @@ Bug reports and pull requests are welcome through [GitHub issues](https://github
 ## License
 
 Released under the [GPL-2.0-or-later](LICENSE) license.
+
+<!-- jala:footer:start -->
+---
+
+### Connect & support
+
+- Website: [bineret.com](https://bineret.com)
+- Telegram: [@Bineretweb](https://t.me/Bineretweb)
+- GitHub: [@morpheusadam](https://github.com/morpheusadam)
+
+If this project is useful to you, a star helps other people find it.
+<!-- jala:footer:end -->
