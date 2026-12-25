@@ -4,7 +4,7 @@ members = ["core", "ui", "native", "plugins/keystore", "plugins/biometric", "plu
 
 [workspace.package]
 edition = "2021"
-version = "1.0.0"
+version = "1.1.0"
 license = "GPL-2.0-or-later"
 publish = false
 

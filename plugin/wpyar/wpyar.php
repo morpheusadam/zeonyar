@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZeonYar Connect
  * Description: Companion plugin for the ZeonYar mobile app: QR pairing, per-device tokens, REST API, notifications queue.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires PHP: 8.1
  * Requires at least: 6.4
  * License: GPL-2.0-or-later
@@ -16,8 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WPYAR_VERSION', '1.0.0' );
-define( 'WPYAR_APP_VERSION', '1.0.0' );
+define( 'WPYAR_VERSION', '1.1.0' );
+define( 'WPYAR_APP_VERSION', '1.1.0' );
 define( 'WPYAR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WPYAR_URL', plugin_dir_url( __FILE__ ) );
 define( 'WPYAR_NS', 'wpyar/v1' );
