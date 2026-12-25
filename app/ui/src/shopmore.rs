@@ -33,6 +33,10 @@ const DEMO_SALES: &str = r#"{"period":"week","currency":"GBP","total":"1284.50",
 const DEMO_TOP: &str = r#"{"days":30,"currency":"GBP","items":[
 {"id":31,"name":"Copper pipe 15mm","quantity":48,"revenue":408},{"id":32,"name":"Boiler pressure valve","quantity":21,"revenue":399},{"id":33,"name":"Drain rod set","quantity":9,"revenue":315}]}"#;
 
+const DEMO_FX: &str = r#"{"currency":"USD","shop":"IRT","rate":71500,"round":1000,"linked":42,"log":[
+{"t":"2026-12-01","rate":64800,"updated":40},{"t":"2026-12-06","rate":66200,"updated":41},{"t":"2026-12-11","rate":65900,"updated":41},
+{"t":"2026-12-16","rate":68400,"updated":42},{"t":"2026-12-21","rate":70100,"updated":42},{"t":"2026-12-25","rate":71500,"updated":42}]}"#;
+
 #[derive(Clone, Copy, PartialEq)]
 enum St {
     Loading,
@@ -438,7 +442,6 @@ pub fn Reports(lang: RwSignal<Lang>, back: Callback<()>) -> impl IntoView {
     let period = RwSignal::new(1_usize);
     let report: RwSignal<Option<sd::SalesReport>> = RwSignal::new(None);
     let top: RwSignal<Vec<sd::TopProduct>> = RwSignal::new(Vec::new());
-    let sel: RwSignal<Option<usize>> = RwSignal::new(None);
     let st = RwSignal::new(St::Loading);
     let err = RwSignal::new(String::new());
     let st2 = RwSignal::new(St::Loading);
@@ -479,42 +482,23 @@ pub fn Reports(lang: RwSignal<Lang>, back: Callback<()>) -> impl IntoView {
                     (_, None) => state_view(l, Shell::Loading, "", "trend", "sm.rp.none", retry),
                     (_, Some(r)) if r.points.is_empty() && r.orders == 0 => state_view(l, Shell::Empty, "", "trend", "sm.rp.none", retry),
                     (_, Some(r)) => {
-                        let heights = sd::bar_heights(&r.points);
                         let cur = r.currency.clone();
-                        let cur2 = cur.clone();
-                        let pts = r.points.clone();
-                        let n = pts.len();
-                        let first = pts.first().map(|p| day(l, &p.date)).unwrap_or_default();
-                        let last = pts.last().map(|p| day(l, &p.date)).unwrap_or_default();
-                        let pts_r = pts.clone();
-                        let cur_i = move || sel.get().filter(|i| *i < n).unwrap_or(n.saturating_sub(1));
+                        let vals: Vec<f64> = r.points.iter().map(|p| p.total).collect();
+                        let labels: Vec<String> = r.points.iter().map(|p| day(l, &p.date)).collect();
+                        let fmt = Callback::new(move |v: f64| money(l, &format!("{v:.2}"), &cur));
                         view! {
                             <section class="wy-card">
                                 <div class="wy-row-flex">
                                     <span>
                                         <span class="wy-t-footnote wy-muted">{t(l, "sm.rp.total")}</span>
-                                        <span class="wy-t-title2 wy-sm-kpi">{money(l, &format!("{:.2}", r.total), &cur)}</span>
+                                        <span class="wy-t-title2 wy-sm-kpi">{money(l, &format!("{:.2}", r.total), &r.currency)}</span>
                                     </span>
                                     <span>
                                         <span class="wy-t-footnote wy-muted">{t(l, "sm.rp.orders")}</span>
                                         <span class="wy-t-title2 wy-sm-kpi">{num(l, &r.orders.to_string())}</span>
                                     </span>
                                 </div>
-                                {(n > 0).then(|| view! {
-                                    <div class="wy-sm-readout" aria-live="polite"><bdi>{move || {
-                                        let p = &pts_r[cur_i()];
-                                        format!("{} · {}", day(l, &p.date), money(l, &format!("{:.2}", p.total), &cur2))
-                                    }}</bdi></div>
-                                })}
-                                <div class="wy-sm-bars" role="group" aria-label=t(l, "sm.rp.total")>
-                                    {pts.iter().enumerate().zip(heights).map(|((i, p), h)| view! {
-                                        <button type="button" class="wy-sm-bar" class:is-active=move || cur_i() == i
-                                            aria-label=format!("{} {}", day(l, &p.date), p.total) on:click=move |_| sel.set(Some(i))>
-                                            <span class="wy-sm-bar__fill" style=format!("block-size:{h}%")></span>
-                                        </button>
-                                    }).collect_view()}
-                                </div>
-                                <div class="wy-sm-axis"><span>{first}</span><span>{last}</span></div>
+                                <crate::chart::LineChart lang=l vals labels fmt from_zero=true aria=t(l, "sm.rp.total") />
                             </section>
                         }.into_any()
                     }
@@ -530,6 +514,7 @@ pub fn Reports(lang: RwSignal<Lang>, back: Callback<()>) -> impl IntoView {
                         view! { <p class="wy-muted">{msg}</p> }.into_any()
                     } else {
                         let cur = report.with(|r| r.as_ref().map(|r| r.currency.clone()));
+                        let best = rows.iter().map(|p| p.quantity).max().unwrap_or(0).max(1);
                         rows.into_iter().enumerate().map(|(i, p)| {
                             let rev = cur.as_ref().map(|c| money(l, &format!("{:.2}", p.revenue), c));
                             view! {
@@ -541,6 +526,7 @@ pub fn Reports(lang: RwSignal<Lang>, back: Callback<()>) -> impl IntoView {
                                     {rev.map(|r| view! { <bdi class="wy-muted">{r}</bdi> })}
                                 </span>
                             </div>
+                            <div class="wy-sm-share" aria-hidden="true"><i style=format!("inline-size:{}%", p.quantity * 100 / best)></i></div>
                         }}).collect_view().into_any()
                     }
                 }}
@@ -612,20 +598,28 @@ pub fn ProductDepth(
         done.unwrap_or(false)
     });
     view! {
-        <label class="wy-field">
+        <div class="wy-field">
             <span class="wy-field__label">{move || t(lang.get(), "sm.p.desc")}</span>
-            <textarea class="wy-textarea" rows="4" prop:value=move || content.get()
-                on:input=move |e| content.set(event_target_value(&e))></textarea>
-        </label>
-        <div class="wy-t-footnote wy-muted">{move || t(lang.get(), "sm.p.cats")}</div>
-        <div class="wy-pill-row">
-            {move || all.get().into_iter().map(|c| {
+            <RichText lang=lang content=content />
+        </div>
+        <div class="wy-t-footnote wy-muted">
+            {move || t(lang.get(), "sm.p.cats")}
+            {move || cats.with(|l| (!l.is_empty()).then(|| format!(" · {}", num(lang.get(), &l.len().to_string()))))}
+        </div>
+        // Fixed-height box: a long category list scrolls inside, the page does not.
+        <div class="wy-cattree" role="group" aria-label=move || t(lang.get(), "sm.p.cats")>
+            {move || sd::category_tree(&all.get()).into_iter().map(|(c, depth)| {
                 let cid = c.id;
+                let child = depth > 0;
                 view! {
-                    <button class="wy-pill wy-pill--lg wy-pill--neutral"
-                        class:is-selected=move || cats.with(|l| l.contains(&cid))
-                        aria-pressed=move || cats.with(|l| l.contains(&cid)).to_string()
-                        on:click=move |_| cats.update(|l| *l = sd::toggle_id(l, cid))>{c.name.clone()}</button>
+                    <label class="wy-cattree__row" class:is-child=child
+                        style=format!("padding-inline-start:{}px", 10 + depth * 20)>
+                        <input type="checkbox" class="wy-cattree__box"
+                            prop:checked=move || cats.with(|l| l.contains(&cid))
+                            on:change=move |_| cats.update(|l| *l = sd::toggle_id(l, cid)) />
+                        <span class="wy-cattree__name">{c.name.clone()}</span>
+                        <span class="wy-cattree__count">{num(lang.get_untracked(), &c.count.to_string())}</span>
+                    </label>
                 }
             }).collect_view()}
         </div>
@@ -644,6 +638,92 @@ pub fn ProductDepth(
                 }}
             </section>
         })}
+    }
+}
+
+/// Run one editing command on the current selection (bold, list, link…).
+fn exec(cmd: &str, val: &str) {
+    use wasm_bindgen::JsCast;
+    if let Some(d) = web_sys::window()
+        .and_then(|w| w.document())
+        .and_then(|d| d.dyn_into::<web_sys::HtmlDocument>().ok())
+    {
+        let _ = d.exec_command_with_show_ui_and_value(cmd, false, val);
+    }
+}
+
+/// Rich-text editor for product descriptions: toolbar + editable area, with an HTML view.
+/// `content` holds the HTML WordPress stores.
+#[component]
+fn RichText(lang: RwSignal<Lang>, content: RwSignal<String>) -> impl IntoView {
+    let ed = NodeRef::<leptos::html::Div>::new();
+    let source = RwSignal::new(false);
+    // Copy outside changes (product loaded, HTML view edits) into the editor; typing leaves it equal.
+    Effect::new(move |_| {
+        let html = content.get();
+        if let Some(el) = ed.get() {
+            if el.inner_html() != html {
+                el.set_inner_html(&html);
+            }
+        }
+    });
+    let pull = move || {
+        if let Some(el) = ed.get_untracked() {
+            content.set(el.inner_html());
+        }
+    };
+    let run = move |cmd: &'static str, val: &'static str| {
+        if cmd == "createLink" {
+            let l = lang.get_untracked();
+            let url = web_sys::window()
+                .and_then(|w| w.prompt_with_message_and_default(&t(l, "rt.link.ask"), "https://").ok().flatten())
+                .unwrap_or_default();
+            let url = url.trim();
+            // Only web and mail links: never `javascript:` into a product page.
+            if url.starts_with("https://") || url.starts_with("http://") || url.starts_with("mailto:") {
+                exec("createLink", url);
+            }
+        } else {
+            exec(cmd, val);
+        }
+        pull();
+    };
+    const TOOLS: [(&str, &str, &str, &str); 14] = [
+        ("B", "bold", "", "rt.bold"),
+        ("I", "italic", "", "rt.italic"),
+        ("U", "underline", "", "rt.underline"),
+        ("H2", "formatBlock", "h2", "rt.h2"),
+        ("H3", "formatBlock", "h3", "rt.h3"),
+        ("¶", "formatBlock", "p", "rt.para"),
+        ("•", "insertUnorderedList", "", "rt.ul"),
+        ("1.", "insertOrderedList", "", "rt.ol"),
+        ("❝", "formatBlock", "blockquote", "rt.quote"),
+        ("🔗", "createLink", "", "rt.link"),
+        ("⇥", "justifyRight", "", "rt.right"),
+        ("≡", "justifyCenter", "", "rt.center"),
+        ("Tx", "removeFormat", "", "rt.clear"),
+        ("↶", "undo", "", "rt.undo"),
+    ];
+    view! {
+        <div class="wy-rte" class:is-source=move || source.get()>
+            <div class="wy-rte__bar" role="toolbar" aria-label=move || t(lang.get(), "sm.p.desc")>
+                {TOOLS.iter().map(|&(glyph, cmd, val, key)| view! {
+                    <button type="button" class="wy-rte__btn" title=move || t(lang.get(), key)
+                        aria-label=move || t(lang.get(), key) disabled=move || source.get()
+                        // mousedown keeps the text selection the command acts on
+                        on:mousedown=|e| e.prevent_default()
+                        on:click=move |_| run(cmd, val)>{glyph}</button>
+                }).collect_view()}
+                <button type="button" class="wy-rte__btn wy-rte__btn--src" aria-pressed=move || source.get().to_string()
+                    title=move || t(lang.get(), "rt.source") aria-label=move || t(lang.get(), "rt.source")
+                    on:click=move |_| source.update(|v| *v = !*v)>"</>"</button>
+            </div>
+            <div class="wy-rte__area" node_ref=ed contenteditable="true" role="textbox" aria-multiline="true"
+                aria-label=move || t(lang.get(), "sm.p.desc") hidden=move || source.get()
+                on:input=move |_| pull() on:blur=move |_| pull()></div>
+            <textarea class="wy-textarea wy-rte__src" rows="8" dir="ltr" hidden=move || !source.get()
+                prop:value=move || content.get() on:input=move |e| content.set(event_target_value(&e))></textarea>
+        </div>
     }
 }
 
@@ -786,6 +866,10 @@ pub fn Store(lang: RwSignal<Lang>, go: Callback<usize>) -> impl IntoView {
                                     <span class="wy-stat__tile"><Icon name="trend" /></span>
                                     <span>{t(l, "more.reports")}</span>
                                 </button>
+                                <button class="wy-qa__item" type="button" on:click=move |_| open_more(15)>
+                                    <span class="wy-stat__tile"><Icon name="wallet" /></span>
+                                    <span>{t(l, "more.fx")}</span>
+                                </button>
                             </section>
                         }
                         .into_any()
@@ -799,5 +883,198 @@ pub fn Store(lang: RwSignal<Lang>, go: Callback<usize>) -> impl IntoView {
                 }
             }}
         </section>
+    }
+}
+
+/// Manual USD rate: set it, link prices to USD, re-price the shop, and see the rate history.
+#[component]
+pub fn Fx(lang: RwSignal<Lang>, back: Callback<()>) -> impl IntoView {
+    let st = RwSignal::new(St::Loading);
+    let err = RwSignal::new(String::new());
+    let fx = RwSignal::new(sd::Fx::default());
+    let rate = RwSignal::new(String::new());
+    let round = RwSignal::new(0u64);
+    let busy = RwSignal::new(false);
+    let msg = RwSignal::new(String::new());
+    let armed = RwSignal::new(false);
+    let fetch = move || {
+        load("fx", sd::FX_PATH.into(), DEMO_FX, st, err, move |v| {
+            let f = sd::parse_fx(v);
+            if f.rate > 0.0 {
+                rate.set(format!("{}", f.rate));
+            }
+            round.set(f.round);
+            fx.set(f);
+        })
+    };
+    fetch();
+    let send = move |apply: bool, link_all: bool| {
+        if busy.get_untracked() {
+            return;
+        }
+        let Some(body) = sd::fx_body(&rate.get_untracked(), round.get_untracked(), apply, link_all) else {
+            msg.set(t(lang.get_untracked(), "fx.bad").to_owned());
+            return;
+        };
+        armed.set(false);
+        if demo_requested() {
+            msg.set(t(lang.get_untracked(), "sm.p.saved").to_owned());
+            return;
+        }
+        busy.set(true);
+        msg.set(t(lang.get_untracked(), "shop.saving").to_owned());
+        leptos::task::spawn_local(async move {
+            let args = json!({"method": "POST", "path": sd::FX_PATH, "body": body});
+            match crate::ipc::invoke("api_send", args).await {
+                Ok(v) => {
+                    let d = &v["data"];
+                    let l = lang.get_untracked();
+                    let n = d["updated"].as_u64().unwrap_or(0) + d["newly"].as_u64().unwrap_or(0);
+                    fx.set(sd::parse_fx(d));
+                    msg.set(if apply || link_all {
+                        t(l, "fx.updated").replace("{n}", &num(l, &n.to_string()))
+                    } else {
+                        t(l, "sm.p.saved").to_owned()
+                    });
+                }
+                Err(k) => msg.set(t(lang.get_untracked(), &k).to_owned()),
+            }
+            busy.set(false);
+        });
+    };
+    view! {
+        <section class="wy-posts">
+            {crate::components::subhead(lang, back, "more.fx")}
+            {move || {
+                let l = lang.get();
+                let retry = Callback::new(move |()| fetch());
+                match st.get() {
+                    St::Failed => state_view(l, Shell::Failed, &err.get(), "trend", "fx.none", retry),
+                    St::Loading => state_view(l, Shell::Loading, "", "trend", "fx.none", retry),
+                    St::Ok => {
+                        let f = fx.get();
+                        let shop = f.shop.clone();
+                        let rate_txt = if f.rate > 0.0 { money(l, &format!("{}", f.rate), &shop) } else { "—".to_owned() };
+                        let delta = match f.log.as_slice() {
+                            [.., a, b] => b.rate - a.rate,
+                            _ => 0.0,
+                        };
+                        let delta_view = (delta != 0.0).then(|| {
+                            let cls = if delta > 0.0 { "wy-up" } else { "wy-down" };
+                            let arrow = if delta > 0.0 { "↑ " } else { "↓ " };
+                            view! { <span class=cls>{arrow}{num(l, &format!("{}", delta.abs()))}</span> }
+                        });
+                        let vals: Vec<f64> = f.log.iter().map(|e| e.rate).collect();
+                        let labels: Vec<String> = f.log.iter().map(|e| day(l, &e.t)).collect();
+                        let cur = shop.clone();
+                        let fmt = Callback::new(move |v: f64| money(l, &format!("{v}"), &cur));
+                        let recent: Vec<sd::FxEntry> = f.log.iter().rev().take(8).cloned().collect();
+                        view! {
+                            <section class="wy-card wy-fx-kpis">
+                                <div class="wy-fx-kpi">
+                                    <span class="wy-t-footnote wy-muted">{t(l, "fx.rate")}</span>
+                                    <span class="wy-t-title2 wy-sm-kpi">{rate_txt}</span>
+                                    {delta_view}
+                                </div>
+                                <div class="wy-fx-kpi">
+                                    <span class="wy-t-footnote wy-muted">{t(l, "fx.linked")}</span>
+                                    <span class="wy-t-title2 wy-sm-kpi">{num(l, &f.linked.to_string())}</span>
+                                </div>
+                            </section>
+                            {(vals.len() > 1).then(|| view! {
+                                <section class="wy-card">
+                                    <div class="wy-t-headline">{t(l, "fx.history")}</div>
+                                    <crate::chart::LineChart lang=l vals labels fmt aria=t(l, "fx.history").to_owned() />
+                                </section>
+                            })}
+                            <section class="wy-card">
+                                <label class="wy-field">
+                                    <span class="wy-field__label">{t(l, "fx.newrate").replace("{c}", &shop)}</span>
+                                    <span class="wy-field__box">
+                                        <input type="text" inputmode="decimal" dir="ltr" prop:value=move || rate.get() on:input=move |e| { rate.set(event_target_value(&e)); armed.set(false); } />
+                                    </span>
+                                </label>
+                                <div class="wy-t-footnote wy-muted">{t(l, "fx.round")}</div>
+                                <div class="wy-pill-row">
+                                    {sd::FX_ROUNDS.iter().map(|&r| {
+                                        let label = if r <= 1 { t(l, if r == 0 { "fx.round.none" } else { "fx.round.int" }).to_owned() } else { num(l, &r.to_string()) };
+                                        view! {
+                                            <button class="wy-pill wy-pill--neutral" class:is-selected=move || round.get() == r
+                                                aria-pressed=move || (round.get() == r).to_string()
+                                                on:click=move |_| round.set(r)>{label}</button>
+                                        }
+                                    }).collect_view()}
+                                </div>
+                                <div class="wy-fx-actions">
+                                    <button class="wy-btn wy-btn--primary" disabled=move || busy.get()
+                                        on:click=move |_| if armed.get_untracked() { send(true, false) } else { armed.set(true) }>
+                                        {move || t(lang.get(), if armed.get() { "fx.apply.confirm" } else { "fx.apply" })}
+                                    </button>
+                                    <button class="wy-btn wy-btn--secondary" disabled=move || busy.get() on:click=move |_| send(false, false)>
+                                        {t(l, "fx.save")}
+                                    </button>
+                                    <button class="wy-btn wy-btn--plain" disabled=move || busy.get() on:click=move |_| send(false, true)>
+                                        {t(l, "fx.link")}
+                                    </button>
+                                </div>
+                                <p class="wy-t-footnote wy-muted">{t(l, "fx.help")}</p>
+                                <p class="wy-t-footnote" role="status" aria-live="polite">{move || msg.get()}</p>
+                            </section>
+                            {(!recent.is_empty()).then(|| view! {
+                                <section class="wy-card">
+                                    <div class="wy-t-headline">{t(l, "fx.history")}</div>
+                                    <ul class="wy-fx-log">
+                                        {recent.into_iter().map(|e| view! {
+                                            <li>
+                                                <span class="wy-muted">{day(l, &e.t)}</span>
+                                                <b dir="ltr">{num(l, &format!("{}", e.rate))}</b>
+                                                <span class="wy-t-footnote wy-muted">{t(l, "fx.updated").replace("{n}", &num(l, &e.updated.to_string()))}</span>
+                                            </li>
+                                        }).collect_view()}
+                                    </ul>
+                                </section>
+                            })}
+                        }.into_any()
+                    }
+                }
+            }}
+        </section>
+    }
+}
+
+
+/// Home card: the manual USD rate over time. Hidden until the rate has at least two entries
+/// (or the site's plugin has no `/fx` yet). Tapping opens the USD rate screen.
+#[component]
+pub fn FxCard(lang: Lang, go: Callback<usize>) -> impl IntoView {
+    let l = lang;
+    let st = RwSignal::new(St::Loading);
+    let err = RwSignal::new(String::new());
+    let fx = RwSignal::new(sd::Fx::default());
+    load("fxcard", sd::FX_PATH.into(), DEMO_FX, st, err, move |v| fx.set(sd::parse_fx(v)));
+    let more = use_context::<crate::route::MoreView>();
+    move || {
+        let f = fx.get();
+        (st.get() == St::Ok && f.log.len() > 1).then(|| {
+            let vals: Vec<f64> = f.log.iter().map(|e| e.rate).collect();
+            let labels: Vec<String> = f.log.iter().map(|e| day(l, &e.t)).collect();
+            let cur = f.shop.clone();
+            let fmt = Callback::new(move |v: f64| money(l, &format!("{v}"), &cur));
+            view! {
+                <section class="wy-w">
+                    <div class="wy-w__head">
+                        <h3 class="wy-w__t">{t(l, "dash.fx")}</h3>
+                        <button class="wy-btn wy-btn--plain" type="button" on:click=move |_| {
+                            if let Some(m) = &more {
+                                m.0.set(15);
+                            }
+                            go.run(4);
+                        }>{t(l, "fx.edit")}</button>
+                    </div>
+                    <div class="wy-w__big">{money(l, &format!("{}", f.rate), &f.shop)}</div>
+                    <crate::chart::LineChart lang=l vals labels fmt aria=t(l, "dash.fx").to_owned() />
+                </section>
+            }
+        })
     }
 }

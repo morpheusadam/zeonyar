@@ -1,5 +1,5 @@
 /* ZeonYar service worker: precache the shell, cache-first for assets, never cache the REST API. */
-const VERSION = "zeoyar-v1";
+const VERSION = "zeonyar-v1";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./web-shim.js"];
 
 self.addEventListener("install", (e) => {

@@ -1,6 +1,7 @@
 mod about;
 mod bgnotify;
 mod brand;
+mod chart;
 mod chat;
 mod components;
 mod dashboard;

@@ -49,7 +49,7 @@
     if (dbp) return dbp;
     dbp = new Promise(function (res) {
       try {
-        var r = indexedDB.open("zeoyar", 1);
+        var r = indexedDB.open("zeoyar", 1); // old name kept on purpose: renaming would drop saved sites
         r.onupgradeneeded = function () { r.result.createObjectStore("kv"); };
         r.onsuccess = function () { res(r.result); };
         r.onerror = function () { res(null); };
@@ -283,7 +283,7 @@
       if (n > 0 && navigator.setAppBadge) navigator.setAppBadge(n);
       else if (navigator.clearAppBadge) navigator.clearAppBadge();
     } catch (e) {}
-    try { document.dispatchEvent(new CustomEvent("zeoyar-badge", { detail: n })); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent("zeonyar-badge", { detail: n })); } catch (e) {}
   }
   function pollEvents() {
     return kvGet("session").then(function (s) {
@@ -395,7 +395,7 @@
       case "plugin_package": return Promise.reject(err("unknown"));
       case "export_logs": {
         var txt = "ZeonYar web app log\n" + logs.join("\n") + "\n";
-        var name = "zeoyar-log.txt";
+        var name = "zeonyar-log.txt";
         try {
           var url = URL.createObjectURL(new Blob([txt], { type: "text/plain" }));
           var el = document.createElement("a");

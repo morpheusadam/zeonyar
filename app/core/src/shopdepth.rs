@@ -38,6 +38,8 @@ pub struct Category {
     pub id: u64,
     pub name: String,
     pub count: u32,
+    /// Parent category id, 0 for a top-level one.
+    pub parent: u64,
 }
 
 /// Parse `GET products/categories`.
@@ -51,9 +53,49 @@ pub fn parse_categories(v: &Value) -> Vec<Category> {
                 id,
                 name: s(c, "name"),
                 count: n32(&c["count"]),
+                parent: c["parent"].as_u64().unwrap_or(0),
             })
         })
         .collect()
+}
+
+/// Categories as a tree, flattened depth-first: `(category, depth)`, children under their
+/// parent in name order. A category whose parent is missing (or a loop) shows at the top.
+pub fn category_tree(all: &[Category]) -> Vec<(Category, usize)> {
+    let ids: std::collections::HashSet<u64> = all.iter().map(|c| c.id).collect();
+    let mut out = Vec::with_capacity(all.len());
+    let mut seen = std::collections::HashSet::new();
+    fn walk(
+        all: &[Category],
+        parent: u64,
+        depth: usize,
+        out: &mut Vec<(Category, usize)>,
+        seen: &mut std::collections::HashSet<u64>,
+    ) {
+        let mut kids: Vec<&Category> = all.iter().filter(|c| c.parent == parent && c.id != parent).collect();
+        kids.sort_by_key(|c| c.name.to_lowercase());
+        for c in kids {
+            if seen.insert(c.id) {
+                out.push((c.clone(), depth));
+                walk(all, c.id, depth + 1, out, seen);
+            }
+        }
+    }
+    walk(all, 0, 0, &mut out, &mut seen);
+    // Orphans (parent not in the list) and anything caught in a loop become roots.
+    for c in all {
+        if !seen.contains(&c.id) && (!ids.contains(&c.parent) || c.parent == c.id) {
+            seen.insert(c.id);
+            out.push((c.clone(), 0));
+            walk(all, c.id, 1, &mut out, &mut seen);
+        }
+    }
+    for c in all {
+        if seen.insert(c.id) {
+            out.push((c.clone(), 0));
+        }
+    }
+    out
 }
 
 /// Extra product fields from `GET products/{id}`.
@@ -544,6 +586,70 @@ pub fn parse_order_extra(v: &Value) -> OrderExtra {
     }
 }
 
+/// One entry of the manual USD rate log.
+#[derive(Debug, Clone, PartialEq)]
+pub struct FxEntry {
+    pub t: String,
+    pub rate: f64,
+    pub updated: u32,
+}
+
+/// `GET /fx`: the manual USD rate, its rounding step, log and linked-product count.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct Fx {
+    pub rate: f64,
+    pub round: u64,
+    pub shop: String,
+    pub linked: u32,
+    pub log: Vec<FxEntry>,
+}
+
+/// Path of the USD rate endpoint.
+pub const FX_PATH: &str = "wpyar/v1/fx";
+
+/// Rounding steps offered for repriced products (0 = keep cents).
+pub const FX_ROUNDS: [u64; 5] = [0, 1, 100, 1000, 10000];
+
+/// Parse `GET /fx` (and the `POST /fx` reply, which has the same shape).
+#[must_use]
+pub fn parse_fx(v: &Value) -> Fx {
+    Fx {
+        rate: num(&v["rate"]),
+        #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+        round: num(&v["round"]).max(0.0) as u64,
+        shop: s(v, "shop"),
+        linked: n32(&v["linked"]),
+        log: v["log"]
+            .as_array()
+            .map(|a| {
+                a.iter()
+                    .map(|e| FxEntry { t: s(e, "t"), rate: num(&e["rate"]), updated: n32(&e["updated"]) })
+                    .filter(|e| e.rate > 0.0)
+                    .collect()
+            })
+            .unwrap_or_default(),
+    }
+}
+
+/// Body of `POST /fx`; `None` when the typed rate is not a positive number.
+/// Accepts Persian/Arabic digits and thousands separators.
+#[must_use]
+pub fn fx_body(rate: &str, round: u64, apply: bool, link_all: bool) -> Option<Value> {
+    let clean: String = rate
+        .chars()
+        .filter_map(|c| match c {
+            '۰'..='۹' => char::from_digit(c as u32 - '۰' as u32, 10),
+            '٠'..='٩' => char::from_digit(c as u32 - '٠' as u32, 10),
+            '٫' | '.' => Some('.'),
+            ',' | '٬' | '،' | ' ' => None,
+            c => Some(c),
+        })
+        .collect();
+    let r: f64 = clean.parse().ok().filter(|r: &f64| r.is_finite() && *r > 0.0)?;
+    Some(serde_json::json!({ "rate": r, "round": round, "apply": apply, "link_all": link_all }))
+}
+
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -692,5 +798,32 @@ mod tests {
         assert_eq!(e.methods, "Flat rate, Express");
         assert_eq!(e.discount, "5.00");
         assert_eq!(parse_order_extra(&json!({})), OrderExtra::default());
+    }
+
+    #[test]
+    fn category_tree_nests_and_survives_bad_parents() {
+        let c = |id, name: &str, parent| Category { id, name: name.into(), count: 0, parent };
+        let all = vec![c(5, "Taps", 3), c(3, "Plumbing", 0), c(4, "Heating", 0), c(9, "Lost", 77), c(7, "A", 8), c(8, "B", 7)];
+        let t: Vec<(u64, usize)> = category_tree(&all).into_iter().map(|(c, d)| (c.id, d)).collect();
+        assert_eq!(&t[..3], &[(4, 0), (3, 0), (5, 1)]);
+        assert!(t.contains(&(9, 0)));
+        assert_eq!(t.len(), all.len(), "every category shown once, loops included");
+        assert_eq!(parse_categories(&json!({"items":[{"id":2,"name":"x","parent":1}]}))[0].parent, 1);
+    }
+
+    #[test]
+    fn fx_parse_and_body() {
+        let v = serde_json::json!({"rate":"95000","round":1000,"shop":"IRT","linked":3,
+            "log":[{"t":"2026-12-01T10:00:00+00:00","rate":90000,"updated":2},{"t":"x","rate":0}]});
+        let f = parse_fx(&v);
+        assert_eq!((f.rate, f.round, f.linked, f.shop.as_str()), (95000.0, 1000, 3, "IRT"));
+        assert_eq!(f.log.len(), 1);
+        assert_eq!(parse_fx(&serde_json::json!({})), Fx::default());
+        let b = fx_body("۹۵,۵۰۰", 1000, true, false).unwrap();
+        assert_eq!(b["rate"], 95500.0);
+        assert_eq!(b["apply"], true);
+        assert!(fx_body("0", 0, false, false).is_none());
+        assert!(fx_body("abc", 0, false, false).is_none());
+        assert!(fx_body("-5", 0, false, false).is_none());
     }
 }

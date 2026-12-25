@@ -129,9 +129,17 @@ enum PView {
     New,
 }
 
+thread_local! { static OPEN_NEW: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
+
+/// The next Products screen opens straight on "new product" (Home quick action).
+pub fn open_new_next() {
+    OPEN_NEW.with(|c| c.set(true));
+}
+
 #[component]
 pub fn Products(lang: RwSignal<Lang>) -> impl IntoView {
-    let view_ = RwSignal::new(PView::List);
+    let start = if OPEN_NEW.with(|c| c.replace(false)) { PView::New } else { PView::List };
+    let view_ = RwSignal::new(start);
     crate::nav::guard(
         move || !matches!(view_.get(), PView::List),
         move || view_.set(PView::List),
@@ -301,7 +309,7 @@ fn ProductList(lang: RwSignal<Lang>, view_: RwSignal<PView>) -> impl IntoView {
                                 view! {
                                     <div class="wy-lgroup">
                                         <SwipeRow actions=acts on_tap=Callback::new(move |()| view_.set(PView::Edit(Box::new(row.clone()))))>
-                                            <span class="wy-row__icon">{icon}</span>
+                                            <span class="wy-row__icon wy-row__thumb">{icon}</span>
                                             <span class="wy-row__body">
                                                 <span class="wy-row__title" dir="auto">{pname.clone()}</span>
                                                 <span class="wy-row__sub wy-t-footnote wy-muted">{sub}</span>

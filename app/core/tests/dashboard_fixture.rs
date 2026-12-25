@@ -13,5 +13,5 @@ fn plugin_shaped_answer_with_string_numbers() {
     assert!((d.today - 10.5).abs() < 1e-9);
     assert_eq!(d.completed_percent(), 50);
     assert_eq!(d.attention(), 2);
-    assert_eq!(Layout::default().visible().len(), 11);
+    assert_eq!(Layout::default().visible().len(), 12);
 }

@@ -3,11 +3,12 @@
 use serde_json::{json, Value};
 
 /// Cards the user can reorder or hide. Stable ids (stored in the layout).
-pub const CARDS: [&str; 11] = [
+pub const CARDS: [&str; 12] = [
     "stats",
     "actions",
     "compare",
     "sales",
+    "fx",
     "goal",
     "orders",
     "top",
@@ -382,7 +383,7 @@ pub struct Layout {
 
 /// Quick actions the user can pick from: `(id, icon, label key, tab index)`.
 pub const ACTIONS: [(&str, &str, &str, usize); 5] = [
-    ("new_post", "plus", "dash.new_post", 1),
+    ("new_product", "plus", "dash.new_product", 2),
     ("products", "box", "tab.products", 2),
     ("orders", "bag", "tab.orders", 3),
     ("comments", "msg", "dash.comments", 4),
@@ -436,6 +437,8 @@ impl Layout {
         }
         let mut actions: Vec<String> = Vec::new();
         for x in v["actions"].as_array().into_iter().flatten() {
+            // Saved layouts from before 1.1 still say "new_post": that slot is now "new_product".
+            let x = &serde_json::Value::from(x.as_str().map(|s| if s == "new_post" { "new_product" } else { s }));
             if let Some(id) = x.as_str().filter(|id| ACTIONS.iter().any(|a| a.0 == *id)) {
                 if !actions.iter().any(|o| o == id) && actions.len() < MAX_ACTIONS {
                     actions.push(id.to_owned());
@@ -652,9 +655,11 @@ mod tests {
         let mut l = Layout::default();
         assert_eq!(
             l.actions,
-            vec!["new_post", "products", "orders", "comments"]
+            vec!["new_product", "products", "orders", "comments"]
         );
         assert!(!l.toggle_action("forms"), "full row refuses a fifth");
+        let legacy = Layout::from_json(r#"{"actions":["new_post","orders"]}"#);
+        assert_eq!(legacy.actions, vec!["new_product", "orders"]);
         assert!(l.toggle_action("products"));
         assert!(l.toggle_action("forms"));
         assert_eq!(l.actions.last().map(String::as_str), Some("forms"));

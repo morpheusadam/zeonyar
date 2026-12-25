@@ -5,9 +5,19 @@ use serde_json::Value;
 /// Storage key for the cached logo of one site.
 pub fn cache_key(site: &str) -> String {
     format!(
-        "wy.logo.{}",
+        "wy.logo2.{}", // v2: v1 entries could hold another site's logo (switch race)
         site.trim().trim_end_matches('/').to_lowercase()
     )
+}
+
+/// True when a `/site` response (`home`) belongs to `site`: same host, ignoring case and `www.`.
+/// Guards the cache against a reply from a site the client switched to meanwhile.
+pub fn same_site(site: &str, home: &str) -> bool {
+    let h = |u: &str| {
+        let h = crate::diag::host_only(u.trim()).to_lowercase();
+        h.strip_prefix("www.").map(str::to_owned).unwrap_or(h)
+    };
+    !home.trim().is_empty() && h(site) == h(home)
 }
 
 /// First visible letter (uppercased) of a site name, or of its host, else "W".
@@ -56,7 +66,10 @@ mod tests {
 
     #[test]
     fn key_is_stable() {
-        assert_eq!(cache_key("https://A.test/"), "wy.logo.https://a.test");
+        assert_eq!(cache_key("https://A.test/"), "wy.logo2.https://a.test");
+        assert!(same_site("https://www.A.test/", "https://a.test/"));
+        assert!(!same_site("https://a.test", "https://b.test/"));
+        assert!(!same_site("https://a.test", ""));
     }
 
     #[test]

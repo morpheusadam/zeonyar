@@ -4,7 +4,7 @@ use crate::icons::Icon;
 use leptos::prelude::*;
 use serde_json::{json, Value};
 use wpyar_core::dashboard::{
-    delta_pct, parse_events, short_time, spark_paths, Dashboard, FeedEvent, Layout, ACTIONS,
+    delta_pct, parse_events, short_time, Dashboard, FeedEvent, Layout, ACTIONS,
     MAX_ACTIONS,
 };
 use wpyar_core::i18n::{t, Lang};
@@ -489,13 +489,14 @@ fn card(
                                 if vals.is_empty() {
                                     empty_note(t(l, "dash.sales_empty"))
                                 } else {
-                                    let (line, area) = spark_paths(&vals, 320.0, 96.0, 3.0);
-                                    view! {
-                                        <svg class="wy-spark" viewBox="0 0 320 96" preserveAspectRatio="none" role="img" aria-label=t(l, "dash.sales")>
-                                            <path class="wy-spark__area" d=area />
-                                            <path class="wy-spark__line" d=line pathLength="1" />
-                                        </svg>
-                                    }
+                                    let labels: Vec<String> = if r == 0 {
+                                        (0..vals.len()).map(|h| crate::fmt::num(l, &format!("{h:02}:00"))).collect()
+                                    } else {
+                                        d.daily.iter().map(|x| crate::fmt::date(l, &x.0)).collect()
+                                    };
+                                    let cur = d.currency.clone();
+                                    let fmt = Callback::new(move |v: f64| money(l, v, &cur));
+                                    view! { <crate::chart::LineChart lang=l vals labels fmt from_zero=true aria=t(l, "dash.sales") /> }
                                     .into_any()
                                 }
                             };
@@ -572,16 +573,19 @@ fn card(
             .into_any()
         }
         "actions" => {
-            let items: Vec<(&str, &str, usize)> = actions
+            let items: Vec<(&str, &str, &str, usize)> = actions
                 .iter()
                 .filter_map(|id| ACTIONS.iter().find(|a| a.0 == id))
                 .filter(|a| crate::shell::app_cfg().tab_visible(a.3))
-                .map(|a| (a.1, a.2, a.3))
+                .map(|a| (a.0, a.1, a.2, a.3))
                 .collect();
             view! {
                 <section class="wy-card wy-qa">
-                    {items.into_iter().map(|(ic, k, tab)| view! {
-                        <button class="wy-qa__item" type="button" on:click=move |_| go.run(tab)>
+                    {items.into_iter().map(|(aid, ic, k, tab)| view! {
+                        <button class="wy-qa__item" type="button" on:click=move |_| {
+                            if aid == "new_product" { crate::shop::open_new_next(); }
+                            go.run(tab)
+                        }>
                             <span class="wy-stat__tile"><Icon name=ic /></span>
                             <span>{t(l, k)}</span>
                         </button>
@@ -650,6 +654,7 @@ fn card(
             }
             .into_any()
         }
+        "fx" if d.woo => view! { <crate::shopmore::FxCard lang=l go=go /> }.into_any(),
         "work" => view! { <crate::work::WorkCard lang=l go=go /> }.into_any(),
         _ => return None,
     })

@@ -9,12 +9,13 @@ use wpyar_core::i18n::{t, Lang};
 /// (icon, i18n key, woo only, target) where target = (tab, more-sub-screen).
 type Item = (&'static str, &'static str, bool, (usize, u8));
 
-const SHOP: [Item; 5] = [
+const SHOP: [Item; 6] = [
     ("bag", "tab.orders", true, (3, 0)),
     ("box", "tab.products", true, (2, 0)),
     ("user", "more.customers", true, (4, 9)),
     ("tag", "more.coupons", true, (4, 10)),
     ("chart", "more.reports", true, (4, 11)),
+    ("wallet", "more.fx", true, (4, 15)),
 ];
 const CONTENT: [Item; 3] = [
     ("msg", "more.comments", false, (4, 1)),

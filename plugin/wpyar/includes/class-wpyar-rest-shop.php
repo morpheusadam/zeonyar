@@ -57,6 +57,8 @@ class WPyar_Rest_Shop {
 		self::route( '/coupons', 'POST', 'coupon_create', 'publish_shop_coupons' ); // phpcs:ignore WordPress.WP.Capabilities.Unknown
 		self::route( '/reports/sales', 'GET', 'report_sales', 'edit_shop_orders' ); // phpcs:ignore WordPress.WP.Capabilities.Unknown
 		self::route( '/reports/top-products', 'GET', 'report_top', 'edit_shop_orders' ); // phpcs:ignore WordPress.WP.Capabilities.Unknown
+		self::route( '/fx', 'GET', 'fx_get', 'edit_products' );
+		self::route( '/fx', 'POST', 'fx_set', 'manage_woocommerce' ); // phpcs:ignore WordPress.WP.Capabilities.Unknown
 	}
 
 	/**
@@ -501,5 +503,146 @@ class WPyar_Rest_Shop {
 			'items'     => $agg,
 			'truncated' => self::$truncated,
 		);
+	}
+
+	/**
+	 * Manual USD rate: option key, log cap, base-price meta keys.
+	 */
+	const FX_OPT      = 'zeonyar_fx';
+	const FX_LOG_CAP  = 500;
+	const FX_BASE     = '_zeonyar_fx_base';
+	const FX_BASE_SAL = '_zeonyar_fx_base_sale';
+
+	/**
+	 * Stored FX state.
+	 *
+	 * @return array
+	 */
+	private static function fx_state() {
+		$s = get_option( self::FX_OPT, array() );
+		return array(
+			'rate'  => isset( $s['rate'] ) ? (float) $s['rate'] : 0.0,
+			'round' => isset( $s['round'] ) ? (int) $s['round'] : 0,
+			'log'   => isset( $s['log'] ) && is_array( $s['log'] ) ? $s['log'] : array(),
+		);
+	}
+
+	/**
+	 * Ids of every priced item: simple/external products and variations.
+	 * shortcut: loads all ids in one request, fine for a few thousand items; batch it if shops grow past that.
+	 *
+	 * @return int[]
+	 */
+	private static function fx_ids() {
+		return wc_get_products(
+			array(
+				'type'   => array( 'simple', 'external', 'variation' ),
+				'status' => array( 'publish', 'draft', 'pending', 'private' ),
+				'limit'  => -1,
+				'return' => 'ids',
+			)
+		);
+	}
+
+	/**
+	 * Round a price to the chosen step (0 = keep two decimals).
+	 *
+	 * @param float $v Price.
+	 * @param int   $step Step.
+	 * @return string
+	 */
+	private static function fx_round( $v, $step ) {
+		return $step > 0 ? (string) ( round( $v / $step ) * $step ) : wc_format_decimal( $v, 2 );
+	}
+
+	/**
+	 * GET /fx.
+	 *
+	 * @return array
+	 */
+	public static function fx_get() {
+		$s      = self::fx_state();
+		$linked = 0;
+		foreach ( self::fx_ids() as $id ) {
+			if ( '' !== (string) get_post_meta( $id, self::FX_BASE, true ) ) {
+				++$linked;
+			}
+		}
+		return array(
+			'currency' => 'USD',
+			'shop'     => get_woocommerce_currency(),
+			'rate'     => $s['rate'],
+			'round'    => $s['round'],
+			'log'      => array_values( $s['log'] ),
+			'linked'   => $linked,
+		);
+	}
+
+	/**
+	 * POST /fx: save the rate, optionally link prices to USD and reprice.
+	 *
+	 * @param WP_REST_Request $r Request.
+	 * @return array|WP_Error
+	 */
+	public static function fx_set( $r ) {
+		$b    = (array) $r->get_json_params();
+		$rate = isset( $b['rate'] ) ? (float) $b['rate'] : 0.0;
+		if ( $rate <= 0 || $rate > 1e12 ) {
+			return WPyar_Rest_Content::err( 'bad_rate', __( 'The rate must be a positive number.', 'wpyar' ), 400 );
+		}
+		$s = self::fx_state();
+		if ( isset( $b['round'] ) ) {
+			$s['round'] = max( 0, (int) $b['round'] );
+		}
+		$linked  = 0;
+		$updated = 0;
+		$ids     = ( ! empty( $b['link_all'] ) || ! empty( $b['apply'] ) ) ? self::fx_ids() : array();
+		if ( ! empty( $b['link_all'] ) ) {
+			// Today's prices become the USD base at the rate the shop was priced with (the stored one, else this one).
+			$at = $s['rate'] > 0 ? $s['rate'] : $rate;
+			foreach ( $ids as $id ) {
+				if ( '' !== (string) get_post_meta( $id, self::FX_BASE, true ) ) {
+					continue;
+				}
+				$p = wc_get_product( $id );
+				if ( ! $p || '' === $p->get_regular_price() ) {
+					continue;
+				}
+				update_post_meta( $id, self::FX_BASE, wc_format_decimal( (float) $p->get_regular_price() / $at, 6 ) );
+				$sale = $p->get_sale_price();
+				'' === $sale ? delete_post_meta( $id, self::FX_BASE_SAL ) : update_post_meta( $id, self::FX_BASE_SAL, wc_format_decimal( (float) $sale / $at, 6 ) );
+				++$linked;
+			}
+		}
+		if ( ! empty( $b['apply'] ) ) {
+			foreach ( $ids as $id ) {
+				$base = (string) get_post_meta( $id, self::FX_BASE, true );
+				if ( '' === $base ) {
+					continue;
+				}
+				$p = wc_get_product( $id );
+				if ( ! $p ) {
+					continue;
+				}
+				$p->set_regular_price( self::fx_round( (float) $base * $rate, $s['round'] ) );
+				$bs = (string) get_post_meta( $id, self::FX_BASE_SAL, true );
+				$p->set_sale_price( '' === $bs ? '' : self::fx_round( (float) $bs * $rate, $s['round'] ) );
+				$p->save();
+				++$updated;
+			}
+		}
+		$s['rate']  = $rate;
+		$s['log'][] = array(
+			't'       => gmdate( 'c' ),
+			'rate'    => $rate,
+			'updated' => $updated,
+		);
+		$s['log'] = array_slice( $s['log'], -self::FX_LOG_CAP );
+		update_option( self::FX_OPT, $s, false );
+		WPyar_Audit::log( 'fx_rate_set', 'USD ' . $rate . ' (' . $updated . ' repriced)', get_current_user_id(), WPyar_Rest_Content::dev() );
+		$out            = self::fx_get();
+		$out['updated'] = $updated;
+		$out['newly']   = $linked;
+		return $out;
 	}
 }

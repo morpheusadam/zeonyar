@@ -68,6 +68,7 @@ pub fn More(lang: RwSignal<Lang>, add: Callback<()>) -> impl IntoView {
             9 => view! { <crate::shopmore::Customers lang=lang back=Callback::new(move |()| view_id.set(0)) /> }.into_any(),
             10 => view! { <crate::shopmore::Coupons lang=lang back=Callback::new(move |()| view_id.set(0)) /> }.into_any(),
             11 => view! { <crate::shopmore::Reports lang=lang back=Callback::new(move |()| view_id.set(0)) /> }.into_any(),
+            15 => view! { <crate::shopmore::Fx lang=lang back=Callback::new(move |()| view_id.set(0)) /> }.into_any(),
             13 => view! { <crate::chat::Chat lang=lang back=Callback::new(move |()| view_id.set(0)) /> }.into_any(),
             crate::work::MORE_ID => view! { <crate::work::Work lang=lang back=Callback::new(move |()| view_id.set(0)) /> }.into_any(),
             12 => view! { <crate::shop::Products lang=lang /> }.into_any(),
@@ -111,6 +112,10 @@ pub fn More(lang: RwSignal<Lang>, add: Callback<()>) -> impl IntoView {
                         <button class="wy-tilegrid__item" style=move || crate::shell::hide_if(!demo_requested() && !use_context::<crate::shop::Woo>().is_some_and(|w| w.0.get())) on:click=move |_| view_id.set(11)>
                             <span class="wy-tilegrid__tile"><Icon name="chart" /></span>
                             <span>{move || t(lang.get(), "more.reports")}</span>
+                        </button>
+                        <button class="wy-tilegrid__item" style=move || crate::shell::hide_if(!demo_requested() && !use_context::<crate::shop::Woo>().is_some_and(|w| w.0.get())) on:click=move |_| view_id.set(15)>
+                            <span class="wy-tilegrid__tile"><Icon name="wallet" /></span>
+                            <span>{move || t(lang.get(), "more.fx")}</span>
                         </button>
                         {crate::chat::menu_tile(lang, Callback::new(move |()| view_id.set(crate::chat::MORE_ID)))}
                         <button class="wy-tilegrid__item" on:click=move |_| view_id.set(crate::work::MORE_ID)>

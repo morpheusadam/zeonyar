@@ -10,7 +10,7 @@ description = "ZeonYar UI: Leptos CSR (Rust to WASM, built with trunk)."
 leptos = { version = "0.8", features = ["csr"] }
 wpyar-core = { path = "../core" }
 sotun-mobile = { path = "../../../sotun-wpyar/crates/sotun-mobile" }
-web-sys = { version = "0.3", features = ["Window", "MediaQueryList", "Document", "Element", "Location", "HtmlInputElement", "HtmlTextAreaElement", "TouchEvent", "TouchList", "Touch", "Crypto", "HtmlElement", "Node", "History", "Storage"] }
+web-sys = { version = "0.3", features = ["Window", "MediaQueryList", "Document", "Element", "Location", "HtmlInputElement", "HtmlTextAreaElement", "TouchEvent", "TouchList", "Touch", "Crypto", "HtmlElement", "Node", "History", "Storage", "HtmlDocument"] }
 wasm-bindgen = "0.2"
 console_error_panic_hook = "0.1"
 wasm-bindgen-futures = "0.4"

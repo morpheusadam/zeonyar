@@ -37,6 +37,10 @@ pub async fn sync(site: String, out: RwSignal<Option<String>>) {
     let Ok(info) = invoke("api_get", json!({"path": "wpyar/v1/site"})).await else {
         return;
     };
+    // The client may already point at another site (switch in flight): never file its logo here.
+    if !logo::same_site(&site, info["data"]["url"].as_str().unwrap_or("")) {
+        return;
+    }
     let (url, hash) = logo::from_site(&info["data"]);
     if hash.is_empty() && url.is_empty() {
         out.set(None);

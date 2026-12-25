@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 pub mod app_config;
 pub mod brand;
+pub mod chart;
 pub mod chat;
 pub mod connect;
 pub mod dashboard;

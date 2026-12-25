@@ -3,18 +3,18 @@
 # Override any of these through the environment; defaults assume a ~/server layout.
 set -eu
 cd "$(dirname "$0")/../.."
-TOOLS=${ZEOYAR_TOOLS:-$HOME/server/tools}
+TOOLS=${ZEONYAR_TOOLS:-${ZEOYAR_TOOLS:-$HOME/server/tools}}
 export ANDROID_HOME=${ANDROID_HOME:-$TOOLS/android-sdk}
 export ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-$ANDROID_HOME}
 export NDK_HOME=${NDK_HOME:-$ANDROID_HOME/ndk/27.2.12479018}
 export JAVA_HOME=${JAVA_HOME:-$TOOLS/jdk/jdk-21.0.13.1+2}
 export PATH=$HOME/.cargo/bin:$JAVA_HOME/bin:$PATH
 BT=${BUILD_TOOLS:-$ANDROID_HOME/build-tools/36.0.0}
-S=${ZEOYAR_SECRETS:-$HOME/server/secrets}          # needs zeoyar-upload.jks + zeoyar-upload.pass
-D=${ZEOYAR_DIST:-$HOME/server/zeoyar-dist}
-KS=${ZEOYAR_KEYSTORE:-$S/wpyar-upload.jks}
-KP=${ZEOYAR_KEYPASS_FILE:-$S/wpyar-upload.pass}
-ALIAS=${ZEOYAR_KEY_ALIAS:-wpyar}
+S=${ZEONYAR_SECRETS:-${ZEOYAR_SECRETS:-$HOME/server/secrets}}          # needs wpyar-upload.jks + wpyar-upload.pass
+D=${ZEONYAR_DIST:-${ZEOYAR_DIST:-$HOME/server/zeoyar-dist}}
+KS=${ZEONYAR_KEYSTORE:-${ZEOYAR_KEYSTORE:-$S/wpyar-upload.jks}}
+KP=${ZEONYAR_KEYPASS_FILE:-${ZEOYAR_KEYPASS_FILE:-$S/wpyar-upload.pass}}
+ALIAS=${ZEONYAR_KEY_ALIAS:-${ZEOYAR_KEY_ALIAS:-wpyar}}
 TMP=${TMPDIR:-/tmp}
 P=$(cat "$KP")
 ver=$(sed -n "s/^ \* Version:[[:space:]]*//p" plugin/wpyar/wpyar.php | head -1 | tr -d "\r ")

@@ -12,7 +12,7 @@ android {
         minSdk = 24
         consumerProguardFiles("consumer-rules.pro")
         // Firebase client key is injected at build time (env or file outside the repo).
-        val fcmKey = System.getenv("ZEOYAR_FCM_API_KEY")
+        val fcmKey = System.getenv("ZEONYAR_FCM_API_KEY") ?: System.getenv("ZEOYAR_FCM_API_KEY")
             ?: file(System.getProperty("user.home") + "/server/secrets/zeoyar-fcm-apikey").takeIf { it.exists() }?.readText()?.trim()
             ?: ""
         buildConfigField("String", "FCM_API_KEY", "\"" + fcmKey + "\"")
