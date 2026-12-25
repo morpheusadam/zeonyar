@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: WPyar API
+  title: ZeonYar API
   version: 1.0.0
   description: REST namespace wpyar/v1. Auth = Bearer wpy_<48 hex> device token from /pair (except /health, /pair). Woo routes exist only when WooCommerce is active.
 servers:

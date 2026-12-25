@@ -201,6 +201,13 @@ pub fn Home(lang: RwSignal<Lang>, go: Callback<usize>) -> impl IntoView {
     }
     load_events(feed);
     crate::chat::refresh_unread();
+    // Back from the background: news that arrived meanwhile shows without a manual pull.
+    let wake = window_event_listener(leptos::ev::visibilitychange, move |_| {
+        if web_sys::window().and_then(|w| w.document()).is_some_and(|d| !d.hidden()) {
+            load_events(feed);
+        }
+    });
+    on_cleanup(move || wake.remove());
     // Entrance motion plays once: after the first data it is switched off for later re-renders.
     let settled = RwSignal::new(false);
     Effect::new(move |prev: Option<bool>| {

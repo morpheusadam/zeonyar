@@ -1,6 +1,6 @@
 # Chat API (plugin 0.3.0)
 
-Two-way chat between the WordPress dashboard owner and the person using the WPyar app. Each paired app device is one conversation. Namespace `wpyar/v1`, same device-token auth as every other app route (`Authorization: Bearer wpy_...`). Errors use the usual WP shape `{ "code", "message", "data": { "status" } }`.
+Two-way chat between the WordPress dashboard owner and the person using the ZeonYar app. Each paired app device is one conversation. Namespace `wpyar/v1`, same device-token auth as every other app route (`Authorization: Bearer wpy_...`). Errors use the usual WP shape `{ "code", "message", "data": { "status" } }`.
 
 ## Message object
 

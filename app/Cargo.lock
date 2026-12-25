@@ -4158,7 +4158,7 @@ dependencies = [
 
 [[package]]
 name = "tauri-plugin-wpyar-biometric"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "serde",
  "tauri",
@@ -4167,7 +4167,7 @@ dependencies = [
 
 [[package]]
 name = "tauri-plugin-wpyar-keystore"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "serde",
  "tauri",
@@ -4177,7 +4177,7 @@ dependencies = [
 
 [[package]]
 name = "tauri-plugin-wpyar-notify"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -5356,7 +5356,7 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
 name = "wpyar"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -5373,14 +5373,14 @@ dependencies = [
 
 [[package]]
 name = "wpyar-core"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "wpyar-native"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "chacha20poly1305",
  "getrandom 0.2.17",
@@ -5392,7 +5392,7 @@ dependencies = [
 
 [[package]]
 name = "wpyar-ui"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "console_error_panic_hook",
  "js-sys",

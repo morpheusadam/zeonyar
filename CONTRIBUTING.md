@@ -1,4 +1,4 @@
-# Contributing to WPyar
+# Contributing to ZeonYar
 
 Thanks for helping. Bug reports, ideas and pull requests are all welcome.
 
@@ -13,7 +13,7 @@ Thanks for helping. Bug reports, ideas and pull requests are all welcome.
 | Folder | Content |
 |---|---|
 | `app/` | Mobile app: Rust workspace (core, native, ui with Leptos, src-tauri, plugins) |
-| `plugin/wpyar/` | WordPress plugin WPyar Connect (PHP 8.1+) |
+| `plugin/wpyar/` | WordPress plugin ZeonYar Connect (PHP 8.1+) |
 | `relay/` | Optional PHP push relay |
 | `docs/` | API contract (`api.yaml`) and notification docs |
 | `design/` | Design tokens, fonts, logo |

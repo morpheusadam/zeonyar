@@ -369,6 +369,34 @@ pub async fn should_offer() -> bool {
     phone_status().await.supported
 }
 
+/// Once per install: ask the phone for permission and switch background notifications on.
+/// They used to start off behind a skippable step, so most phones never got any.
+pub async fn auto_enable() {
+    const AUTO_KEY: &str = "app.notify_auto";
+    if demo_requested() {
+        return;
+    }
+    if let Ok(v) = invoke("secret_get", json!({ "key": AUTO_KEY })).await {
+        if v.as_str().is_some() {
+            return;
+        }
+    }
+    if !phone_status().await.supported {
+        return;
+    }
+    let ph = ask_permission().await;
+    let mut p = invoke("secret_get", json!({ "key": notify::KEY }))
+        .await
+        .ok()
+        .and_then(|v| v.as_str().map(NotifyPrefs::from_json))
+        .unwrap_or_default();
+    if ph.granted && !p.enabled {
+        p.enabled = true;
+        let _ = invoke("secret_set", json!({ "key": notify::KEY, "value": p.to_json() })).await;
+    }
+    let _ = invoke("secret_set", json!({ "key": AUTO_KEY, "value": "1" })).await;
+}
+
 async fn mark_offered() {
     let _ = invoke("secret_set", json!({ "key": ONB_KEY, "value": "1" })).await;
 }

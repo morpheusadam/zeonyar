@@ -1,4 +1,4 @@
-# WPyar notifications contract (plugin 0.2.0)
+# ZeonYar notifications contract (plugin 0.2.0)
 
 What the WordPress plugin sends to the app, and how the site owner configures it. Namespace: `/wp-json/wpyar/v1`. Every route needs the paired-device token (`Authorization: Bearer <token>`); settings routes also need an administrator (`manage_options`).
 
@@ -115,4 +115,4 @@ Body: `{ "what": "domain" | "ssl", "domain": "example.com" }`. Domain uses RDAP 
 
 ## 6. WP-admin
 
-WPyar > Notifications tab holds the same settings (nonce plus capability protected, admin-post action `wpyar_notify_save`). Uninstall removes the options `wpyar_notify`, `wpyar_notify_sent`, the certificate cache, the `wpyar_known_ips` user meta and the cron hook.
+ZeonYar > Notifications tab holds the same settings (nonce plus capability protected, admin-post action `wpyar_notify_save`). Uninstall removes the options `wpyar_notify`, `wpyar_notify_sent`, the certificate cache, the `wpyar_known_ips` user meta and the cron hook.

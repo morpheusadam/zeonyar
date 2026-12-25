@@ -29,6 +29,7 @@ fn schedule(screen: RwSignal<Screen>) {
     let cb = wasm_bindgen::closure::Closure::once_into_js(move || {
         if visible() && in_app(screen) {
             leptos::task::spawn_local(poll_now());
+            crate::chat::refresh_unread();
         }
         schedule(screen);
     });
@@ -57,6 +58,7 @@ pub async fn after_start(screen: RwSignal<Screen>, lang: Lang) {
     if demo_requested() {
         return;
     }
+    crate::notify::auto_enable().await;
     crate::notify::sync(lang).await;
     resume(screen).await;
 }
@@ -65,6 +67,7 @@ async fn resume(screen: RwSignal<Screen>) {
     if !in_app(screen) {
         return;
     }
+    crate::chat::refresh_unread();
     if let Ok(v) = invoke("notify_launch", json!({})).await {
         open_target(screen, &v).await;
     }

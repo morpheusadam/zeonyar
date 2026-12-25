@@ -1,13 +1,13 @@
-# WPyar store listing draft (EN + FA)
+# ZeonYar store listing draft (EN + FA)
 
 Status: draft. Not published anywhere. Screenshots: render from the shell goldens (design/render-shell.sh).
 Targets: Google Play, Cafe Bazaar, Myket, direct APK. Package id: app.wpyar.
 
 ## English
-**Name:** WPyar: simple WordPress admin
+**Name:** ZeonYar: simple WordPress admin
 **Short (80):** Manage your WordPress site from your phone: posts, orders, forms, media.
 **Full:**
-WPyar is a calm, simple admin app for WordPress site owners. Install the free WPyar plugin on your site, scan its QR code, and manage the site from your phone.
+ZeonYar is a calm, simple admin app for WordPress site owners. Install the free ZeonYar plugin on your site, scan its QR code, and manage the site from your phone.
 
 - Dashboard with visitors, orders and recent activity at a glance
 - Write and edit posts and pages with photos and voice dictation

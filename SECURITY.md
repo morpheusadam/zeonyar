@@ -19,7 +19,7 @@ You can expect an answer within a few days. Once a fix is released, the report c
 
 ## Scope
 
-In scope: the Android/iOS app, the WPyar Connect plugin (REST API, pairing, tokens, permissions) and the push relay.
+In scope: the Android/iOS app, the ZeonYar Connect plugin (REST API, pairing, tokens, permissions) and the push relay.
 
 Out of scope: problems in WordPress, WooCommerce or third-party plugins themselves, and attacks that need an already compromised admin account or an unlocked phone.
 
